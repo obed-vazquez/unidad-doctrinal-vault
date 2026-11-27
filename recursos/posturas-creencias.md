@@ -260,20 +260,25 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
   - No: Cosmología no creacionista*
     - Cosmología no creacionista* -> ¿Los elementos que conforman el cosmos que conocemos siempre han existido, sin haber sido causados por nada más? (¿El cosmos es eterno y nada lo causó?)
       - Sí: Eternidad incausada del cosmos*
-        - Eternidad incausada del cosmos* -> ¿Lo que existe eternamente y sin causa (el *Fundamento Último*) posee mente, en su totalidad o en alguna de sus partes, de modo que piensa y conoce? (¿El Fundamento Último tiene mente y piensa?)
+        - Eternidad incausada del cosmos* -> ¿De todo lo que posee eternidad y es incausado (el *Fundamento Último*), en su totalidad o alguna de sus partes posee mente, de modo que piensa y conoce? (¿El Fundamento Último tiene mente y piensa?)
           - Sí: ?
-            - ? -> ¿El cosmos que conocemos sí fue formado (no creado) por un `ente` con eternidad? (¿El universo fue formado por alguien eterno?)
-              - Sí: Panenteísmo / Demiurgo platónico / creatio ex materia
-                - Panenteísmo / Demiurgo platónico / creatio ex materia -> ¿Esta conclusión se fundamenta puramente en el uso de lógica y filosofía?
-                  - No -- Existen otras fuentes confiables que lo afirman: ? {Mormonismo (SUD), Vedānta Viśiṣṭādvaita, Vedānta Dvaita}
-                  - Sí: ?
-              - No: Panteísmo {Advaita Vedānta, Jainismo, Sāṃkhya}
-            - ? -> ¿El *Fundamento Último* está compuesto de dos partes, una que piensa (mente) y otra que no piensa (materia o cuerpo)? (¿El Fundamento Último tiene una parte con mente y otra que no?)
+            - ? -> ¿El *Fundamento Último* (todo aquello que no fue creado y es eterno) está compuesto de dos partes, una que piensa (mente) y otra que no piensa (materia o cuerpo)? (¿El Fundamento Último tiene una parte con mente y otra que no?)
               - Sí: Fundamento Último compuesto* {Sāṃkhya, Jainismo}
+                - Fundamento Último compuesto* -> ¿El cosmos que conocemos sí fue formado (no creado) por un `ente` con eternidad? (¿El universo fue formado por alguien eterno?)
+                  - Sí: Demiurgo platónico / creatio ex materia
+                    - Demiurgo platónico / creatio ex materia -> ¿Esta conclusión se fundamenta puramente en el uso de lógica y filosofía?
+                      - No -- Existen otras fuentes confiables que lo afirman: ? {Mormonismo (SUD), Vedānta Dvaita}
+                      - Sí: ?
+                  - No: ? {Jainismo, Sāṃkhya, Viśiṣṭādvaita}
+                    - ? -> ¿Aunque el cosmos no haya sido formado por un ente eterno, la parte del *Fundamento Último* que posee mente lo abarca como parte de sí, de modo que el cosmos existe en ella sin agotarla? (¿El universo, sin haber sido formado, es parte de un Dios que es más que él?)
+                      - Sí: Panenteísmo Compuesto {Viśiṣṭādvaita}
               - No -- piensa en su totalidad: Fundamento Último unitario* {Advaita Vedānta}
+                - Fundamento Último unitario* -> ¿El *Fundamento Último* trasciende al cosmos, de modo que el cosmos existe en él y forma parte de él, pero sin agotarlo, en lugar de ser idéntico a la totalidad del cosmos? (¿Dios es más que el universo, y no solo el universo mismo?)
+                  - Sí -- El universo es parte de Dios pero Dios es más que el universo: Panenteísmo Unitario
+                  - No -- Dios y el Universo son lo mismo: Panteísmo {Advaita Vedānta}
           - No: Materialismo {Cārvāka, Epicureísmo, Naturalismo ateo}
         - Eternidad incausada del cosmos* -> ¿El cosmos eterno consiste en una sucesión de estados, cada uno causado por otro anterior, sin un primer estado? (¿El universo siempre ha estado cambiando, sin un primer momento?)
-          - Sí: Regresión infinita* {Hinduismo, Budismo, Jainismo}
+          - Sí: Regresión infinita* {Hinduismo, Budismo, Jainismo, Mormonismo (SUD)}
           - No: ?
       - No: ?
         - ? -> ¿Los elementos que conforman el cosmos surgieron de la sustancia misma del *Fundamento Último*, y no de la nada ni de una materia ajena a él? (¿El universo salió del Fundamento Último mismo?)
