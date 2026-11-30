@@ -69,18 +69,6 @@
   stroke-width: 1.5;
 }
 .opcion .punto-aclaracion { stroke: var(--nodo-fondo); }
-/* La «i» toma el color del texto al que acompaña. */
-.icono-info {
-  fill: none;
-  stroke: var(--texto-medio);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.arista-grupo.elegida .icono-info,
-.opcion.elegida .icono-info,
-.opcion:hover .icono-info { stroke: var(--acento); }
-.arista-grupo.camino .icono-info { stroke: var(--dorado); }
 .arista-grupo.atenuada { opacity: 0.48; }
 .arista-grupo.deshabilitada { opacity: 0.62; }
 

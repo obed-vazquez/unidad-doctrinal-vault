@@ -42,12 +42,6 @@
   var GAP_BOTON = 8;
   var ANCHO_ICONO_EXPANDIR = 13;
   var GAP_ICONO_EXPANDIR = 5;
-  /* Cómo se marca una respuesta con aclaración, en flechas y botones:
-     'icono' (la «i») o 'punto' (en la esquina). Están las dos mientras se elige
-     una; ver specs/aclaraciones-en-flechas.md. */
-  var MARCA_ACLARACION = 'punto';
-  var ANCHO_ICONO_INFO = 11;
-  var GAP_ICONO_INFO = 4;
   var ALTO_CHIP_RESPUESTA = 26;
   var ALTO_CHIP_TRADICION = 22;
   var GAP_CHIP = 6;
@@ -191,14 +185,9 @@
       var peso = pesoRespuesta(pregunta.id, respuestaPosible.key, contexto);
       var conteo = peso ? '↓ ' + peso : '';
       var reserva = anchoConteo(conteo);
-      var anchoTexto = medir(texto, F_BOTON);
-      var anchoInfo = glosa && MARCA_ACLARACION === 'icono'
-        ? GAP_ICONO_INFO + ANCHO_ICONO_INFO : 0;
       return {
-        ancho: Math.max(58, anchoTexto + anchoInfo + 26) + reserva,
+        ancho: Math.max(58, medir(texto, F_BOTON) + 26) + reserva,
         anchoConteo: reserva,
-        anchoTexto: anchoTexto,
-        anchoInfo: anchoInfo,
         conAclaracion: !!glosa,
         clave: respuestaPosible.key,
         texto: texto,
@@ -226,7 +215,7 @@
       k: 'botones', y: y, alto: altoBotones, filas: filas,
       sello: botones.map(function (boton) {
         return boton.clave + boton.peso + (boton.densa ? '!' : '')
-          + (boton.conAclaracion ? 'i' : '');
+          + (boton.conAclaracion ? 'a' : '');
       }).join('/')
     });
     return y + altoBotones;
@@ -1256,7 +1245,6 @@
 
   Arbol.Layout = {
     PILA: PILA,
-    marcaAclaracion: MARCA_ACLARACION,
     fuentes: {
       banda: F_BANDA, titulo: F_TITULO, tipo: F_TIPO, formal: F_FORMAL,
       coloquial: F_COLOQUIAL, boton: F_BOTON, botonExpandir: F_BOTON_EXPANDIR, chip: F_CHIP,
@@ -1265,8 +1253,7 @@
     alturas: {
       chipTradicion: ALTO_CHIP_TRADICION, chipRespuesta: ALTO_CHIP_RESPUESTA,
       boton: ALTO_BOTON, gapBoton: GAP_BOTON, gapChip: GAP_CHIP,
-      iconoExpandir: ANCHO_ICONO_EXPANDIR, gapIconoExpandir: GAP_ICONO_EXPANDIR,
-      iconoInfo: ANCHO_ICONO_INFO, gapIconoInfo: GAP_ICONO_INFO
+      iconoExpandir: ANCHO_ICONO_EXPANDIR, gapIconoExpandir: GAP_ICONO_EXPANDIR
     },
     medir: medir,
     envolver: envolver,

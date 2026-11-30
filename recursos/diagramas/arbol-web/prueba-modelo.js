@@ -380,7 +380,7 @@ comprobar('el botón reserva sitio para su conteo',
   listaBotones.every((boton) => boton.anchoConteo > 0
     && boton.ancho > boton.anchoConteo + 26));
 // La marca de aclaración: todos los botones del árbol, con y sin aclaración.
-// Solo la «i» ocupa sitio; el punto no cambia el ancho.
+// El punto no cambia el ancho del botón.
 {
   const faltas = [];
   let conAclaracion = 0;
@@ -392,15 +392,14 @@ comprobar('el botón reserva sitio para su conteo',
     parte.filas.forEach((fila) => fila.forEach((b) => {
       const r = q.answers.find((a) => a.key === b.clave);
       if (r.gloss) conAclaracion += 1;
-      const contenido = b.anchoTexto + b.anchoInfo + b.anchoConteo;
-      const ocupa = !!r.gloss && Arbol.Layout.marcaAclaracion === 'icono';
-      if (!!r.gloss !== b.conAclaracion || ocupa !== b.anchoInfo > 0
-        || b.ancho < contenido + 26) {
+      const anchoTexto = Arbol.Layout.medir(b.texto, Arbol.Layout.fuentes.boton);
+      if (!!r.gloss !== b.conAclaracion
+        || b.ancho !== Math.max(58, anchoTexto + 26) + b.anchoConteo) {
         faltas.push(q.id + ':' + b.clave);
       }
     }));
   });
-  comprobar('solo los botones con aclaración llevan marca, con sitio si es la «i»',
+  comprobar('solo los botones con aclaración llevan marca, sin cambiar de ancho',
     conAclaracion > 0 && faltas.length === 0, conAclaracion + ' con aclaración; ' + faltas.join(','));
   Arbol.Layout.limpiarCache();
 }

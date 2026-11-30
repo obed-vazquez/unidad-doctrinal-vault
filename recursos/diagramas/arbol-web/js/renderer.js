@@ -118,24 +118,12 @@
     return 'translate(' + cx + ',' + cy + ') scale(' + s + ',' + (arriba ? -s : s) + ') translate(-12,-12)';
   }
 
-  /* Marca de «esta respuesta tiene aclaración»: el icono «info» de Lucide
-     (lucide.dev, MIT) en su rejilla de 24×24, reducido al tamaño que reserva
-     layout.js. `x` es su borde izquierdo. No recibe el mouse (CSS): debajo
-     está la caja que abre el tooltip. */
-  function iconoInfo(x, cy) {
-    var lado = Arbol.Layout.alturas.iconoInfo;
-    return crear('path', {
-      d: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 16.5v-5M12 7.5h.01',
-      transform: 'translate(' + (x - lado / 12) + ',' + (cy - lado * 0.6) + ') scale('
-        + (lado / 20) + ')'
-    }, 'marca-aclaracion icono-info');
-  }
-
-  /* La otra marca: un punto como los de tradición, en otro color, sobre la
-     esquina superior derecha de la caja. `radio` es el de esa esquina: el
-     centro cae justo en su curva. El contorno lo separa del borde y tapa los
-     0.75 px de más: el punto se ve de 4 px, entre un dorado normal (3) y uno
-     destacado (4.5). */
+  /* Marca de «esta respuesta tiene aclaración»: un punto como los de
+     tradición, en otro color, sobre la esquina superior derecha de la caja.
+     `radio` es el de esa esquina: el centro cae justo en su curva. El contorno
+     lo separa del borde y tapa los 0.75 px de más: el punto se ve de 4 px,
+     entre un dorado normal (3) y uno destacado (4.5). No recibe el mouse
+     (CSS): debajo está la caja que abre el tooltip. */
   function puntoAclaracion(derecha, arriba, radio) {
     var entrada = radio * (1 - Math.SQRT1_2);
     return crear('circle', {
@@ -758,16 +746,10 @@
             }, 'opcion-caja'));
             // El rótulo se centra en el hueco que deja el conteo, no en la caja.
             var anchoRotulo = boton.ancho - (boton.anchoConteo || 0);
-            var centroRotulo = padX + boton.x + anchoRotulo / 2;
-            g.appendChild(texto(boton.texto, centroRotulo - boton.anchoInfo / 2,
+            g.appendChild(texto(boton.texto, padX + boton.x + anchoRotulo / 2,
               y + alturas.boton / 2, 'opcion-texto'));
-            if (boton.conAclaracion && Arbol.Layout.marcaAclaracion === 'punto') {
+            if (boton.conAclaracion) {
               g.appendChild(puntoAclaracion(padX + boton.x + boton.ancho, y, 8));
-            }
-            if (boton.anchoInfo) {
-              g.appendChild(iconoInfo(centroRotulo
-                + (boton.anchoTexto + boton.anchoInfo) / 2 - alturas.iconoInfo,
-                y + alturas.boton / 2));
             }
             if (boton.conteo) {
               g.appendChild(self.conteoDebajo(boton.conteo,
@@ -1154,34 +1136,26 @@
         });
         if (caja) {
           var anchoTexto = Arbol.Layout.medir(arista.etiqueta || '', '600 11px ' + Arbol.Layout.PILA);
-          // En Edición no se marca: ahí la aclaración ya está a la vista.
-          var medidas = Arbol.Layout.alturas;
-          var conAclaracion = !!arista.glosa && contexto.divulgacion !== 'edicion';
-          var conInfo = conAclaracion && Arbol.Layout.marcaAclaracion === 'icono';
-          var anchoInfo = conInfo ? medidas.gapIconoInfo + medidas.iconoInfo : 0;
-          var anchoContenido = anchoTexto + anchoInfo;
           var marca = grupo.querySelector('.marca-aclaracion');
           if (marca) marca.remove();
-          if (conInfo) {
-            grupo.appendChild(iconoInfo(mx + anchoContenido / 2 - medidas.iconoInfo, my));
-          }
-          caja.setAttribute('x', mx - anchoContenido / 2 - 8);
+          caja.setAttribute('x', mx - anchoTexto / 2 - 8);
           caja.setAttribute('y', my - 10);
-          caja.setAttribute('width', Math.max(24, anchoContenido + 16));
-          if (conAclaracion && !conInfo) {
-            grupo.appendChild(puntoAclaracion(mx - anchoContenido / 2 - 8
-              + Math.max(24, anchoContenido + 16), my - 10, 6));
+          caja.setAttribute('width', Math.max(24, anchoTexto + 16));
+          // En Edición no se marca: ahí la aclaración ya está a la vista.
+          if (arista.glosa && contexto.divulgacion !== 'edicion') {
+            grupo.appendChild(puntoAclaracion(mx - anchoTexto / 2 - 8
+              + Math.max(24, anchoTexto + 16), my - 10, 6));
           }
           caja.setAttribute('height', 20);
           grupo.__forma = {
             curva: [desde, { x: c1x, y: c1y }, { x: c2x, y: c2y }, hasta],
             caja: {
-              x: mx - anchoContenido / 2 - 8, y: my - 10,
-              ancho: Math.max(24, anchoContenido + 16), alto: 20
+              x: mx - anchoTexto / 2 - 8, y: my - 10,
+              ancho: Math.max(24, anchoTexto + 16), alto: 20
             }
           };
           if (etiqueta) {
-            etiqueta.setAttribute('x', mx - anchoInfo / 2);
+            etiqueta.setAttribute('x', mx);
             etiqueta.setAttribute('y', my);
             etiqueta.textContent = arista.etiqueta || '';
           }
