@@ -257,33 +257,46 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                                                   - No -- el "querer" es acto de la persona— siendo Cristo una sola persona, quiere con un solo querer, y su humanidad no añade otro: Monotelitismo / monotelismo {Ortodoxia oriental (no calcedonense; una voluntad unida), Maronitas (históricamente)}
                                                   - Sí -- el "querer" es facultad de la naturaleza— una humanidad íntegra incluye su propio querer, que libremente se conforma al divino: [[diotelitismo#3-c-mo-operan-las-dos-voluntades-sin-entrar-en-conflicto|Diotelitismo]] {Ortodoxia (calcedonense), Catolicismo, Luteranismo, Anglicanismo, Reformados/Presbiterianos}
                           - No -- la adquirió en algún momento: Consustancialismo adquirido*
-  - No: Cosmología no creacionista*
-    - Cosmología no creacionista* -> ¿Los elementos que conforman el cosmos que conocemos siempre han existido, sin haber sido causados por nada más? (¿El cosmos es eterno y nada lo causó?)
-      - Sí: Eternidad incausada del cosmos*
-        - Eternidad incausada del cosmos* -> ¿De todo lo que posee eternidad y es incausado (el *Fundamento Último*), en su totalidad o alguna de sus partes posee mente, de modo que piensa y conoce? (¿El Fundamento Último tiene mente y piensa?)
-          - Sí: ?
-            - ? -> ¿El *Fundamento Último* (todo aquello que no fue creado y es eterno) está compuesto de dos partes, una que piensa (mente) y otra que no piensa (materia o cuerpo)? (¿El Fundamento Último tiene una parte con mente y otra que no?)
-              - Sí: Fundamento Último compuesto* {Sāṃkhya, Jainismo}
-                - Fundamento Último compuesto* -> ¿El cosmos que conocemos sí fue formado (no creado) por un `ente` con eternidad? (¿El universo fue formado por alguien eterno?)
-                  - Sí: Demiurgo platónico / creatio ex materia
-                    - Demiurgo platónico / creatio ex materia -> ¿Esta conclusión se fundamenta puramente en el uso de lógica y filosofía?
-                      - No -- Existen otras fuentes confiables que lo afirman: ? {Mormonismo (SUD), Vedānta Dvaita}
-                      - Sí: ?
-                  - No: ? {Jainismo, Sāṃkhya, Viśiṣṭādvaita}
-                    - ? -> ¿Aunque el cosmos no haya sido formado por un ente eterno, la parte del *Fundamento Último* que posee mente lo abarca como parte de sí, de modo que el cosmos existe en ella sin agotarla? (¿El universo, sin haber sido formado, es parte de un Dios que es más que él?)
-                      - Sí: Panenteísmo Compuesto {Viśiṣṭādvaita}
-              - No -- piensa en su totalidad: Fundamento Último unitario* {Advaita Vedānta}
-                - Fundamento Último unitario* -> ¿El *Fundamento Último* trasciende al cosmos, de modo que el cosmos existe en él y forma parte de él, pero sin agotarlo, en lugar de ser idéntico a la totalidad del cosmos? (¿Dios es más que el universo, y no solo el universo mismo?)
-                  - Sí -- El universo es parte de Dios pero Dios es más que el universo: Panenteísmo Unitario
-                  - No -- Dios y el Universo son lo mismo: Panteísmo {Advaita Vedānta}
-          - No: Materialismo {Cārvāka, Epicureísmo, Naturalismo ateo}
-        - Eternidad incausada del cosmos* -> ¿El cosmos eterno consiste en una sucesión de estados, cada uno causado por otro anterior, sin un primer estado? (¿El universo siempre ha estado cambiando, sin un primer momento?)
-          - Sí: Regresión infinita* {Hinduismo, Budismo, Jainismo, Mormonismo (SUD)}
-          - No: ?
-      - No: ?
-        - ? -> ¿Los elementos que conforman el cosmos surgieron de la sustancia misma del *Fundamento Último*, y no de la nada ni de una materia ajena a él? (¿El universo salió del Fundamento Último mismo?)
-          - Sí: Emanacionismo {Neoplatonismo}
-          - No: ?
-            - ? -> ¿El cosmos surgió sin causa alguna? (¿El universo apareció de la nada, sin que nada lo causara?)
-              - Sí: ?
+  - No: Cosmología no creacionista* {Naturalismo ateo}
+    - Cosmología no creacionista* -> ¿Lo que compone el universo (su materia, o la cadena de sucesos de la que está hecho) ha existido siempre, aunque su orden cambie, de modo que nunca tuvo un primer momento? (¿El universo es eterno?)
+      - No -- tuvo un primer momento: Cosmos con principio*
+        - Cosmos con principio* -> ¿Ese primer momento surgió de la nada, sin que nada lo causara? (¿El universo apareció de la nada, sin causa?)
+          - Sí: Surgimiento incausado* / Hecho bruto
+          - No -- surgió del ser mismo de algo incausado y eterno: Emanación con principio* {Gnosticismo, Taoísmo}
+      - Sí: Eternidad del universo*
+        - Eternidad del universo* -> ¿El universo pasa por fases que se repiten una y otra vez (se ordena y vuelve a deshacerse en lo que lo compone, o asciende y decae)? (¿El universo se repite en ciclos?)
+          - Sí: Cosmología cíclica {Estoicismo, Hinduismo, Jainismo, Budismo}
+          - No: Cosmología no cíclica*
+        - Eternidad del universo* -> ¿El cosmos es una cadena de sucesos pasajeros sin principio, en la que cada suceso lo causa el anterior, sin que haya nada permanente que lo componga ni de lo que proceda? (¿Todo en el universo es pasajero?)
+          - Sí -- esa cadena de sucesos es el *Fundamento Último*; como un linaje sin primer antepasado, cada miembro muere, pero el linaje nunca empezó: Regresión infinita {Budismo}
+          - No -- hay algo permanente que lo compone o del que procede: Fundamento Último permanente* {Hinduismo}
+            - Fundamento Último permanente* -> ¿La multiplicidad del cosmos es una ilusión superpuesta al *Fundamento Último*, de modo que lo único real es él? (¿El universo es solo una ilusión y lo único real es el Fundamento Último?)
+              - Sí: Acosmismo / Vivartavāda {Advaita Vedānta}
               - No: ?
+                - ? -> ¿La materia del cosmos (lo que en él no piensa) es ella misma incausada y eterna, y no algo producido por el *Fundamento Último*? (¿La materia del universo siempre ha existido sin que nada la produjera?)
+                  - No -- procede eternamente del ser mismo del *Fundamento Último*: Emanacionismo {Neoplatonismo}
+                  - Sí: Eternidad de la materia*
+                    - Eternidad de la materia* -> ¿Entre lo incausado y eterno hay, además de materia, alguna mente (algo que piensa o es consciente)? (¿Además de la materia, hay alguna mente eterna?)
+                      - No: Materialismo {Cārvāka, Epicureísmo}
+                      - Sí: Mente y materia eternas*
+                        - Mente y materia eternas* -> ¿El orden del cosmos se debe a una mente, ya sea porque lo forma, lo dirige o lo atrae hacia sí? (¿Una mente ordena el universo?)
+                          - No: ?
+                            - ? -> ¿Todo lo incausado y eterno es una sola sustancia, de la que mente y materia son aspectos, y no varias realidades independientes? (¿Todo lo eterno es una sola cosa?)
+                              - Sí: Panteísmo impersonal* {Spinozismo}
+                              - No: Dualismo no teísta* {Jainismo, Sāṃkhya}
+                          - Sí: Mente ordenadora*
+                            - Mente ordenadora* -> ¿Esa mente es el alma del cosmos, de modo que el cosmos es su propio cuerpo, inseparable de ella? (¿El universo es el cuerpo de esa mente?)
+                              - Sí: ?
+                                - ? -> ¿Esa mente es más que el cosmos, de modo que el cosmos existe en ella sin agotarla? (¿Esa mente es más grande que el universo?)
+                                  - No: Panteísmo providencial* {Estoicismo}
+                                  - Sí: Panenteísmo {Viśiṣṭādvaita, Teología del proceso}
+                              - No: ?
+                                - ? -> ¿Esa mente dio forma a la materia, llevándola del desorden al orden, y no solo la atrae como el fin hacia el que se mueve? (¿Esa mente le dio forma al universo?)
+                                  - No -- solo la atrae como fin: Motor inmóvil {Aristotelismo}
+                                  - Sí: Creatio ex materia {Platonismo medio}
+                                    - Creatio ex materia -> ¿Hay, entre lo incausado y eterno, un principio del mal independiente de esa mente y opuesto a ella, malo por naturaleza desde siempre, y no un ser que se volvió malo por su propia elección? (¿Existe un principio del mal tan eterno como el bien?)
+                                      - Sí: Dualismo absoluto {Maniqueísmo}
+                                      - No: ?
+                                        - ? -> ¿Las mentes humanas son incausadas y eternas, de la misma especie que la mente que formó el cosmos, y pueden llegar a ser como ella? (¿El ser humano es de la misma especie que quien formó el universo y puede llegar a ser como él?)
+                                          - Sí: Progresión eterna {Mormonismo (SUD)}
+                                          - No: ? {Vedānta Dvaita, Nyāya-Vaiśeṣika}

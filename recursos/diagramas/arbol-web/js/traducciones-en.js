@@ -801,32 +801,34 @@
       }
     },
     "Q68": {
-      "formal": "Have the elements that make up the cosmos as we know it always existed, without having been caused by anything else?",
-      "colloquial": "Is the cosmos eternal, and did nothing cause it?",
+      "formal": "Has what makes up the universe (its matter, or the chain of events of which it is made) always existed, even though its order changes, so that it never had a first moment?",
+      "colloquial": "Universe is eternal",
       "answers": {
         "A": {
-          "label": "Yes"
+          "label": "No",
+          "gloss": "had an initial moment"
         },
         "B": {
-          "label": "No"
+          "label": "Yes"
         }
       }
     },
     "Q69": {
-      "formal": "Does that which exists eternally and without cause (the Ultimate Ground) possess a mind, in its entirety or in any of its parts, so that it thinks and knows?",
-      "colloquial": "Does the Ultimate Foundation have a mind and think?",
+      "formal": "Did that first moment come out of nowhere, with nothing causing it?",
+      "colloquial": "Did the universe appear out of nothing, without a cause?",
       "answers": {
         "A": {
           "label": "Yes"
         },
         "B": {
-          "label": "No"
+          "label": "No",
+          "gloss": "arose from the very being of something uncaused and eternal"
         }
       }
     },
     "Q70": {
-      "formal": "Was the cosmos we know formed (not created) by an “entity” with eternity?",
-      "colloquial": "Was the universe formed by someone eternal?",
+      "formal": "Does the universe go through phases that repeat over and over again (does it become ordered and then break down into its component parts, or does it rise and fall)?",
+      "colloquial": "Does the universe repeat itself in cycles?",
       "answers": {
         "A": {
           "label": "Yes"
@@ -837,45 +839,71 @@
       }
     },
     "Q71": {
-      "formal": "Is this conclusion based purely on the use of logic and philosophy?",
+      "formal": "Is the cosmos a chain of fleeting events without a beginning, in which each event is caused by the one before it, with nothing permanent to compose it or from which it proceeds?",
+      "colloquial": "Is everything in the universe fleeting?",
       "answers": {
         "A": {
-          "label": "No",
-          "gloss": "There are other reliable sources that confirm this"
+          "label": "Yes",
+          "gloss": "That chain of events is the Ultimate Foundation; like a lineage without a first ancestor, each member dies, but the lineage never began."
         },
         "B": {
-          "label": "Yes"
+          "label": "No",
+          "gloss": "There is something permanent that composes it or from which it comes."
         }
       }
     },
     "Q72": {
-      "formal": "Is the Ultimate Foundation composed of two parts, one that thinks (mind) and one that does not think (matter or body)?",
-      "colloquial": "Does the Ultimate Foundation have one part with a mind and another without?",
+      "formal": "Is the multiplicity of the cosmos an illusion superimposed on the Ultimate Foundation, so that it alone is real?",
+      "colloquial": "Is the universe just an illusion, and is the only real thing the Ultimate Foundation?",
       "answers": {
         "A": {
           "label": "Yes"
         },
         "B": {
-          "label": "No",
-          "gloss": "Think holistically"
+          "label": "No"
         }
       }
     },
     "Q73": {
-      "formal": "Does the eternal cosmos consist of a succession of states, each caused by a previous one, with no first state?",
-      "colloquial": "Has the universe always been changing, without a first moment?",
+      "formal": "Is the matter of the cosmos (what does not think within it) itself uncaused and eternal, and not something produced by the Ultimate Ground?",
+      "colloquial": "Has the matter of the universe always existed without anything causing it to come into being?",
       "answers": {
         "A": {
-          "label": "Yes"
+          "label": "No",
+          "gloss": "proceeds eternally from the very being of the Ultimate Foundation"
         },
         "B": {
-          "label": "No"
+          "label": "Yes"
         }
       }
     },
     "Q74": {
-      "formal": "Did the elements that make up the cosmos arise from the very substance of the Ultimate Foundation, and not from nothingness or from matter external to it?",
-      "colloquial": "Did the universe come from the Ultimate Foundation itself?",
+      "formal": "Between the uncaused and the eternal, is there, in addition to matter, any mind (something that thinks or is conscious)?",
+      "colloquial": "Besides matter, is there any eternal mind?",
+      "answers": {
+        "A": {
+          "label": "No"
+        },
+        "B": {
+          "label": "Yes"
+        }
+      }
+    },
+    "Q75": {
+      "formal": "Is the order of the cosmos due to a mind, whether it shapes it, directs it, or draws it toward itself?",
+      "colloquial": "Does a mind order the universe?",
+      "answers": {
+        "A": {
+          "label": "No"
+        },
+        "B": {
+          "label": "Yes"
+        }
+      }
+    },
+    "Q76": {
+      "formal": "Is everything uncaused and eternal a single substance, of which mind and matter are aspects, and not several independent realities?",
+      "colloquial": "Is all that is eternal one single thing?",
       "answers": {
         "A": {
           "label": "Yes"
@@ -885,9 +913,58 @@
         }
       }
     },
-    "Q75": {
-      "formal": "Did the cosmos come into being without any cause?",
-      "colloquial": "Did the universe appear out of nothing, with nothing causing it?",
+    "Q77": {
+      "formal": "Is that mind the soul of the cosmos, so that the cosmos is its own body, inseparable from it?",
+      "colloquial": "Is the universe the body of that mind?",
+      "answers": {
+        "A": {
+          "label": "Yes"
+        },
+        "B": {
+          "label": "No"
+        }
+      }
+    },
+    "Q78": {
+      "formal": "Is that mind greater than the cosmos, so that the cosmos exists within it without exhausting it?",
+      "colloquial": "Is that mind bigger than the universe?",
+      "answers": {
+        "A": {
+          "label": "No"
+        },
+        "B": {
+          "label": "Yes"
+        }
+      }
+    },
+    "Q79": {
+      "formal": "Did that mind shape matter, bringing it from disorder to order, and not only attract it as the end toward which it moves?",
+      "colloquial": "Did that mind shape the universe?",
+      "answers": {
+        "A": {
+          "label": "No",
+          "gloss": "only attracts her as an end"
+        },
+        "B": {
+          "label": "Yes"
+        }
+      }
+    },
+    "Q80": {
+      "formal": "Is there, among the causeless and eternal, a principle of evil independent of that mind and opposed to it, evil by nature from all eternity, and not a being that became evil by its own choice?",
+      "colloquial": "Is there a principle of evil that is as eternal as good?",
+      "answers": {
+        "A": {
+          "label": "Yes"
+        },
+        "B": {
+          "label": "No"
+        }
+      }
+    },
+    "Q81": {
+      "formal": "Are human minds uncaused and eternal, of the same kind as the mind that formed the cosmos, and can they become like it?",
+      "colloquial": "Is the human being of the same species as the one who formed the universe, and can he become like him?",
       "answers": {
         "A": {
           "label": "Yes"
@@ -981,14 +1058,28 @@
     "P130": "Diothelitism",
     "P131": "Acquired consubstantialism*",
     "P132": "Non-creationist cosmology*",
-    "P133": "Uncaused eternity of the cosmos*",
-    "P135": "Panentheism / Platonic Demiurge / Creatio ex materia",
-    "P138": "Pantheism",
-    "P139": "Ultimate Foundation Compound*",
-    "P140": "Ultimate Unit Basis*",
-    "P141": "Materialism",
-    "P142": "Infinite regression*",
-    "P145": "Emanationism",
+    "P133": "Cosmos with a beginning*",
+    "P134": "Uncaused emergence* / Raw fact",
+    "P135": "Emanation with principle*",
+    "P136": "Eternity of the universe*",
+    "P137": "Cyclic cosmology",
+    "P138": "Non-cyclic cosmology*",
+    "P139": "Infinite regression",
+    "P140": "Permanent Ultimate Foundation*",
+    "P141": "Acosmism / Vivartavāda",
+    "P143": "Emanationism",
+    "P144": "Eternity of matter*",
+    "P145": "Materialism",
+    "P146": "Eternal Mind and Matter*",
+    "P148": "Impersonal pantheism*",
+    "P149": "Non-theistic dualism*",
+    "P150": "Organized mind*",
+    "P152": "Providential pantheism*",
+    "P153": "Panentheism",
+    "P155": "Stationary motor",
+    "P156": "Creation ex materia",
+    "P157": "Absolute dualism",
+    "P159": "Eternal progression",
     "PR1": "Existence"
   },
   "traditions": {
@@ -1001,6 +1092,7 @@
     "Anglicanismo": "Anglicanism",
     "Anglicanismo anglocatólico": "Anglo-Catholic Anglicanism",
     "Anglicanismo evangélico": "Evangelical Anglicanism",
+    "Aristotelismo": "Aristotelianism",
     "Arrianismo germánico (godos, vándalos, lombardos; histórico)": "Germanic Arianism (Goths, Vandals, Lombards; historical)",
     "Bautistas": "Baptists",
     "Bautistas (Bautistas del Sur, Bautistas reformados)": "Baptists (Southern Baptists, Reformed Baptists)",
@@ -1018,7 +1110,9 @@
     "Deísmo": "Deism",
     "Ebionismo": "Ebionites",
     "Epicureísmo": "Epicureanism",
+    "Estoicismo": "Stoicism",
     "Evangelicalismo conservador (Declaración de Chicago)": "Conservative Evangelicalism (Chicago Statement)",
+    "Gnosticismo": "Gnosticism",
     "Hinduismo": "Hinduism",
     "Iglesia Asiria del Oriente (históricamente; hoy rechaza la etiqueta)": "Assyrian Church of the East (historically; today it rejects the label)",
     "Iglesia ni Cristo": "cristo iglesia ni",
@@ -1031,6 +1125,7 @@
     "Luteranismo": "Lutheranism",
     "Luteranismo confesional": "Confessional Lutheranism",
     "Luteranismo confesional (LCMS, WELS)": "Confessional Lutheranism (LCMS, WELS)",
+    "Maniqueísmo": "Manichaeism",
     "Maronitas (históricamente)": "Maronites (historically)",
     "Metodismo": "Methodism",
     "Metodismo/Arminianismo": "Methodism/Arminianism",
@@ -1039,6 +1134,7 @@
     "Naturalismo ateo": "Atheistic naturalism",
     "Neoplatonismo": "Neoplatonism",
     "Nestorianismo": "Nestorianism",
+    "Nyāya-Vaiśeṣika": "Nyāya-Vaiśeṣika",
     "Ortodoxia (calcedonense)": "Orthodoxy (Chalcedonian)",
     "Ortodoxia (calcedonense; Confesión de Dositeo, decreto 3)": "Orthodoxy (Chalcedonian; Confession of Dositheus, Decree 3)",
     "Ortodoxia (calcedonense; pecado ancestral sin culpa heredada)": "Orthodoxy (Chalcedonian; ancestral sin without inherited guilt)",
@@ -1048,6 +1144,7 @@
     "Pentecostalismo (Asambleas de Dios)": "Pentecostalism (Assemblies of God)",
     "Pentecostalismo trinitario": "Trinitarian Pentecostalism",
     "Pentecostalismo unicitario (Iglesia Pentecostal Unida)": "Oneness Pentecostalism (United Pentecostal Church)",
+    "Platonismo medio": "Middle Platonism",
     "Protestantismo de línea principal (ELCA, PCUSA, Iglesia Episcopal, Metodismo Unido)": "Mainline Protestantism (ELCA, PCUSA, Episcopal Church, United Methodism)",
     "Reformados conservadores": "Conservative Reformists",
     "Reformados conservadores (PCA, OPC)": "Conservative Reformed (PCA, OPC)",
@@ -1055,10 +1152,13 @@
     "Reformados/Presbiterianos (Confesión de Westminster 1.7)": "Reformed/Presbyterian (Westminster Confession 1.7)",
     "Reformados/Presbiterianos (Confesión de Westminster 10.3)": "Reformed/Presbyterian (Westminster Confession 10.3)",
     "Sabelianismo (histórico)": "Sabellianism (historical)",
+    "Spinozismo": "Spinozism",
     "Sāṃkhya": "Sāṃkhya",
+    "Taoísmo": "Taoism",
+    "Teología del proceso": "Process theology",
     "Unitarismo bíblico": "Biblical Unitarianism",
     "Vedānta Dvaita": "Vedānta Dvaita",
-    "Vedānta Viśiṣṭādvaita": "Vedanta Viśiṣṭādvaita"
+    "Viśiṣṭādvaita": "Viśiṣṭādvaita"
   }
 };
 })(window);
