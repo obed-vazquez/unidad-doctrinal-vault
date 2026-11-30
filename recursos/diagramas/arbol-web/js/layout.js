@@ -188,6 +188,7 @@
       return {
         ancho: Math.max(58, medir(texto, F_BOTON) + 26) + reserva,
         anchoConteo: reserva,
+        conAclaracion: !!glosa,
         clave: respuestaPosible.key,
         texto: texto,
         glosa: glosa,
@@ -213,7 +214,8 @@
     partes.push({
       k: 'botones', y: y, alto: altoBotones, filas: filas,
       sello: botones.map(function (boton) {
-        return boton.clave + boton.peso + (boton.densa ? '!' : '');
+        return boton.clave + boton.peso + (boton.densa ? '!' : '')
+          + (boton.conAclaracion ? 'a' : '');
       }).join('/')
     });
     return y + altoBotones;
@@ -655,13 +657,39 @@
       && orientacion(c, d, a) * orientacion(c, d, b) < 0;
   }
 
-  function contarCruces(aristas, tamanos, posiciones) {
-    var cruces = 0;
-    for (var i = 0; i < aristas.length; i++) {
-      for (var j = i + 1; j < aristas.length; j++) {
-        if (aristasSeCruzan(aristas[i], aristas[j], tamanos, posiciones)) cruces++;
+  /* Para cada segmento, los que podrían cruzarlo. Un segmento solo ocupa la
+     franja entre el nivel de su origen y el de su destino: si dos franjas no
+     se traslapan no hay cruce posible, y compararlas era casi todo el tiempo
+     del layout. Con nodos anclados (`rango` nulo) la altura ya no depende del
+     nivel, así que se comparan todos. */
+  function rivalesPorSegmento(segmentos, rango) {
+    if (!rango) return segmentos.map(function () { return segmentos; });
+    var porNivel = new Map();
+    segmentos.forEach(function (seg) {
+      for (var n = rango.get(seg.desde); n < rango.get(seg.hasta); n++) {
+        if (!porNivel.has(n)) porNivel.set(n, []);
+        porNivel.get(n).push(seg);
       }
-    }
+    });
+    return segmentos.map(function (seg) {
+      var desde = rango.get(seg.desde);
+      var hasta = rango.get(seg.hasta);
+      if (hasta === desde + 1) return porNivel.get(desde);
+      var rivales = new Set();
+      for (var n = desde; n < hasta; n++) {
+        porNivel.get(n).forEach(function (otro) { rivales.add(otro); });
+      }
+      return Array.from(rivales);
+    });
+  }
+
+  function contarCruces(segmentos, rivales, tamanos, posiciones) {
+    var cruces = 0;
+    segmentos.forEach(function (seg, i) {
+      rivales[i].forEach(function (otro) {
+        if (otro._i > i && aristasSeCruzan(seg, otro, tamanos, posiciones)) cruces++;
+      });
+    });
     return cruces;
   }
 
@@ -698,11 +726,12 @@
      cruce con el intercambio, así que no hace falta volver a evaluarlo: esto
      evita recontar el grafo entero (`contarCruces`, O(aristas²)) en cada uno
      de los cientos de intercambios que prueba `reducirCruces`. */
-  function contarCrucesLocal(relevantes, segmentos, tamanos, posiciones) {
+  function contarCrucesLocal(relevantes, rivales, tamanos, posiciones) {
     var cruces = 0;
     var relevanteIdx = new Set(relevantes.map(function (s) { return s._i; }));
     for (var a = 0; a < relevantes.length; a++) {
       var segA = relevantes[a];
+      var segmentos = rivales[segA._i];
       for (var b = 0; b < segmentos.length; b++) {
         var segB = segmentos[b];
         if (segB === segA) continue;
@@ -728,9 +757,10 @@
      vecinos solo si el cambio reduce cruces globales y nunca movemos un nodo
      que el usuario haya fijado. El intercambio respeta anchos: un swap de
      x crudo entre cajas distintas reintroducía solapes. */
-  function reducirCruces(segmentos, porRango, tamanos, posiciones, fijados) {
+  function reducirCruces(segmentos, porRango, tamanos, posiciones, fijados, rango) {
     var indice = indiceSegmentosPorNodo(segmentos);
-    var actual = contarCruces(segmentos, tamanos, posiciones);
+    var rivales = rivalesPorSegmento(segmentos, rango);
+    var actual = contarCruces(segmentos, rivales, tamanos, posiciones);
     for (var pasada = 0; pasada < 12; pasada++) {
       var cambio = false;
       porRango.forEach(function (fila) {
@@ -748,11 +778,11 @@
           var xIzq = posicionIzquierda.x;
           var xDer = posicionDerecha.x;
           var antes = relevantes.length
-            ? contarCrucesLocal(relevantes, segmentos, tamanos, posiciones) : 0;
+            ? contarCrucesLocal(relevantes, rivales, tamanos, posiciones) : 0;
           posicionDerecha.x = xIzq;
           posicionIzquierda.x = xIzq + tamanos.get(derecha).ancho + GAP_X;
           var despues = relevantes.length
-            ? contarCrucesLocal(relevantes, segmentos, tamanos, posiciones) : 0;
+            ? contarCrucesLocal(relevantes, rivales, tamanos, posiciones) : 0;
           var nuevo = actual - antes + despues;
           if (nuevo < actual) {
             actual = nuevo;
@@ -770,6 +800,183 @@
       if (!cambio) break;
     }
     return actual;
+  }
+
+  /* Último recurso, ya con las filas sin nodos virtuales: si una flecha sigue
+     cruzando, desliza una de sus dos cajas dentro del hueco libre de su fila.
+     No cambia el orden ni solapa; solo se queda con un lugar que baje los
+     cruces y, entre los que empatan, con el más cercano. */
+  function deslizarParaDescruzar(segmentos, filas, tamanos, posiciones, fijados, rango) {
+    var indice = indiceSegmentosPorNodo(segmentos);
+    var rivales = rivalesPorSegmento(segmentos, rango);
+    function crucesDe(segs) {
+      return contarCrucesLocal(segs, rivales, tamanos, posiciones);
+    }
+    function deslizar(id) {
+      if (Object.prototype.hasOwnProperty.call(fijados, id)) return;
+      var fila = filas[rango.get(id)];
+      var i = fila.indexOf(id);
+      var punto = posiciones.get(id);
+      var ancho = tamanos.get(id).ancho;
+      var propios = indice.get(id);
+      var original = punto.x;
+      var minimo = i > 0
+        ? posiciones.get(fila[i - 1]).x + tamanos.get(fila[i - 1]).ancho + GAP_X : -Infinity;
+      var maximo = i < fila.length - 1
+        ? posiciones.get(fila[i + 1]).x - ancho - GAP_X : Infinity;
+      if (minimo > maximo) return;
+      // Candidatos: los bordes del hueco y quedar alineada con cada vecino.
+      var candidatos = [minimo, maximo];
+      propios.forEach(function (seg) {
+        var otro = seg.desde === id ? seg.hasta : seg.desde;
+        candidatos.push(posiciones.get(otro).x + (tamanos.get(otro).ancho - ancho) / 2);
+      });
+      var mejorX = original;
+      var mejorCruces = crucesDe(propios);
+      candidatos.filter(isFinite).forEach(function (candidato) {
+        var x = limitar(candidato, minimo, maximo);
+        punto.x = x;
+        var cruces = crucesDe(propios);
+        if (cruces < mejorCruces || (cruces === mejorCruces && mejorX !== original
+          && Math.abs(x - original) < Math.abs(mejorX - original))) {
+          mejorCruces = cruces;
+          mejorX = x;
+        }
+      });
+      punto.x = mejorX;
+    }
+    for (var pasada = 0; pasada < 4; pasada++) {
+      var cruzados = segmentos.filter(function (seg) { return crucesDe([seg]) > 0; });
+      if (!cruzados.length) return;
+      cruzados.forEach(function (seg) {
+        deslizar(seg.hasta);
+        deslizar(seg.desde);
+      });
+    }
+  }
+
+  /* `reducirCruces` intercambia cajas sueltas, y mover una rama entera pasando
+     por cajas sueltas empeora los cruces antes de mejorarlos: ahí se atora.
+     Aquí se mueven ramas completas. Las filas salen de recorrer el árbol en
+     profundidad, así que cada rama queda junta y solo cruzan las flechas que
+     llegan a una convergencia. Se prueba a cambiar, mientras baje el número
+     de cruces:
+     - el lugar de un hijo entre sus hermanos, y
+     - bajo cuál de sus padres se coloca una convergencia.
+     Devuelve las filas nuevas, o null si no mejoran las recibidas. */
+  function ordenarPorRamas(porRango, salidas, entradas, rango) {
+    var convergentes = [];
+    entradas.forEach(function (padres, id) {
+      if (new Set(padres).size > 1) convergentes.push(id);
+    });
+    if (!convergentes.length) return null;
+
+    function cruces(filas) {
+      var total = 0;
+      var lugar = new Map();
+      filas.forEach(function (fila) {
+        fila.forEach(function (id, i) { lugar.set(id, i); });
+      });
+      filas.forEach(function (fila) {
+        var previos = [];
+        fila.forEach(function (id) {
+          var destinos = salidas.get(id).map(function (h) { return lugar.get(h); });
+          destinos.forEach(function (d) {
+            previos.forEach(function (p) { if (p > d) total++; });
+          });
+          previos = previos.concat(destinos);
+        });
+      });
+      return total;
+    }
+
+    var mejor = cruces(porRango);
+    if (!mejor) return null;
+
+    var lugarInicial = new Map();
+    porRango.forEach(function (fila) {
+      fila.forEach(function (id, i) { lugarInicial.set(id, i); });
+    });
+    function porLugar(a, b) { return lugarInicial.get(a) - lugarInicial.get(b); }
+    var hijos = new Map();
+    salidas.forEach(function (lista, id) {
+      hijos.set(id, Array.from(new Set(lista)).sort(porLugar));
+    });
+    var raices = [];
+    entradas.forEach(function (padres, id) { if (!padres.length) raices.push(id); });
+    raices.sort(porLugar);
+    var duenos = new Map();
+
+    function construirFilas() {
+      var filas = porRango.map(function () { return []; });
+      var vistos = new Set();
+      function bajar(id) {
+        vistos.add(id);
+        filas[rango.get(id)].push(id);
+        hijos.get(id).forEach(function (h) {
+          if (vistos.has(h)) return;
+          if (duenos.has(h) && duenos.get(h) !== id) return;
+          bajar(h);
+        });
+      }
+      raices.forEach(bajar);
+      return filas;
+    }
+
+    // Solo importan los padres desde los que se llega a una convergencia.
+    var ancestros = new Set();
+    var pila = convergentes.slice();
+    while (pila.length) {
+      entradas.get(pila.pop()).forEach(function (padre) {
+        if (ancestros.has(padre)) return;
+        ancestros.add(padre);
+        pila.push(padre);
+      });
+    }
+    var padres = Array.from(ancestros).filter(function (id) {
+      return hijos.get(id).length > 1;
+    });
+
+    var actual = cruces(construirFilas());
+    function probar(aplicar, deshacer) {
+      aplicar();
+      var nuevo = cruces(construirFilas());
+      if (nuevo < actual) { actual = nuevo; return true; }
+      deshacer();
+      return false;
+    }
+
+    for (var pasada = 0; pasada < 6 && actual; pasada++) {
+      var cambio = false;
+      padres.forEach(function (padre) {
+        hijos.get(padre).slice().forEach(function (hijo) {
+          for (var destino = 0; destino < hijos.get(padre).length && actual; destino++) {
+            var previo = hijos.get(padre);
+            var sinHijo = previo.filter(function (h) { return h !== hijo; });
+            sinHijo.splice(destino, 0, hijo);
+            if (probar(
+              function () { hijos.set(padre, sinHijo); },
+              function () { hijos.set(padre, previo); }
+            )) cambio = true;
+          }
+        });
+      });
+      convergentes.forEach(function (id) {
+        new Set(entradas.get(id)).forEach(function (padre) {
+          var previo = duenos.get(id);
+          if (!actual || previo === padre) return;
+          if (probar(
+            function () { duenos.set(id, padre); },
+            function () {
+              if (previo === undefined) duenos.delete(id);
+              else duenos.set(id, previo);
+            }
+          )) cambio = true;
+        });
+      });
+      if (!cambio) break;
+    }
+    return actual < mejor ? construirFilas() : null;
   }
 
   function mediana(valores) {
@@ -898,6 +1105,9 @@
       }
     }
 
+    var filasPorRamas = ordenarPorRamas(porRango, salidas, entradas, rango);
+    if (filasPorRamas) porRango = filasPorRamas;
+
     var posiciones = new Map();
     visibles.forEach(function (id) { posiciones.set(id, { x: 0, y: 0 }); });
     dummies.forEach(function (id) { posiciones.set(id, { x: 0, y: 0 }); });
@@ -943,7 +1153,7 @@
     }
 
     var segs = segmentosDe(salidas);
-    reducirCruces(segs, porRango, tamanos, posiciones, fijados || {});
+    reducirCruces(segs, porRango, tamanos, posiciones, fijados || {}, rango);
     ordenarFilasPorX(porRango, posiciones);
     separarCajasPorNivel(porRango, tamanos, posiciones, fijados || {});
     alinearPadresAHijos(porRango, salidas, tamanos, posiciones, fijados || {});
@@ -964,7 +1174,7 @@
       colocarFila(filaHijos, deseadosHijos, tamanos, posiciones);
     }
     separarCajasPorNivel(porRango, tamanos, posiciones, fijados || {});
-    reducirCruces(segs, porRango, tamanos, posiciones, fijados || {});
+    reducirCruces(segs, porRango, tamanos, posiciones, fijados || {}, rango);
     /* La flecha se traza de nodo real a nodo real, no por los dummies.
        Hay que deshacer también esos cruces de segmento largo. */
     var segsReales = [];
@@ -974,9 +1184,16 @@
         segsReales.push(arista);
       }
     });
-    reducirCruces(segsReales, porRango, tamanos, posiciones, fijados || {});
+    reducirCruces(segsReales, porRango, tamanos, posiciones, fijados || {}, rango);
     ordenarFilasPorX(porRango, posiciones);
     separarCajasPorNivel(porRango, tamanos, posiciones, fijados || {});
+
+    /* Los nodos virtuales ya cumplieron: no se dibujan, y de aquí en adelante
+       solo ocuparían el hueco al que una caja real podría moverse. */
+    porRango = porRango.map(function (fila) {
+      return fila.filter(function (id) { return visibles.has(id); });
+    });
+    deslizarParaDescruzar(segsReales, porRango, tamanos, posiciones, fijados || {}, rango);
 
     var raizVisible = grafo.raices.filter(function (id) { return visibles.has(id); })[0];
     if (raizVisible) {
@@ -1006,8 +1223,8 @@
       });
     });
 
-    reducirCruces(segs, porRango, tamanos, posiciones, fijados || {});
-    reducirCruces(segsReales, porRango, tamanos, posiciones, fijados || {});
+    var rangoSinAnclajes = anclados.length ? null : rango;
+    reducirCruces(segsReales, porRango, tamanos, posiciones, fijados || {}, rangoSinAnclajes);
     ordenarFilasPorX(porRango, posiciones);
     separarCajasPorNivel(porRango, tamanos, posiciones, fijados || {});
 

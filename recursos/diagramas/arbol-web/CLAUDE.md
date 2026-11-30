@@ -1,36 +1,53 @@
 # CLAUDE.md — `recursos/diagramas/arbol-web/`
 
-Este archivo define **cómo se documentan** las funcionalidades nuevas y los cambios de este proyecto (el visor interactivo del árbol de posturas y creencias). No contiene especificación de ninguna funcionalidad en particular — eso vive siempre en `specs/`.
+Este archivo define **cómo se escriben las especificaciones** del visor interactivo del árbol de posturas y creencias. No especifica ninguna funcionalidad: las especificaciones están en `specs/`.
 
 ## Regla general
 
-Ninguna funcionalidad nueva ni cambio de comportamiento se implementa sin un archivo de especificación en `specs/`, ya sea nuevo o una sección agregada a uno existente. Este `CLAUDE.md` **no** es el lugar para especificar features: solo indica el proceso a seguir.
+Toda funcionalidad nueva y todo cambio de comportamiento requieren una especificación en `specs/`, nueva o ya existente.
 
-## Mapa de `specs/` (qué es cada archivo)
+Corregir un error para que el sistema cumpla lo que ya dice su especificación no requiere cambiarla. Si el error muestra que falta un requisito o que es ambiguo, se agrega o se corrige.
 
-- **`ESPECIFICACION.md`** — especificación maestra/arquitectónica: modelo de datos, topología del grafo, principios técnicos generales. Se actualiza solo ante cambios estructurales o de arquitectura, no para el detalle de una feature puntual.
-- **`requirement.md`** — bitácora histórica del levantamiento de requerimientos original. Ya no se edita; es un registro, no un documento vivo.
-- **`modo-edicion.md`** / **`modo-edicion-mejoras.md`** — especificación del Modo de Edición. Se sigue ampliando: nuevas peticiones se agregan, y debajo de cada una se documentan las decisiones de implementación que la precisan.
-- **`modo-cuestionario.md`**, **`definición-creencias-opcionales.md`**, **`pruebas-creencias-opcionales.md`** — especificaciones de otras features/modos puntuales, mismo criterio: un archivo por feature.
-- **`{N}a-iteracion.md`** — registros históricos de iteraciones completas de trabajo. Se puede seguir esta numeración para iteraciones grandes, pero para una feature concreta se prefiere un archivo con nombre propio (ver abajo).
-- **`6a-8a-iteraciones.md`** — las iteraciones 6ª a 8ª, juntas en un archivo porque son anteriores a que cada iteración tuviera el suyo. Mismo contenido y formato que los `{N}a-iteracion.md`: bugs y mejoras de esa tanda, mezclados. (Antes se llamaba `bugs-y-cambios.md`, un nombre genérico que no decía de qué hablaba.)
-- **`pipeline-de-datos-y-pruebas.md`** — bitácora del camino documento fuente → JSON (`scripts/convertir_posturas_creencias.py`) y de la suite `prueba-modelo.js`. No es una funcionalidad del visor, sino los cimientos de los que dependen todas las vistas.
+## Qué es una especificación
 
-## Cuándo crear un archivo nuevo vs. ampliar uno existente
+Es un documento formal que define **qué debe hacer el sistema** y **cómo se comprueba**. Quien la lea debe entender el comportamiento esperado sin conocer el código ni la conversación de donde salió.
 
-- **Feature o modo nuevo, o un cambio lo bastante grande como para consultarse después por separado:** archivo nuevo en `specs/`, nombrado en español, minúsculas y guiones (ej. `modo-cuestionario.md`, `expandir-colapsar-todo.md`).
-- **Cambio o bug sobre una feature que ya tiene su archivo:** se agrega como sección nueva dentro de ese mismo archivo (ver "Cambios de especificación" abajo), no en uno aparte.
-- **Bug del convertidor, de los datos generados o de la suite de pruebas:** va en `pipeline-de-datos-y-pruebas.md`, aunque se haya descubierto trabajando en otra feature.
-- **Bug o ajuste menor que no pertenece a ninguna feature documentada ni al pipeline:** se abre el archivo de la iteración en curso (`{N}a-iteracion.md`) y se agrega ahí.
+### Estructura
 
-## Formato de un archivo de especificación
+1. **Objetivo:** qué problema resuelve y para quién.
+2. **Alcance:** qué incluye y qué no.
+3. **Requisitos:** numerados (`RF-1`, `RF-2`…; `RNF-1`… para los no funcionales, como rendimiento o compatibilidad). Cada uno describe un solo comportamiento, con «debe», y se puede comprobar.
+4. **Reglas y casos límite:** qué debe pasar en los casos especiales, los vacíos y los errores. Se omite si no hay.
+5. **Criterios de aceptación:** cómo se comprueba cada requisito. Cada criterio indica a cuál corresponde.
 
-Seguir el patrón ya usado en `modo-edicion-mejoras.md` y `requirement.md`:
+Ejemplo:
 
-1. **Petición / Cambios** — qué se pidió, cerca de las palabras de quien lo pidió.
-2. **Preguntas y respuestas** (si hubo preguntas aclaratorias antes de implementar) — se conservan como parte del documento; evitan volver a discutir algo ya resuelto.
-3. **Aclaraciones de implementación / Decisiones tomadas al implementar** — decisiones concretas para cada caso límite, sin modificar el texto de la petición original: solo lo precisan.
+> **RF-1.** Toda respuesta con aclaración debe mostrar un punto en la esquina superior derecha, excepto en el modo Edición.
+>
+> **Criterio de aceptación (RF-1).** En Exploración libre, una respuesta con aclaración muestra el punto y una sin aclaración no. En Edición, ninguna lo muestra.
 
-## Cambios de especificación (cuando algo ya implementado cambia)
+### Qué no lleva
 
-Cuando una funcionalidad ya documentada cambia (nuevos requisitos, revisión de comportamiento después de entregada), se agrega una sección nueva al final del mismo archivo (por ejemplo `## Cambios posteriores` o `## Iteración N`), igual que hace `6a-8a-iteraciones.md` con sus iteraciones numeradas. No se reescribe ni se borra una decisión anterior en silencio: si una decisión nueva reemplaza una vieja, se dice explícitamente en la sección nueva.
+- **Conversación:** citas o paráfrasis de quien hizo la petición, preguntas y respuestas, ni cómo se llegó a una decisión. De cada decisión solo se escribe el requisito que resulta.
+- **Detalles de implementación:** nombres de funciones, variables o clases, causas de errores, alternativas descartadas ni mediciones hechas al programar. Un límite que el sistema debe cumplir sí es un requisito (p. ej. «debe tardar menos de 3 s»).
+- **Historial:** fechas, secciones de «cambios posteriores» ni descripciones de cómo funcionaba antes. El historial queda en git y en los PR.
+
+`ESPECIFICACION.md` es la única excepción a la regla sobre detalles de implementación, porque define la arquitectura: puede describir el modelo de datos, los componentes y las restricciones técnicas.
+
+## Cuando algo cambia
+
+La especificación siempre describe el comportamiento **vigente**. Si algo cambia, se edita, se agrega o se elimina el requisito correspondiente, junto con sus criterios de aceptación. No se agrega una sección al final. Los números de los requisitos eliminados no se reutilizan.
+
+## Dónde va cada especificación
+
+- **Funcionalidad o modo nuevo:** archivo propio en `specs/`, con nombre en español, en minúsculas y con guiones (p. ej. `expandir-colapsar-todo.md`).
+- **Cambio en una funcionalidad que ya tiene especificación:** se edita su archivo.
+- **Requisitos del convertidor, de los datos generados o de las pruebas:** también van en una especificación propia, no en la bitácora `pipeline-de-datos-y-pruebas.md`.
+- **Arquitectura, modelo de datos o principios técnicos generales:** `ESPECIFICACION.md`, solo si hay un cambio estructural.
+
+## Archivos anteriores a este formato
+
+Varios archivos de `specs/` son anteriores a este formato y mezclan peticiones, conversación y detalles técnicos. **Sirven como consulta, no como ejemplo de formato.**
+
+- **Registros históricos:** `requirement.md`, `{N}a-iteracion.md` (o `{N}a-iteración.md`), `6a-8a-iteraciones.md`, `bugs-creencias.md` y `pipeline-de-datos-y-pruebas.md`. Ya no se les agrega contenido.
+- **Los demás, excepto `ESPECIFICACION.md`:** no se reescriben solo por el formato. Si cambia la funcionalidad que describen, se escriben con este formato los requisitos afectados y se elimina el texto que reemplazan. El resto no se toca, salvo que se pida.

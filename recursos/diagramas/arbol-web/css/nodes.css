@@ -23,7 +23,8 @@
   animation-delay: var(--retraso-entrada, 0ms);
 }
 .arista-grupo.entrando .arista-etiqueta-caja,
-.arista-grupo.entrando .arista-etiqueta-texto {
+.arista-grupo.entrando .arista-etiqueta-texto,
+.arista-grupo.entrando .marca-aclaracion {
   opacity: 0;
   animation: etiqueta-entra 260ms ease both;
   animation-delay: calc(var(--retraso-entrada, 0ms) + 320ms);
@@ -36,7 +37,8 @@
   animation-delay: var(--retraso-salida, 0ms);
 }
 .arista-grupo.saliendo .arista-etiqueta-caja,
-.arista-grupo.saliendo .arista-etiqueta-texto {
+.arista-grupo.saliendo .arista-etiqueta-texto,
+.arista-grupo.saliendo .marca-aclaracion {
   animation: etiqueta-sale 200ms ease both;
 }
 @keyframes arista-entra { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -56,13 +58,26 @@
 .arista-grupo.elegida .arista-etiqueta-texto { fill: var(--acento); }
 .arista-grupo.camino .arista-etiqueta-caja { stroke: var(--dorado); }
 .arista-grupo.camino .arista-etiqueta-texto { fill: var(--dorado); }
+/* Marca de las respuestas con aclaración, en flechas y botones. No recibe el
+   mouse: debajo está la caja que abre el tooltip. */
+.marca-aclaracion { pointer-events: none; }
+/* El color del texto principal en cada tema (blanco en el oscuro), también en
+   las elegidas. */
+.punto-aclaracion {
+  fill: var(--texto);
+  stroke: var(--fondo);
+  stroke-width: 1.5;
+}
+.opcion .punto-aclaracion { stroke: var(--nodo-fondo); }
 .arista-grupo.atenuada { opacity: 0.48; }
 .arista-grupo.deshabilitada { opacity: 0.62; }
 
 /* Dos respuestas muy cercanas pueden compartir casi el mismo color de fondo;
    al pasar el cursor por una, un borde más grueso y un brillo blanco marcan
-   dónde termina esa caja. */
-.arista-grupo:hover .arista-etiqueta-caja {
+   dónde termina esa caja. `cercana` la pone renderer.js al acercar el mouse
+   a la flecha o a su respuesta. */
+.arista-grupo:hover .arista-etiqueta-caja,
+.arista-grupo.cercana .arista-etiqueta-caja {
   stroke-width: 2;
   filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.85));
 }
@@ -365,8 +380,10 @@
   .arista-grupo.entrando .arista, .arista-grupo.saliendo .arista,
   .arista-grupo.entrando .arista-etiqueta-caja,
   .arista-grupo.entrando .arista-etiqueta-texto,
+.arista-grupo.entrando .marca-aclaracion,
   .arista-grupo.saliendo .arista-etiqueta-caja,
   .arista-grupo.saliendo .arista-etiqueta-texto,
+.arista-grupo.saliendo .marca-aclaracion,
   .nodo.resaltado .nodo-brillo {
     animation: none;
   }

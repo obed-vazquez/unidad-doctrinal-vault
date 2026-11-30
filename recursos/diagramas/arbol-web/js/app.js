@@ -986,6 +986,32 @@
     };
   }
 
+  /* Título y aclaración de una respuesta: lo comparten el botón y la etiqueta
+     de la flecha para que las dos digan exactamente lo mismo. */
+  function bloquesTooltipRespuesta(rotulo, glosa) {
+    var bloques = ['<h4>' + escapar(rotulo || '…') + '</h4>'];
+    if (glosa) {
+      var yaEmpieza = glosa.toLowerCase().indexOf(rotulo.toLowerCase()) === 0;
+      bloques.push('<p>' + escapar(yaEmpieza ? glosa : rotulo + ', ' + glosa) + '</p>');
+    }
+    return bloques;
+  }
+
+  /* Sin aclaración no hay tooltip: solo repetiría la etiqueta. Se lee de los
+     datos al pasar el mouse para respetar el idioma y las ediciones. */
+  function tooltipDeRespuestaArista(preguntaId, clave) {
+    var pregunta = Estado.datos.questions[preguntaId];
+    var respuesta = pregunta && (pregunta.answers || []).filter(function (r) {
+      return r.key === clave;
+    })[0];
+    if (!respuesta || !respuesta.gloss) return null;
+    var base = 'q.' + preguntaId + '.' + clave;
+    return bloquesTooltipRespuesta(
+      plano(dato(base + '.label', respuesta.label)),
+      plano(dato(base + '.gloss', respuesta.gloss)).trim()
+    ).join('');
+  }
+
   function tooltipDeControl(control) {
     if (!control) return null;
     if (Estado.divulgacion === 'edicion' && Arbol.EditMode) {
@@ -996,11 +1022,7 @@
     if (tipo === 'opcion') {
       var rotulo = control.getAttribute('data-rotulo') || '';
       var glosa = (control.getAttribute('data-glosa') || '').trim();
-      var bloques = ['<h4>' + escapar(rotulo || '…') + '</h4>'];
-      if (glosa) {
-        var yaEmpieza = glosa.toLowerCase().indexOf(rotulo.toLowerCase()) === 0;
-        bloques.push('<p>' + escapar(yaEmpieza ? glosa : rotulo + ', ' + glosa) + '</p>');
-      }
+      var bloques = bloquesTooltipRespuesta(rotulo, glosa);
       // Explica el «↓ N» del botón y, si toca, por qué está más claro.
       var peso = pesoDeRama(control.getAttribute('data-pregunta'),
         control.getAttribute('data-clave'));
@@ -1010,6 +1032,10 @@
             + (peso.densa ? ' ' + t('ramaMasPoblada') : '')) + '</p>');
       }
       return bloques.join('');
+    }
+    if (tipo === 'respuesta-arista') {
+      return tooltipDeRespuestaArista(control.getAttribute('data-pregunta'),
+        control.getAttribute('data-clave'));
     }
     if (tipo === 'asa-nodo' || tipo === 'chincheta') {
       if (tipo === 'asa-nodo' && !control.classList.contains('anclada')) {

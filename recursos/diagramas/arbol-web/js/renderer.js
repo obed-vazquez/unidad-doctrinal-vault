@@ -22,11 +22,62 @@
   var TIP_ESPERA = 500;
   var TIP_OCULTA = 1500;
   var TIP_MOVIMIENTO = 3;
+  /* Margen para dar por «cercana» una flecha, en píxeles de pantalla. Muy
+     alejado, 16 px abarcan medio árbol: por eso hay tope en el mundo. */
+  var RADIO_FLECHA_PX = 16;
+  var RADIO_FLECHA_MAX = 40;
+  var TRAMOS_FLECHA = 24;
 
   function distanciaPuntos(a, b) {
     var dx = a.x - b.x;
     var dy = a.y - b.y;
     return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  function distanciaASegmento(p, a, b) {
+    var dx = b.x - a.x;
+    var dy = b.y - a.y;
+    var largo2 = dx * dx + dy * dy;
+    var t = largo2 ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / largo2 : 0;
+    t = Math.max(0, Math.min(1, t));
+    return distanciaPuntos(p, { x: a.x + dx * t, y: a.y + dy * t });
+  }
+
+  function distanciaACaja(p, caja) {
+    var dx = Math.max(caja.x - p.x, 0, p.x - (caja.x + caja.ancho));
+    var dy = Math.max(caja.y - p.y, 0, p.y - (caja.y + caja.alto));
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  /* Distancia a la curva de Bézier `c` (sus 4 puntos), por tramos rectos. Los
+     puntos de control encierran la curva: si su caja queda fuera del radio,
+     se descarta sin recorrerla. */
+  function distanciaACurva(p, c, radio) {
+    var xs = c.map(function (q) { return q.x; });
+    var ys = c.map(function (q) { return q.y; });
+    var minX = Math.min.apply(null, xs);
+    var minY = Math.min.apply(null, ys);
+    if (distanciaACaja(p, {
+      x: minX, y: minY,
+      ancho: Math.max.apply(null, xs) - minX, alto: Math.max.apply(null, ys) - minY
+    }) > radio) return Infinity;
+    var menor = Infinity;
+    var previo = c[0];
+    for (var i = 1; i <= TRAMOS_FLECHA; i++) {
+      var t = i / TRAMOS_FLECHA;
+      var u = 1 - t;
+      var k0 = u * u * u;
+      var k1 = 3 * u * u * t;
+      var k2 = 3 * u * t * t;
+      var k3 = t * t * t;
+      var punto = {
+        x: k0 * c[0].x + k1 * c[1].x + k2 * c[2].x + k3 * c[3].x,
+        y: k0 * c[0].y + k1 * c[1].y + k2 * c[2].y + k3 * c[3].y
+      };
+      menor = Math.min(menor, distanciaASegmento(p, previo, punto));
+      previo = punto;
+    }
+    return menor;
   }
 
   function crear(nombre, atributos, clase) {
@@ -65,6 +116,19 @@
   function chevronTransform(cx, cy, arriba) {
     var s = CHEVRON_ESCALA;
     return 'translate(' + cx + ',' + cy + ') scale(' + s + ',' + (arriba ? -s : s) + ') translate(-12,-12)';
+  }
+
+  /* Marca de «esta respuesta tiene aclaración»: un punto como los de
+     tradición, en otro color, sobre la esquina superior derecha de la caja.
+     `radio` es el de esa esquina: el centro cae justo en su curva. El contorno
+     lo separa del borde y tapa los 0.75 px de más: el punto se ve de 4 px,
+     entre un dorado normal (3) y uno destacado (4.5). No recibe el mouse
+     (CSS): debajo está la caja que abre el tooltip. */
+  function puntoAclaracion(derecha, arriba, radio) {
+    var entrada = radio * (1 - Math.SQRT1_2);
+    return crear('circle', {
+      cx: derecha - entrada, cy: arriba + entrada, r: 4.75
+    }, 'marca-aclaracion punto-aclaracion');
   }
 
   function ancestro(elemento, selector) {
@@ -684,6 +748,9 @@
             var anchoRotulo = boton.ancho - (boton.anchoConteo || 0);
             g.appendChild(texto(boton.texto, padX + boton.x + anchoRotulo / 2,
               y + alturas.boton / 2, 'opcion-texto'));
+            if (boton.conAclaracion) {
+              g.appendChild(puntoAclaracion(padX + boton.x + boton.ancho, y, 8));
+            }
             if (boton.conteo) {
               g.appendChild(self.conteoDebajo(boton.conteo,
                 padX + boton.x + boton.ancho - 11, y + alturas.boton / 2, 'opcion-conteo'));
@@ -892,6 +959,39 @@
       return extremos;
     },
 
+    /* Id de la flecha de respuesta que corresponde al mouse: la que está justo
+       debajo o, si no hay, la más cercana (línea o etiqueta) dentro del radio.
+       Siempre una sola. En Edición no aplica: tiene sus propios controles. */
+    flechaCercana: function (bajo, clienteX, clienteY) {
+      var self = this;
+      if (!this.contexto || this.contexto.divulgacion === 'edicion') return null;
+      var directa = ancestro(bajo, '.arista-grupo');
+      if (directa && directa.__forma && !directa.classList.contains('saliendo')) {
+        return directa.getAttribute('data-id');
+      }
+      var p = this.aMundo(clienteX, clienteY);
+      var menor = Math.min(RADIO_FLECHA_PX / this.camara.k, RADIO_FLECHA_MAX);
+      var cercana = null;
+      this.aristasDOM.forEach(function (grupo, id) {
+        if (!grupo.__forma || !self.contexto.aristasIds.has(id)) return;
+        var d = Math.min(distanciaACaja(p, grupo.__forma.caja),
+          distanciaACurva(p, grupo.__forma.curva, menor));
+        if (d > menor || (cercana && d === menor)) return;
+        menor = d;
+        cercana = id;
+      });
+      return cercana;
+    },
+
+    marcarFlechaCercana: function (id) {
+      if (this._flechaCercana === id) return;
+      var previa = this.aristasDOM.get(this._flechaCercana);
+      if (previa) previa.classList.remove('cercana');
+      this._flechaCercana = id;
+      var grupo = this.aristasDOM.get(id);
+      if (grupo) grupo.classList.add('cercana');
+    },
+
     dibujarAristas: function () {
       var self = this;
       var contexto = this.contexto;
@@ -920,8 +1020,12 @@
             // resalta su borde para distinguirla de la caja que tapaba.
             // Aquí es SVG normal, así que el brillo lo da el :hover del CSS;
             // esto solo reordena para que la etiqueta quede encima.
+            // Si ya está al frente no se toca: reinsertarla hace que el
+            // navegador dispare otro `pointerenter`, y ese ciclo interrumpía
+            // el :hover (y con él el brillo) en cada cuadro.
             var alFrente = function () {
-              if (grupo.parentNode) grupo.parentNode.appendChild(grupo);
+              var capa = grupo.parentNode;
+              if (capa && capa.lastElementChild !== grupo) capa.appendChild(grupo);
             };
             cajaEtq.addEventListener('pointerenter', alFrente);
             cajaEtq.addEventListener('pointerdown', alFrente);
@@ -996,6 +1100,10 @@
           clases.push('convergencia-activa');
           clasesTrazo.push('convergencia-activa');
         }
+        // El `class` se reescribe entero: sin esto, un repintado la apagaría.
+        if (self._flechaCercana === aristaId && contexto.divulgacion !== 'edicion') {
+          clases.push('cercana');
+        }
         var seguirEntrando = !esNueva && grupo.classList.contains('entrando');
         if ((esNueva || seguirEntrando) && !self.reducirMovimiento()) {
           clases.push('entrando');
@@ -1014,12 +1122,38 @@
         var my = (desde.y + 3 * c1y + 3 * c2y + hasta.y) / 8;
         var caja = grupo.querySelector('.arista-etiqueta-caja');
         var etiqueta = grupo.querySelector('.arista-etiqueta-texto');
+        /* El tooltip de la etiqueta es el de los botones de respuesta. En
+           Edición no hace falta: la aclaración ya se ve en su campo. */
+        [caja, etiqueta].forEach(function (parte) {
+          if (!parte) return;
+          if (contexto.divulgacion === 'edicion') {
+            parte.removeAttribute('data-control');
+            return;
+          }
+          parte.setAttribute('data-control', 'respuesta-arista');
+          parte.setAttribute('data-pregunta', arista.preguntaId || '');
+          parte.setAttribute('data-clave', arista.clave || '');
+        });
         if (caja) {
           var anchoTexto = Arbol.Layout.medir(arista.etiqueta || '', '600 11px ' + Arbol.Layout.PILA);
+          var marca = grupo.querySelector('.marca-aclaracion');
+          if (marca) marca.remove();
           caja.setAttribute('x', mx - anchoTexto / 2 - 8);
           caja.setAttribute('y', my - 10);
           caja.setAttribute('width', Math.max(24, anchoTexto + 16));
+          // En Edición no se marca: ahí la aclaración ya está a la vista.
+          if (arista.glosa && contexto.divulgacion !== 'edicion') {
+            grupo.appendChild(puntoAclaracion(mx - anchoTexto / 2 - 8
+              + Math.max(24, anchoTexto + 16), my - 10, 6));
+          }
           caja.setAttribute('height', 20);
+          grupo.__forma = {
+            curva: [desde, { x: c1x, y: c1y }, { x: c2x, y: c2y }, hasta],
+            caja: {
+              x: mx - anchoTexto / 2 - 8, y: my - 10,
+              ancho: Math.max(24, anchoTexto + 16), alto: 20
+            }
+          };
           if (etiqueta) {
             etiqueta.setAttribute('x', mx);
             etiqueta.setAttribute('y', my);
@@ -1771,16 +1905,32 @@
 
       this.svg.addEventListener('mousemove', function (evento) {
         if (evento.sourceCapabilities && evento.sourceCapabilities.firesTouchEvents) return;
-        if (self.arrastre || self.panorama || self.pellizco) return;
+        if (self.arrastre || self.panorama || self.pellizco) {
+          self.marcarFlechaCercana(null);
+          return;
+        }
         var bajo = elementoBajoPuntero(evento);
         var control = ancestro(bajo, '[data-control], [data-edit-control], [data-edit-campo]');
         var nodoDOM = ancestro(bajo, '.nodo');
         var mx = evento.clientX;
         var my = evento.clientY;
 
+        /* Resaltado y tooltip de la flecha salen del mismo cálculo para que
+           se enciendan y apaguen juntos. Tarjetas y botones tienen prioridad. */
+        var enFlecha = control && control.getAttribute('data-control') === 'respuesta-arista';
+        var flecha = nodoDOM || (control && !enFlecha)
+          ? null : self.flechaCercana(bajo, mx, my);
+        self.marcarFlechaCercana(flecha);
+        if (flecha) {
+          control = self.aristasDOM.get(flecha).querySelector('.arista-etiqueta-caja');
+        }
+
         if (control) {
           self.cancelarTipTimers();
+          // Con la pregunta: dos etiquetas de flechas vecinas pueden tener la
+          // misma clave («A») y el tooltip no cambiaría al pasar de una a otra.
           var clave = 'c:' + (control.getAttribute('data-control') || '')
+            + ':' + (control.getAttribute('data-pregunta') || '')
             + ':' + (control.getAttribute('data-clave') || '')
             + ':' + (control.getAttribute('data-papelera') || '')
             + ':' + (control.getAttribute('data-desanclar') || '');
@@ -1850,6 +2000,7 @@
       });
 
       this.svg.addEventListener('mouseleave', function () {
+        self.marcarFlechaCercana(null);
         self._ultimoPuntoTip = null;
         self._tipNodoId = null;
         self.ocultarTooltip();

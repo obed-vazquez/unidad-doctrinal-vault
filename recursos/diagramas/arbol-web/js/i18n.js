@@ -649,10 +649,10 @@
       'Canon neotestamentario restringido*': 'Restricted New Testament Canon*',
       'Carismáticos': 'Charismatics',
       'Depravación Total del hombre': 'Total Depravity of Man',
-      'Postura del Lunático': 'Lunatic Posture',
+      'Postura del Lunático': 'Lunatic View',
       'Miticismo': 'Mythicism',
       'Sin-nombre': 'Unnamed',
-      'Modalismo / Unicitarismo / Unicitarianismo': 'Modalism / Oneness / Unitarianism'
+      'Modalismo / Unicitarismo / Unicitarianismo': 'Modalism / Oneness Theology'
     };
     Object.keys(correcciones).forEach(function (clave) {
       if (cacheTrad[clave] && cacheTrad[clave] !== correcciones[clave]) {

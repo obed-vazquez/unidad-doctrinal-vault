@@ -28,7 +28,6 @@ const ventana = {
   cancelAnimationFrame: () => {},
   setTimeout,
   clearTimeout
-  cancelAnimationFrame: () => {}
 };
 ventana.window = ventana;
 
@@ -90,15 +89,85 @@ function tradicion(nombre) {
 }
 const nodoDe = (pid) => grafo.idDePostura(pid);
 
-// Postura A y B son hermanas: mismo camino salvo la última respuesta.
-const POSTURA_A = postura('P98');   // Diotelitismo
-const POSTURA_B = postura('P97');   // Monotelitismo / monotelismo
-const POSTURA_C = postura('P75');   // Gracia Irresistible, por otra rama
-const POSTURA_D = postura('P89');   // Docetismo
-const RELIGION_A = tradicion('Nestorianismo');
-const RELIGION_B = tradicion('Judaísmo rabínico/talmúdico');
+/* Los sujetos se eligen por su lugar en el árbol, no por id: los ids se
+   renumeran cada vez que el documento gana o pierde una postura. */
+const nodoPostura = (pid) => grafo.nodos.get(nodoDe(pid));
+const unaEntrada = (pid) => nodoPostura(pid).entradas.length === 1;
+const conNombre = (pid) => !datos.postures[pid].is_unnamed;
+
+// Todo lo que hay por encima de una postura, subiendo por el grafo. Es la
+// cuenta independiente contra la que se compara lo que resuelve el panel.
+function arribaDe(pid) {
+  const nodos = new Set();
+  const preguntas = new Set();
+  const pila = [nodoDe(pid)];
+  while (pila.length) {
+    grafo.nodos.get(pila.pop()).entradas.forEach((a) => {
+      if (a.tipo === 'respuesta') preguntas.add(a.preguntaId);
+      if (nodos.has(a.desde)) return;
+      nodos.add(a.desde);
+      pila.push(a.desde);
+    });
+  }
+  return { nodos, preguntas };
+}
+const profundidad = (pid) => arribaDe(pid).preguntas.size;
+
+// Pregunta de dos respuestas, ambas a posturas con nombre y de una sola
+// entrada, planteada por una postura también de una sola entrada. La más
+// profunda de todas: así su camino pasa por convergencias y varios ejes.
+const PREGUNTA_AB = Object.values(datos.questions).filter((q) =>
+  q.answers.length === 2 && q.origin_posture_ids.length === 1
+  && !datos.postures[q.origin_posture_ids[0]].is_root
+  && unaEntrada(q.origin_posture_ids[0])
+  && q.answers.every((a) => conNombre(a.target_posture_id) && unaEntrada(a.target_posture_id)))
+  .sort((a, b) => profundidad(b.answers[0].target_posture_id)
+    - profundidad(a.answers[0].target_posture_id))[0];
+const RESPUESTA_A = PREGUNTA_AB.answers[1];
+const ID_A = RESPUESTA_A.target_posture_id;
+const ID_B = PREGUNTA_AB.answers[0].target_posture_id;
+// La postura que plantea la pregunta, y la pregunta que lleva hasta ella.
+const ID_ORIGEN = PREGUNTA_AB.origin_posture_ids[0];
+const PREGUNTA_ORIGEN = nodoPostura(ID_ORIGEN).entradas[0].preguntaId;
+const arribaA = arribaDe(ID_A);
+
+// Otra rama: ni por encima ni por debajo de A, y con otra pregunta.
+const enOtraRama = (pid) => unaEntrada(pid) && nodoPostura(pid).entradas[0].tipo === 'respuesta'
+  && nodoPostura(pid).entradas[0].preguntaId !== PREGUNTA_AB.id
+  && !arribaA.nodos.has(nodoDe(pid)) && !arribaDe(pid).nodos.has(nodoDe(ID_A));
+const ID_C = posturas.map((p) => p.posturaIds[0])
+  .filter((pid) => conNombre(pid) && enOtraRama(pid))
+  .sort((a, b) => profundidad(b) - profundidad(a))[0];
+const PREGUNTA_C = nodoPostura(ID_C).entradas[0].preguntaId;
+
+// Destino de una respuesta cuya aclaración no se repite en el documento.
+const normal = (texto) => Busqueda.normalizar
+  ? Busqueda.normalizar(texto) : String(texto).toLowerCase();
+const RESPUESTA_D = Object.values(datos.questions)
+  .reduce((todas, q) => todas.concat(q.answers), [])
+  .filter((a) => a.gloss && unaEntrada(a.target_posture_id)
+    && posturas.filter((p) => p.busqueda.indexOf(normal(a.gloss)) !== -1).length <= 1)[0];
+const ID_D = RESPUESTA_D.target_posture_id;
+
+// Una religión profunda, y otra fuera del camino de A, ambas de una postura.
+const religionesSimples = tradiciones.filter((t) =>
+  t.posturaIds.length === 1 && unaEntrada(t.posturaIds[0]));
+const RELIGION_A = religionesSimples.slice().sort((a, b) =>
+  profundidad(b.posturaIds[0]) - profundidad(a.posturaIds[0]))[0];
+const ID_RELIGION_A = RELIGION_A.posturaIds[0];
+const RELIGION_B = religionesSimples.filter((t) => t !== RELIGION_A
+  && enOtraRama(t.posturaIds[0]))[0];
+const ID_RELIGION_B = RELIGION_B.posturaIds[0];
+
+const POSTURA_A = postura(ID_A);
+const POSTURA_B = postura(ID_B);
+const POSTURA_C = postura(ID_C);
+const POSTURA_D = postura(ID_D);
 
 console.log('\n== Sujetos de prueba ==');
+console.log('  A=' + POSTURA_A.nombre + ' · B=' + POSTURA_B.nombre + ' · C=' + POSTURA_C.nombre
+  + ' · D=' + POSTURA_D.nombre + ' · religiones: ' + RELIGION_A.nombre + ', '
+  + RELIGION_B.nombre);
 comprobar('los seis sujetos del documento existen en el corpus',
   !!(POSTURA_A && POSTURA_B && POSTURA_C && POSTURA_D && RELIGION_A && RELIGION_B));
 
@@ -106,19 +175,20 @@ comprobar('los seis sujetos del documento existen en el corpus',
 
 console.log('\n== Pregunta y respuesta que definen una postura ==');
 
-const entradaA = Creencias.entradaDePostura(grafo, datos, 'P98');
-comprobar('la entrada de Diotelitismo es la pregunta de Getsemaní',
-  entradaA && entradaA.pregunta.id === 'Q50', entradaA && entradaA.pregunta.id);
+const entradaA = Creencias.entradaDePostura(grafo, datos, ID_A);
+comprobar('la entrada de una postura es la pregunta que lleva a ella',
+  entradaA && entradaA.pregunta.id === PREGUNTA_AB.id, entradaA && entradaA.pregunta.id);
 comprobar('con la respuesta que efectivamente lleva a ella',
-  entradaA && entradaA.clave === 'B' && entradaA.respuesta.key === 'B',
+  entradaA && entradaA.clave === RESPUESTA_A.key && entradaA.respuesta.key === RESPUESTA_A.key,
   entradaA && entradaA.clave);
 
-/* El caso que delataba el defecto: P96 plantea la pregunta de Getsemaní, pero
-   la que lleva HASTA P96 es la anterior. Antes se tomaba la que plantea. */
-const entradaP96 = Creencias.entradaDePostura(grafo, datos, 'P96');
+/* El caso que delataba el defecto: una postura plantea una pregunta, pero la
+   que lleva HASTA ella es la anterior. Antes se tomaba la que plantea. */
+const entradaOrigen = Creencias.entradaDePostura(grafo, datos, ID_ORIGEN);
 comprobar('una postura que plantea pregunta propia se indexa por la que lleva a ella',
-  entradaP96 && entradaP96.pregunta.id === 'Q49',
-  entradaP96 && entradaP96.pregunta.id);
+  entradaOrigen && entradaOrigen.pregunta.id === PREGUNTA_ORIGEN
+  && PREGUNTA_ORIGEN !== PREGUNTA_AB.id,
+  entradaOrigen && entradaOrigen.pregunta.id);
 
 comprobar('la respuesta devuelta siempre pertenece a la pregunta devuelta',
   posturas.every((p) => {
@@ -131,30 +201,33 @@ comprobar('la respuesta devuelta siempre pertenece a la pregunta devuelta',
 
 console.log('\n== Búsqueda por pregunta y por respuesta ==');
 
-const porGetsemani = Busqueda.filtrar(posturas, 'getseman').map((p) => p.posturaIds[0]);
+const TEXTO_AB = PREGUNTA_AB.formal_text;
+const porPregunta = Busqueda.filtrar(posturas, TEXTO_AB).map((p) => p.posturaIds[0]);
 comprobar('buscar la pregunta devuelve las posturas que esa pregunta abre',
-  porGetsemani.indexOf('P97') !== -1 && porGetsemani.indexOf('P98') !== -1,
-  porGetsemani.join(','));
+  porPregunta.indexOf(ID_B) !== -1 && porPregunta.indexOf(ID_A) !== -1,
+  porPregunta.join(','));
 comprobar('y no la postura que la formula',
-  porGetsemani.indexOf('P96') === -1, porGetsemani.join(','));
+  porPregunta.indexOf(ID_ORIGEN) === -1, porPregunta.join(','));
 
 const porRaiz = Busqueda.filtrar(posturas, 'universo fue causado').map((p) => p.posturaIds[0]);
 comprobar('buscar la pregunta raíz encuentra Creacionismo',
   porRaiz.indexOf('P1') !== -1, porRaiz.join(','));
 
-const porRespuesta = Busqueda.filtrar(posturas, 'solo apariencia').map((p) => p.posturaIds[0]);
+const porRespuesta = Busqueda.filtrar(posturas, RESPUESTA_D.gloss).map((p) => p.posturaIds[0]);
 comprobar('buscar el texto de una respuesta devuelve solo su destino',
-  porRespuesta.length === 1 && porRespuesta[0] === 'P89', porRespuesta.join(','));
+  porRespuesta.length === 1 && porRespuesta[0] === ID_D, porRespuesta.join(','));
 
 comprobar('la búsqueda ignora acentos y mayúsculas',
-  Busqueda.filtrar(posturas, 'GETSEMANÍ').length === porGetsemani.length);
+  Busqueda.filtrar(posturas, TEXTO_AB.toUpperCase()).length === porPregunta.length
+  && Busqueda.filtrar(posturas, TEXTO_AB.normalize('NFD').replace(/[\u0300-\u036f]/g, ''))
+    .length === porPregunta.length);
 
 comprobar('un texto que no existe no devuelve nada',
   Busqueda.filtrar(posturas, 'xyzxyz-no-existe').length === 0);
 
 comprobar('las religiones se buscan por nombre, no por pregunta',
-  Busqueda.filtrar(tradiciones, 'Nestorianismo').length === 1
-  && Busqueda.filtrar(tradiciones, 'getseman').length === 0);
+  Busqueda.filtrar(tradiciones, RELIGION_A.nombre).indexOf(RELIGION_A) !== -1
+  && Busqueda.filtrar(tradiciones, TEXTO_AB).length === 0);
 
 /* -------------------------------------------------- posturas sin nombre -- */
 
@@ -164,11 +237,14 @@ comprobar('entran en la lista para poder buscarlas',
   posturas.some((p) => p.sinNombre));
 comprobar('el panel no las enseña mientras no se busque nada',
   Busqueda.visiblesEnPanel(posturas, '', []).every((p) => !p.sinNombre));
+const unaSinNombrePrevia = posturas.filter((p) => p.sinNombre)[0];
+const textoSinNombre = Creencias.entradaDePostura(grafo, datos,
+  unaSinNombrePrevia.posturaIds[0]).pregunta.formal_text;
 comprobar('al buscar sí aparecen',
-  Busqueda.visiblesEnPanel(Busqueda.filtrar(posturas, 'getseman'), 'getseman', [])
-    .length === porGetsemani.length);
+  Busqueda.visiblesEnPanel(Busqueda.filtrar(posturas, textoSinNombre), textoSinNombre, [])
+    .indexOf(unaSinNombrePrevia) !== -1);
 
-const unaSinNombre = posturas.filter((p) => p.sinNombre)[0];
+const unaSinNombre = unaSinNombrePrevia;
 comprobar('una vez marcada sigue a la vista aunque se borre la búsqueda',
   Busqueda.visiblesEnPanel(posturas, '', [unaSinNombre.posturaIds[0]])
     .some((p) => p.posturaIds[0] === unaSinNombre.posturaIds[0]));
@@ -187,10 +263,10 @@ const aperturaA = Creencias.apertura(grafo, datos, [POSTURA_A]);
 const aperturaReligionA = Creencias.apertura(grafo, datos, [RELIGION_A]);
 
 comprobar('la apertura de una postura llega hasta su nodo',
-  aperturaA.nodos.has(nodoDe('P98')));
+  aperturaA.nodos.has(nodoDe(ID_A)));
 comprobar('y trae las respuestas de todo su camino',
-  Object.keys(aperturaA.respuestas).length === 13,
-  String(Object.keys(aperturaA.respuestas).length));
+  Object.keys(aperturaA.respuestas).sort().join() === Array.from(arribaA.preguntas).sort().join(),
+  Object.keys(aperturaA.respuestas).length + ' de ' + arribaA.preguntas.size);
 
 const soloRaiz = Arbol.nodosVisibles(grafo, {}, 'indagatorio', null, null);
 comprobar('sin panel, el indagatorio arranca solo con la raíz',
@@ -200,22 +276,22 @@ comprobar('sin panel, el indagatorio arranca solo con la raíz',
    recorridos que se dibujan a partir de las respuestas. */
 const conReligion = Arbol.nodosVisibles(grafo, {}, 'indagatorio', null, aperturaReligionA);
 comprobar('marcar una religión abre el árbol hasta su postura en indagatorio',
-  conReligion.has(nodoDe('P93')), 'visibles=' + conReligion.size);
+  conReligion.has(nodoDe(ID_RELIGION_A)), 'visibles=' + conReligion.size);
 comprobar('y también en limpio',
-  Arbol.nodosVisibles(grafo, {}, 'limpio', null, aperturaReligionA).has(nodoDe('P93')));
+  Arbol.nodosVisibles(grafo, {}, 'limpio', null, aperturaReligionA).has(nodoDe(ID_RELIGION_A)));
 
 comprobar('en el cuestionario las religiones no aportan resaltado',
   Creencias.resaltadoDeTradiciones(grafo, datos, [RELIGION_A], 'cuestionario').size === 0);
 comprobar('fuera del cuestionario el resaltado cubre el camino entero',
   Creencias.resaltadoDeTradiciones(grafo, datos, [RELIGION_A], 'indagatorio')
-    .has(nodoDe('P93')));
+    .has(nodoDe(ID_RELIGION_A)));
 
 const coincidentesPostura = Creencias.nodosCoincidentes(grafo, [POSTURA_A]);
 comprobar('la postura marcada coincide con su tarjeta en el árbol',
-  coincidentesPostura.size === 1 && coincidentesPostura.has(nodoDe('P98')));
+  coincidentesPostura.size === 1 && coincidentesPostura.has(nodoDe(ID_A)));
 const coincidentesReligion = Creencias.nodosCoincidentes(grafo, [RELIGION_A]);
 comprobar('la religión marcada coincide con la tarjeta de su postura',
-  coincidentesReligion.size >= 1 && coincidentesReligion.has(nodoDe('P93')));
+  coincidentesReligion.size >= 1 && coincidentesReligion.has(nodoDe(ID_RELIGION_A)));
 
 /* ------------------------------ cada recorrido conserva su regla --------- */
 
@@ -223,30 +299,30 @@ console.log('\n== El panel suma sin romper el recorrido ==');
 
 const indagatorioA = Arbol.nodosVisibles(grafo, {}, 'indagatorio', null, aperturaA);
 comprobar('el indagatorio sigue revelando el hermano de cada respuesta',
-  indagatorioA.has(nodoDe('P97')), 'no apareció Monotelitismo');
+  indagatorioA.has(nodoDe(ID_B)), 'no apareció ' + POSTURA_B.nombre);
 comprobar('y lo deja atenuado, no como parte de la ruta',
-  Arbol.nodosDeshabilitados(grafo, {}, indagatorioA, aperturaA).has(nodoDe('P97')));
+  Arbol.nodosDeshabilitados(grafo, {}, indagatorioA, aperturaA).has(nodoDe(ID_B)));
 comprobar('sin atenuar nunca los nodos de la propia ruta',
-  !Arbol.nodosDeshabilitados(grafo, {}, indagatorioA, aperturaA).has(nodoDe('P98')));
+  !Arbol.nodosDeshabilitados(grafo, {}, indagatorioA, aperturaA).has(nodoDe(ID_A)));
 
 const limpioA = Arbol.nodosVisibles(grafo, {}, 'limpio', null, aperturaA);
 comprobar('el limpio sigue enseñando una sola rama por pregunta',
-  limpioA.has(nodoDe('P98')) && !limpioA.has(nodoDe('P97')));
+  limpioA.has(nodoDe(ID_A)) && !limpioA.has(nodoDe(ID_B)));
 
 const expandidos = new Set();
 const exploracionA = Arbol.nodosVisibles(grafo, {}, 'exploracion', expandidos, aperturaA);
 comprobar('en exploración la apertura abre la ruta sin tocar lo expandido',
-  exploracionA.has(nodoDe('P98')) && expandidos.size === 0);
+  exploracionA.has(nodoDe(ID_A)) && expandidos.size === 0);
 
 const exploracionReligion = Arbol.nodosVisibles(grafo, {}, 'exploracion', new Set(), aperturaReligionA);
 comprobar('en exploración una religión deja visibles sus nodos (no los oculta)',
-  exploracionReligion.has(nodoDe('P93')), 'visibles=' + exploracionReligion.size);
+  exploracionReligion.has(nodoDe(ID_RELIGION_A)), 'visibles=' + exploracionReligion.size);
 
 /* Dos posturas contrapuestas: las dos ramas quedan a la vista. */
 const aperturaAB = Creencias.apertura(grafo, datos, [POSTURA_A, POSTURA_B]);
 const indagatorioAB = Arbol.nodosVisibles(grafo, {}, 'indagatorio', null, aperturaAB);
 comprobar('dos posturas contrarias abren sus dos ramas',
-  indagatorioAB.has(nodoDe('P97')) && indagatorioAB.has(nodoDe('P98')));
+  indagatorioAB.has(nodoDe(ID_B)) && indagatorioAB.has(nodoDe(ID_A)));
 
 /* ------------------------ cuestionario: solo preguntas definitorias ------- */
 
@@ -261,24 +337,26 @@ function idsPreguntasDefinitorias(posturaIds) {
   return ids;
 }
 
-const definitoriasA = idsPreguntasDefinitorias(['P98']);
+const definitoriasA = idsPreguntasDefinitorias([ID_A]);
 comprobar('una postura muestra solo su pregunta definitoria (no ancestros)',
-  definitoriasA.size === 1 && definitoriasA.has('Q50'), Array.from(definitoriasA).join(','));
+  definitoriasA.size === 1 && definitoriasA.has(PREGUNTA_AB.id), Array.from(definitoriasA).join(','));
 
-const definitoriasAB = idsPreguntasDefinitorias(['P97', 'P98']);
+const definitoriasAB = idsPreguntasDefinitorias([ID_B, ID_A]);
 comprobar('dos posturas hermanas comparten una sola pregunta definitoria',
-  definitoriasAB.size === 1 && definitoriasAB.has('Q50'), Array.from(definitoriasAB).join(','));
+  definitoriasAB.size === 1 && definitoriasAB.has(PREGUNTA_AB.id), Array.from(definitoriasAB).join(','));
 
-const definitoriasAC = idsPreguntasDefinitorias(['P98', 'P75']);
+const definitoriasAC = idsPreguntasDefinitorias([ID_A, ID_C]);
 comprobar('dos posturas de ramas distintas muestran sus dos preguntas definitorias',
   definitoriasAC.size === 2
-  && definitoriasAC.has('Q50') && definitoriasAC.has('Q39'),
+  && definitoriasAC.has(PREGUNTA_AB.id) && definitoriasAC.has(PREGUNTA_C),
   Array.from(definitoriasAC).join(','));
 
-const definitoriasMonopro = idsPreguntasDefinitorias(['P94']);
-comprobar('Monoprosopismo: solo Q48, no las preguntas ancestro del camino',
-  definitoriasMonopro.size === 1 && definitoriasMonopro.has('Q48'),
-  Array.from(definitoriasMonopro).join(','));
+// Una postura intermedia (tiene preguntas arriba y abajo): la que plantea la
+// pregunta de A y B.
+const definitoriasIntermedia = idsPreguntasDefinitorias([ID_ORIGEN]);
+comprobar('postura intermedia: solo su pregunta, no las preguntas ancestro del camino',
+  definitoriasIntermedia.size === 1 && definitoriasIntermedia.has(PREGUNTA_ORIGEN),
+  Array.from(definitoriasIntermedia).join(','));
 
 comprobar('en el nodo raíz no hay postura seleccionable (solo Existencia)',
   !!(datos.postures.PR1 && datos.postures.PR1.is_root));
@@ -299,33 +377,33 @@ comprobar('Creacionismo con Q1 ya respondida no cuenta como pendiente en el quiz
 comprobar('Creacionismo sigue marcado en el panel aunque Q1 ya esté respondida',
   estadoQ1Contestada.posturasSueltas.indexOf('P1') !== -1);
 
-const resolucionP98 = Busqueda.resolver(grafo, datos, POSTURA_A);
-const entradaP98 = Creencias.entradaDePostura(grafo, datos, 'P98');
+const resolucionA = Busqueda.resolver(grafo, datos, POSTURA_A);
+const entradaDeA = Creencias.entradaDePostura(grafo, datos, ID_A);
 const rutasSinDefinitoria = {};
-Object.keys(resolucionP98.respuestas).forEach(function (qid) {
-  if (qid !== entradaP98.pregunta.id) rutasSinDefinitoria[qid] = resolucionP98.respuestas[qid];
+Object.keys(resolucionA.respuestas).forEach(function (qid) {
+  if (qid !== entradaDeA.pregunta.id) rutasSinDefinitoria[qid] = resolucionA.respuestas[qid];
 });
 const visiblesQuiz = Arbol.nodosVisibles(grafo, rutasSinDefinitoria, 'limpio', null);
-let q50Pendiente = false;
+let definitoriaPendiente = false;
 visiblesQuiz.forEach(function (id) {
   var n = grafo.nodos.get(id);
-  if (n && n.preguntaId === entradaP98.pregunta.id
-    && rutasSinDefinitoria[n.preguntaId] == null) q50Pendiente = true;
+  if (n && n.preguntaId === entradaDeA.pregunta.id
+    && rutasSinDefinitoria[n.preguntaId] == null) definitoriaPendiente = true;
 });
 comprobar('Explorar en cuestionario deja pendiente la pregunta definitoria',
-  q50Pendiente);
+  definitoriaPendiente);
 
-const pendientesExplorado = Creencias.preguntasDefinitorias(grafo, datos, ['P94']);
-comprobar('tras Explorar Monoprosopismo solo se muestra su pregunta definitoria',
-  pendientesExplorado.length === 1 && pendientesExplorado[0].preguntaId === 'Q48',
+const pendientesExplorado = Creencias.preguntasDefinitorias(grafo, datos, [ID_ORIGEN]);
+comprobar('tras Explorar la postura intermedia solo se muestra su pregunta definitoria',
+  pendientesExplorado.length === 1 && pendientesExplorado[0].preguntaId === PREGUNTA_ORIGEN,
   pendientesExplorado.map(function (n) { return n.preguntaId; }).join(','));
 
-const POSTURA_MONO = postura('P94');
-const resolucionP94 = Busqueda.resolver(grafo, datos, POSTURA_MONO);
-const entradaP94 = Creencias.entradaDePostura(grafo, datos, 'P94');
-const rutasMonopro = {};
-Object.keys(resolucionP94.respuestas).forEach(function (qid) {
-  if (qid !== entradaP94.pregunta.id) rutasMonopro[qid] = resolucionP94.respuestas[qid];
+const POSTURA_INTERMEDIA = postura(ID_ORIGEN);
+const resolucionIntermedia = Busqueda.resolver(grafo, datos, POSTURA_INTERMEDIA);
+const entradaIntermedia = Creencias.entradaDePostura(grafo, datos, ID_ORIGEN);
+const rutasIntermedia = {};
+Object.keys(resolucionIntermedia.respuestas).forEach(function (qid) {
+  if (qid !== entradaIntermedia.pregunta.id) rutasIntermedia[qid] = resolucionIntermedia.respuestas[qid];
 });
 const estadoExplorado = {
   grafo: grafo,
@@ -333,28 +411,28 @@ const estadoExplorado = {
   divulgacion: 'cuestionario',
   panelAbierto: false,
   posturasSueltas: [],
-  posturasExploradasCuestionario: ['P94'],
-  rutasExploradas: rutasMonopro,
+  posturasExploradasCuestionario: [ID_ORIGEN],
+  rutasExploradas: rutasIntermedia,
   respuestas: {}
 };
-comprobar('Monoprosopismo explorado activa modo definitorias',
+comprobar('la postura intermedia explorada activa modo definitorias',
   Creencias.enModoDefinitoriasCuestionario(estadoExplorado));
 const defsExplorado = Creencias.preguntasDefinitorias(
   grafo, datos, Creencias.posturasConPreguntaEnCuestionario(estadoExplorado));
 let limpioPendientes = 0;
-Arbol.nodosVisibles(grafo, rutasMonopro, 'limpio', null).forEach(function (id) {
+Arbol.nodosVisibles(grafo, rutasIntermedia, 'limpio', null).forEach(function (id) {
   var n = grafo.nodos.get(id);
-  if (n && n.preguntaId && rutasMonopro[n.preguntaId] == null) limpioPendientes++;
+  if (n && n.preguntaId && rutasIntermedia[n.preguntaId] == null) limpioPendientes++;
 });
 comprobar('el escaneo limpio mostraría convergencias extra (regresión)',
   limpioPendientes > 1, 'pendientes=' + limpioPendientes);
-comprobar('pero modo definitorias sigue mostrando solo Q48',
-  defsExplorado.length === 1 && defsExplorado[0].preguntaId === 'Q48',
+comprobar('pero modo definitorias sigue mostrando solo la suya',
+  defsExplorado.length === 1 && defsExplorado[0].preguntaId === PREGUNTA_ORIGEN,
   defsExplorado.map(function (n) { return n.preguntaId; }).join(','));
 
 const aperturaAC = Creencias.apertura(grafo, datos, [POSTURA_A, POSTURA_C]);
 comprobar('dos posturas de ramas distintas abren las dos',
-  aperturaAC.nodos.has(nodoDe('P98')) && aperturaAC.nodos.has(nodoDe('P75')));
+  aperturaAC.nodos.has(nodoDe(ID_A)) && aperturaAC.nodos.has(nodoDe(ID_C)));
 
 /* -------------------------------- el panel no reescribe nada del usuario - */
 
@@ -394,7 +472,7 @@ comprobar('y habilitado en el resto',
 comprobar('el panel solo pinta si está abierto y hay algo marcado',
   !Creencias.afectaArbol(false, [RELIGION_A], [])
   && !Creencias.afectaArbol(true, [], [])
-  && Creencias.afectaArbol(true, [], ['P98']));
+  && Creencias.afectaArbol(true, [], [ID_A]));
 
 /* ------------------------------------------ expansión por recorrido ------ */
 
@@ -444,23 +522,24 @@ Estado.divulgacion = 'indagatorio';
 Estado.rutasExploradas = Creencias.apertura(grafo, datos, [POSTURA_A]).respuestas;
 
 comprobar('la rama fijada se ve sin que el usuario respondiera nada',
-  Estado.visibles().has(nodoDe('P98')));
+  Estado.visibles().has(nodoDe(ID_A)));
 
 Estado.divulgacion = 'cuestionario';
 comprobar('y sigue rigiendo dentro del cuestionario',
-  Object.keys(Estado.respuestasEfectivas()).length === 13,
-  String(Object.keys(Estado.respuestasEfectivas()).length));
+  Object.keys(Estado.respuestasEfectivas()).sort().join()
+    === Array.from(arribaA.preguntas).sort().join(),
+  Object.keys(Estado.respuestasEfectivas()).length + ' de ' + arribaA.preguntas.size);
 
 Estado.divulgacion = 'limpio';
 comprobar('en limpio dibuja su rama y no la hermana',
-  Estado.visibles().has(nodoDe('P98')) && !Estado.visibles().has(nodoDe('P97')));
+  Estado.visibles().has(nodoDe(ID_A)) && !Estado.visibles().has(nodoDe(ID_B)));
 
 Estado.aperturaCreencias = Creencias.apertura(grafo, datos, [RELIGION_B]);
 const conAmbas = Estado.visibles();
 Estado.aperturaCreencias = null;
 comprobar('cerrar el panel no colapsa la rama fijada',
-  conAmbas.has(nodoDe('P11')) && Estado.visibles().has(nodoDe('P98'))
-  && !Estado.visibles().has(nodoDe('P11')));
+  conAmbas.has(nodoDe(ID_RELIGION_B)) && Estado.visibles().has(nodoDe(ID_A))
+  && !Estado.visibles().has(nodoDe(ID_RELIGION_B)));
 
 /* ---------------- «Sin respuesta» tras «Explorar» en cuestionario -------- */
 
@@ -484,12 +563,20 @@ function preguntasPendientesQuiz(estado) {
   return lista.sort();
 }
 
-const posturasNino = Busqueda.filtrar(posturas, 'Cuando un niño');
-comprobar('la búsqueda «Cuando un niño» devuelve dos posturas sin nombre',
-  posturasNino.length === 2
-  && posturasNino.every((p) => p.sinNombre)
-  && posturasNino.some((p) => p.posturaIds[0] === 'P64')
-  && posturasNino.some((p) => p.posturaIds[0] === 'P70'));
+// Una pregunta cuyas respuestas llevan todas a posturas sin nombre, con algún
+// ancestro de varios ejes: al responderla quedan abiertos los otros ejes.
+const PREGUNTA_SN = Object.values(datos.questions).find((q) =>
+  q.answers.length === 2
+  && q.answers.every((a) => !conNombre(a.target_posture_id) && unaEntrada(a.target_posture_id))
+  && Array.from(arribaDe(q.answers[0].target_posture_id).nodos).some((id) =>
+    grafo.nodos.get(id).salidas.filter((a) => a.tipo === 'eje').length > 1));
+const idsSinNombre = PREGUNTA_SN.answers.map((a) => a.target_posture_id);
+const ID_SN = idsSinNombre[0];
+const posturasSN = Busqueda.filtrar(posturas, PREGUNTA_SN.formal_text);
+comprobar('buscar esa pregunta devuelve sus dos posturas sin nombre',
+  posturasSN.length === 2 && posturasSN.every((p) => p.sinNombre)
+  && idsSinNombre.every((pid) => posturasSN.some((p) => p.posturaIds[0] === pid)),
+  PREGUNTA_SN.id + ': ' + posturasSN.map((p) => p.posturaIds[0]).join(','));
 
 Estado.respuestas = {};
 Estado.rutasExploradas = {};
@@ -497,34 +584,36 @@ Estado.ramasSinRespuesta = {};
 Estado.posturasExploradasCuestionario = [];
 Estado.divulgacion = 'cuestionario';
 
-const POSTURA_NINO = posturasNino.find((p) => p.posturaIds[0] === 'P64');
-const resolucionNino = Busqueda.resolver(grafo, datos, POSTURA_NINO);
-const entradaNino = Creencias.entradaDePostura(grafo, datos, 'P64');
-const rutasNino = {};
-Object.keys(resolucionNino.respuestas).forEach(function (qid) {
-  if (qid !== entradaNino.pregunta.id) rutasNino[qid] = resolucionNino.respuestas[qid];
+const POSTURA_SN = posturasSN.find((p) => p.posturaIds[0] === ID_SN);
+const resolucionSN = Busqueda.resolver(grafo, datos, POSTURA_SN);
+const entradaSN = Creencias.entradaDePostura(grafo, datos, ID_SN);
+const rutasSN = {};
+Object.keys(resolucionSN.respuestas).forEach(function (qid) {
+  if (qid !== entradaSN.pregunta.id) rutasSN[qid] = resolucionSN.respuestas[qid];
 });
-Estado.rutasExploradas = rutasNino;
-Estado.posturasExploradasCuestionario = ['P64'];
+Estado.rutasExploradas = rutasSN;
+Estado.posturasExploradasCuestionario = [ID_SN];
 
-Estado.responder(entradaNino.pregunta.id, entradaNino.clave);
+Estado.responder(entradaSN.pregunta.id, entradaSN.clave);
 Estado.posturasExploradasCuestionario = Creencias.retirarPosturasContestadas(
-  grafo, datos, Estado.posturasExploradasCuestionario, entradaNino.pregunta.id);
+  grafo, datos, Estado.posturasExploradasCuestionario, entradaSN.pregunta.id);
 
 const antesSinRespuesta = preguntasPendientesQuiz(Estado);
 comprobar('tras responder la definitoria quedan preguntas laterales abiertas',
-  antesSinRespuesta.indexOf('Q23') !== -1, antesSinRespuesta.join(','));
+  antesSinRespuesta.length > 0
+  && antesSinRespuesta.indexOf(entradaSN.pregunta.id) === -1, antesSinRespuesta.join(','));
+const LATERAL = antesSinRespuesta[0];
 
-Estado.marcarSinRespuesta('Q23');
+Estado.marcarSinRespuesta(LATERAL);
 comprobar('marcar «Sin respuesta» conserva la marca en ramasSinRespuesta',
-  !!Estado.ramasSinRespuesta.Q23);
+  !!Estado.ramasSinRespuesta[LATERAL]);
 comprobar('marcar «Sin respuesta» no borra respuestas ya elegidas',
-  Estado.respuestas[entradaNino.pregunta.id] === entradaNino.clave);
+  Estado.respuestas[entradaSN.pregunta.id] === entradaSN.clave);
 const despuesSinRespuesta = preguntasPendientesQuiz(Estado);
 comprobar('marcar «Sin respuesta» elimina esa pregunta de las pendientes',
-  despuesSinRespuesta.indexOf('Q23') === -1, despuesSinRespuesta.join(','));
+  despuesSinRespuesta.indexOf(LATERAL) === -1, despuesSinRespuesta.join(','));
 comprobar('la pregunta ya respondida sigue fuera de las pendientes',
-  despuesSinRespuesta.indexOf(entradaNino.pregunta.id) === -1);
+  despuesSinRespuesta.indexOf(entradaSN.pregunta.id) === -1);
 
 console.log('\n' + (fallos.length
   ? fallos.length + ' comprobación(es) fallidas: ' + fallos.join(' | ')

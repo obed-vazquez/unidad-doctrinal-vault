@@ -33,7 +33,7 @@
       }
     },
     "Q3": {
-      "formal": "Did Jesus, in any way, at any time, claim to be equal to the Ultimate Foundation?",
+      "formal": "Did Jesus, in any way, at any time, claim to be equal to the Ultimate Ground?",
       "colloquial": "Did Jesus claim to be God?",
       "answers": {
         "A": {
@@ -128,7 +128,7 @@
       "answers": {
         "A": {
           "label": "Yes",
-          "gloss": "He survived the crucifixion."
+          "gloss": "he survived the crucifixion"
         },
         "B": {
           "label": "No"
@@ -214,7 +214,7 @@
       }
     },
     "Q19": {
-      "formal": "Was Jesus Christ at some point inferior and subordinate to the Ultimate Foundation?",
+      "formal": "Was Jesus Christ at some point inferior and subordinate to the Ultimate Ground?",
       "colloquial": "Was Jesus inferior to God?",
       "answers": {
         "A": {
@@ -295,7 +295,7 @@
     },
     "Q26": {
       "formal": "Is the commission that Jesus Christ confers on his apostles to transmit his teaching, the mutual recognition among the apostles, and the reception by the early Church sufficient evidence to recognize the apostolic testimony as an inspired text or one of authoritative divine origin?",
-      "colloquial": "Do the apostolic letters come from God?",
+      "colloquial": "Do the apostolic epistles come from God?",
       "answers": {
         "A": {
           "label": "No"
@@ -317,7 +317,7 @@
       }
     },
     "Q28": {
-      "formal": "Did God intensify the spiritual perception of the authors of the New Testament without communicating to them the content of what they would write and what they receive from God does not differ in kind from what any believer receives, the result being a product itself of the writer being simply elevated?",
+      "formal": "Did God heighten the spiritual perception of the New Testament authors without communicating to them the content of what they would write, such that what they received from God does not differ in kind from what any believer receives, and the result is the writer's own product, simply elevated?",
       "colloquial": "Did God only help NT writers to perceive better when writing?",
       "answers": {
         "A": {
@@ -353,7 +353,7 @@
       }
     },
     "Q31": {
-      "formal": "Is the explicit self-testimony of the authoritative scriptures regarding their divine origin, the attribution of their words to the Holy Spirit as the primary author, and their self-identification as the Word of God with unwavering authority sufficient evidence to conclude that they are the product of divine inspiration?",
+      "formal": "Is the explicit self-testimony of the authoritative scriptures regarding their divine origin, the attribution of their words to the Holy Spirit as the primary author, and their self-identification as the Word of God with unbreakable authority sufficient evidence to conclude that they are the product of divine inspiration?",
       "colloquial": "Is the Bible inspired by God?",
       "answers": {
         "A": {
@@ -384,12 +384,12 @@
         },
         "B": {
           "label": "No",
-          "gloss": "Clarity encompasses at least what is necessary for salvation, not every passage."
+          "gloss": "clarity covers at least what is necessary for salvation, not every passage"
         }
       }
     },
     "Q34": {
-      "formal": "Is everything the Bible says completely true?",
+      "formal": "Is everything the Bible affirms completely true?",
       "answers": {
         "A": {
           "label": "Yes"
@@ -411,8 +411,8 @@
       }
     },
     "Q36": {
-      "formal": "Did Adam's sin affect his offspring, is the human born dead and with a sinful nature (though not actively sinning)?",
-      "colloquial": "Is the human born with a “sinful nature”?",
+      "formal": "Did Adam's sin affect his descendants, so that humans are born spiritually dead and with a sinful nature (though not actively sinning)?",
+      "colloquial": "Are humans born with a “sinful nature”?",
       "answers": {
         "A": {
           "label": "No",
@@ -424,7 +424,7 @@
       }
     },
     "Q37": {
-      "formal": "Before Discernment, does human innocence give you access to heaven and cannot sin?",
+      "formal": "Before Discernment, does human innocence give a person access to heaven, and is that person unable to sin?",
       "colloquial": "Do children go to heaven when they die?",
       "answers": {
         "A": {
@@ -436,7 +436,7 @@
       }
     },
     "Q38": {
-      "formal": "After Discernment can the human sin, the first sin condemns him to hell?",
+      "formal": "After Discernment, can a person sin, and does the first sin condemn that person to hell?",
       "answers": {
         "A": {
           "label": "Yes"
@@ -458,7 +458,7 @@
       }
     },
     "Q40": {
-      "formal": "After sinning, by asking God for forgiveness, the human is forgiven and gains the right to enter heaven by dying?",
+      "formal": "After sinning, if a person asks God for forgiveness, is that person forgiven and given the right to enter heaven at death?",
       "answers": {
         "A": {
           "label": "Yes"
@@ -481,7 +481,7 @@
     },
     "Q42": {
       "formal": "Before Discernment, is the human still condemned because of his state of death (state of \"sinner\") even without having committed sin?",
-      "colloquial": "When a child dies, does he go to a different place in heaven?",
+      "colloquial": "When a child dies, does he go somewhere other than heaven?",
       "answers": {
         "A": {
           "label": "Yes"
@@ -494,7 +494,7 @@
     },
     "Q43": {
       "formal": "Is it possible to infuse him with saving “grace” (a divine Gift that is possible to lose) with sacraments such as regenerating baptism?",
-      "colloquial": "Does the child have to be baptized to go to heaven, but is not assured entry?",
+      "colloquial": "Must a child be baptized to go to heaven, even though baptism does not guarantee entry?",
       "answers": {
         "A": {
           "label": "Yes"
@@ -563,7 +563,7 @@
       }
     },
     "Q49": {
-      "formal": "Is the selection of those who receive God's call to obtain the grace that leads to this conversion based solely on God's will, and not on anything foreseen in humans (faith, works, merit, or will)?",
+      "formal": "Is the election of those who receive God's call to receive the grace that leads to this conversion based solely on God's will, and not on anything foreseen in humans (faith, works, merit, or will)?",
       "colloquial": "Does God choose His saints unconditionally?",
       "answers": {
         "A": {
@@ -587,7 +587,7 @@
       }
     },
     "Q51": {
-      "formal": "Does the human being undergo this transformation only up to the point of baptism, and is it at that moment that this conversion/transformation occurs?",
+      "formal": "Does a person not undergo this transformation until baptism, so that this conversion/transformation occurs at that moment?",
       "colloquial": "Does Baptism Save?",
       "answers": {
         "A": {
@@ -619,7 +619,7 @@
         },
         "B": {
           "label": "No",
-          "gloss": "The human element contributes something."
+          "gloss": "the human contributes something"
         }
       }
     },
@@ -640,7 +640,7 @@
       "formal": "What, in this sense, is the limit or extent of inspiration?",
       "answers": {
         "A": {
-          "label": "Certain Acts or Sayings of the Apostles were inspired"
+          "label": "Certain deeds or sayings of the apostles were inspired"
         },
         "B": {
           "label": "Certain (Physical) Sections of the Bible"
@@ -652,7 +652,7 @@
       }
     },
     "Q56": {
-      "formal": "What God inspired were the words and not just themes or concepts to the writers?",
+      "formal": "Did God inspire the words themselves in the writers, and not just themes or concepts?",
       "colloquial": "Did God inspire the words he commanded to be written?",
       "answers": {
         "A": {
@@ -676,7 +676,7 @@
       }
     },
     "Q58": {
-      "formal": "Is it plausible to conceive of a scenario in which, even assuming an ideal exegesis, a biblical interpretation achieves a sufficiently high degree of certainty - or a sufficiently low uncertainty - to be considered safe in at least one of the specific topics the Bible expounds?",
+      "formal": "Is it plausible to conceive of a scenario in which, even assuming an ideal exegesis, a biblical interpretation achieves a sufficiently high degree of certainty - or a sufficiently low uncertainty - to be considered certain on at least one of the specific topics the Bible expounds?",
       "colloquial": "Can man understand what the Bible says about at least one thing?",
       "answers": {
         "A": {
@@ -689,7 +689,7 @@
     },
     "Q59": {
       "formal": "Could the human author, in writing, have introduced into what Scripture affirms as true and normative something that does not correspond to what God wanted to communicate?",
-      "colloquial": "Were the authors able to sneak in any errors or opinions of their own when writing the Bible?",
+      "colloquial": "Could some error or personal opinion have slipped in when the authors wrote the Bible?",
       "answers": {
         "A": {
           "label": "Yes"
@@ -700,7 +700,7 @@
       }
     },
     "Q60": {
-      "formal": "Was Jesus, at any time, in substance, equal to God and therefore possessed a divine nature?",
+      "formal": "Was Jesus, at any time, equal to God in substance, and did he therefore possess a divine nature?",
       "colloquial": "Is God the same substance as Jesus?",
       "answers": {
         "A": {
@@ -720,20 +720,20 @@
         },
         "B": {
           "label": "No",
-          "gloss": "He acquired it at some point."
+          "gloss": "he acquired it at some point"
         }
       }
     },
     "Q62": {
-      "formal": "Are not the Father and the Son personally distinct subjects, nor do they coexist simultaneously and eternally, nor can they relate to each other as an I and a thou, for they are a single subject that manifests itself successively under different modes or roles?",
-      "colloquial": "Did God transform Himself into Jesus Christ and when He speaks to the Father does He not speak to another person of the Trinity, but to Himself?",
+      "formal": "Is it the case that the Father and the Son are not personally distinct subjects, do not coexist simultaneously and eternally, and cannot relate to each other as an I and a Thou, since they are a single subject manifested successively under different modes or roles?",
+      "colloquial": "Did God transform Himself into Jesus Christ, so that when He speaks to the Father He is speaking not to another person of the Trinity but to Himself?",
       "answers": {
         "A": {
           "label": "Yes"
         },
         "B": {
           "label": "No",
-          "gloss": "Although they are two different persons, they both share the same and identical divine substance"
+          "gloss": "Although they are two distinct persons, both share one and the same divine substance"
         }
       }
     },
@@ -774,7 +774,7 @@
     },
     "Q66": {
       "formal": "Did human nature, by uniting with the divine, cease to subsist with its own properties - not because it had been lacking, but because it had been transformed, absorbed or mixed in the very act of union - so that the incarnate Christ subsists in one nature, even though it comes from two?",
-      "colloquial": "Christ's divinity nullified his humanity?",
+      "colloquial": "Did Christ's divinity nullify his humanity?",
       "answers": {
         "A": {
           "label": "Yes",
@@ -801,32 +801,34 @@
       }
     },
     "Q68": {
-      "formal": "Have the elements that make up the cosmos as we know it always existed, without having been caused by anything else?",
-      "colloquial": "Is the cosmos eternal, and did nothing cause it?",
+      "formal": "Has the cosmos (its matter, the elements that compose it, or the chain of events of which it is made) always existed, even though its order changes, so that it never had a first moment?",
+      "colloquial": "Is the universe eternal?",
       "answers": {
         "A": {
-          "label": "Yes"
+          "label": "No",
+          "gloss": "it had a first moment"
         },
         "B": {
-          "label": "No"
+          "label": "Yes"
         }
       }
     },
     "Q69": {
-      "formal": "Does that which exists eternally and without cause (the Ultimate Ground) possess a mind, in its entirety or in any of its parts, so that it thinks and knows?",
-      "colloquial": "Does the Ultimate Foundation have a mind and think?",
+      "formal": "Did that first moment arise from nothing, without anything causing it?",
+      "colloquial": "Did the universe appear out of nothing, without a cause?",
       "answers": {
         "A": {
           "label": "Yes"
         },
         "B": {
-          "label": "No"
+          "label": "No",
+          "gloss": "arose from the very being of something uncaused and eternal"
         }
       }
     },
     "Q70": {
-      "formal": "Was the cosmos we know formed (not created) by an “entity” with eternity?",
-      "colloquial": "Was the universe formed by someone eternal?",
+      "formal": "Does the universe go through phases that repeat over and over again (it becomes ordered and dissolves back into what composes it, or it rises and declines)?",
+      "colloquial": "Does the universe repeat itself in cycles?",
       "answers": {
         "A": {
           "label": "Yes"
@@ -837,45 +839,71 @@
       }
     },
     "Q71": {
-      "formal": "Is this conclusion based purely on the use of logic and philosophy?",
+      "formal": "Is the cosmos a beginningless chain of passing events, in which each event is caused by the previous one and comes to an end, with nothing permanent that composes the cosmos or from which it proceeds?",
+      "colloquial": "Is the universe a beginningless chain of events with nothing permanent in them?",
       "answers": {
         "A": {
-          "label": "No",
-          "gloss": "There are other reliable sources that confirm this"
+          "label": "Yes",
+          "gloss": "that chain of events is the Ultimate Ground; like a lineage without a first ancestor, each member dies, but the lineage never began"
         },
         "B": {
-          "label": "Yes"
+          "label": "No",
+          "gloss": "there is something permanent that composes it or from which it proceeds"
         }
       }
     },
     "Q72": {
-      "formal": "Is the Ultimate Foundation composed of two parts, one that thinks (mind) and one that does not think (matter or body)?",
-      "colloquial": "Does the Ultimate Foundation have one part with a mind and another without?",
+      "formal": "Is the multiplicity of the cosmos an illusion superimposed on the Ultimate Ground, so that the Ultimate Ground alone is real?",
+      "colloquial": "Is the universe just an illusion, and is the Ultimate Ground the only thing that is real?",
       "answers": {
         "A": {
           "label": "Yes"
         },
         "B": {
-          "label": "No",
-          "gloss": "Think holistically"
+          "label": "No"
         }
       }
     },
     "Q73": {
-      "formal": "Does the eternal cosmos consist of a succession of states, each caused by a previous one, with no first state?",
-      "colloquial": "Has the universe always been changing, without a first moment?",
+      "formal": "Is the matter of the cosmos (that in it which does not think) itself uncaused and eternal, and not something produced by the Ultimate Ground?",
+      "colloquial": "Has the matter of the universe always existed without anything causing it to come into being?",
       "answers": {
         "A": {
-          "label": "Yes"
+          "label": "No",
+          "gloss": "proceeds eternally from the very being of the Ultimate Ground"
         },
         "B": {
-          "label": "No"
+          "label": "Yes"
         }
       }
     },
     "Q74": {
-      "formal": "Did the elements that make up the cosmos arise from the very substance of the Ultimate Foundation, and not from nothingness or from matter external to it?",
-      "colloquial": "Did the universe come from the Ultimate Foundation itself?",
+      "formal": "Among what is uncaused and eternal, is there, besides matter, any mind (something that thinks or is conscious)?",
+      "colloquial": "Besides matter, is there any eternal mind?",
+      "answers": {
+        "A": {
+          "label": "No"
+        },
+        "B": {
+          "label": "Yes"
+        }
+      }
+    },
+    "Q75": {
+      "formal": "Is the order of the cosmos due to a mind, whether it shapes it, directs it, or draws it toward itself?",
+      "colloquial": "Does a mind order the universe?",
+      "answers": {
+        "A": {
+          "label": "No"
+        },
+        "B": {
+          "label": "Yes"
+        }
+      }
+    },
+    "Q76": {
+      "formal": "Is everything uncaused and eternal a single substance, of which mind and matter are aspects, and not several independent realities?",
+      "colloquial": "Is all that is eternal one single thing?",
       "answers": {
         "A": {
           "label": "Yes"
@@ -885,9 +913,58 @@
         }
       }
     },
-    "Q75": {
-      "formal": "Did the cosmos come into being without any cause?",
-      "colloquial": "Did the universe appear out of nothing, with nothing causing it?",
+    "Q77": {
+      "formal": "Is that mind the soul of the cosmos, so that the cosmos is its own body, inseparable from it?",
+      "colloquial": "Is the universe the body of that mind?",
+      "answers": {
+        "A": {
+          "label": "Yes"
+        },
+        "B": {
+          "label": "No"
+        }
+      }
+    },
+    "Q78": {
+      "formal": "Is that mind greater than the cosmos, so that the cosmos exists within it without exhausting it?",
+      "colloquial": "Is that mind bigger than the universe?",
+      "answers": {
+        "A": {
+          "label": "No"
+        },
+        "B": {
+          "label": "Yes"
+        }
+      }
+    },
+    "Q79": {
+      "formal": "Did that mind shape matter, bringing it from disorder to order, and not only attract it as the end toward which it moves?",
+      "colloquial": "Did that mind shape the universe?",
+      "answers": {
+        "A": {
+          "label": "No",
+          "gloss": "it only draws matter toward itself as an end"
+        },
+        "B": {
+          "label": "Yes"
+        }
+      }
+    },
+    "Q80": {
+      "formal": "Is there, among what is uncaused and eternal, a principle of evil independent of that mind and opposed to it, evil by nature from all eternity, and not a being that became evil by its own choice?",
+      "colloquial": "Is there a principle of evil that is as eternal as good?",
+      "answers": {
+        "A": {
+          "label": "Yes"
+        },
+        "B": {
+          "label": "No"
+        }
+      }
+    },
+    "Q81": {
+      "formal": "Are human minds uncaused and eternal, of the same species as the mind that formed the cosmos, and can they become like it?",
+      "colloquial": "Is the human being of the same species as the one who formed the universe, and can he become like him?",
       "answers": {
         "A": {
           "label": "Yes"
@@ -902,126 +979,143 @@
     "P1": "Cosmological creationism* / Philosophical theism",
     "P2": "Mythicism",
     "P3": "Historicity of Jesus*",
-    "P7": "Pre-existentialism*",
+    "P7": "Pre-existence of Christ*",
     "P8": "Arianism",
     "P9": "JW Arianism (Jehovah's Witnesses)",
     "P10": "Classical Arianism",
     "P12": "Psilanthropism",
     "P13": "Adoptionism",
     "P16": "Socinianism",
-    "P19": "Fainting theory",
+    "P19": "Swoon hypothesis",
     "P20": "Substitution theory",
-    "P22": "Christological naturalism *",
-    "P23": "Naturalistic Prophecy*",
-    "P24": "Historical reductionism *",
-    "P25": "Impostor Posture",
-    "P27": "Moral Master Stance*",
-    "P29": "Lunatic Posture",
-    "P30": "Legend Posture",
+    "P22": "Christological naturalism*",
+    "P23": "Naturalistic Prophetism*",
+    "P24": "Historical reductionism*",
+    "P25": "Liar View",
+    "P27": "Moral Teacher View*",
+    "P29": "Lunatic View",
+    "P30": "Legend View",
     "P33": "Subordinationism",
     "P34": "Christ-creaturism*",
     "P38": "Unitarianism",
-    "P39": "Classical Unitarism",
+    "P39": "Classical Unitarianism",
     "P44": "Incarnationism",
-    "P45": "Liberal Theology/Theological Rationalism?",
+    "P45": "Liberal Theology / Theological Rationalism?",
     "P47": "Restricted Old Testament Canon*",
     "P48": "Full Old Testament Canon*",
     "P50": "Red-Letter Christianity*",
-    "P52": "Posture of Divine Enlightenment (enlightenment theory or mysticism)",
-    "P54": "Posture of Natural Intuition (or Natural Inspiration)",
-    "P56": "Secondary Apostolic Authority *",
+    "P52": "Divine Illumination View (illumination or mystical theory)",
+    "P54": "Natural Intuition View (or natural inspiration)",
+    "P56": "Derived Apostolic Authority*",
     "P57": "Restricted New Testament Canon*",
     "P58": "Full New Testament Canon*",
-    "P59": "Biblical Inspiration Posture",
-    "P60": "Clarity of the Scriptures",
-    "P61": "Full clarity*",
-    "P62": "Salvific insight*",
+    "P59": "Biblical Inspiration",
+    "P60": "Perspicuity of Scripture",
+    "P61": "Full Perspicuity*",
+    "P62": "Salvific Perspicuity*",
     "P64": "Biblical inerrancy",
-    "P65": "Biblical wandering*",
+    "P65": "Biblical Errancy*",
     "P66": "Infallibility of the Church",
-    "P67": "Five solae",
-    "P69": "Age of responsibility",
+    "P67": "Sola Scriptura",
+    "P69": "Age of Accountability",
     "P75": "Pelagianism",
-    "P79": "Fall of man",
-    "P80": "Original sin",
+    "P79": "Original Sin",
+    "P80": "Original Guilt",
     "P81": "Baptismal Regeneration",
-    "P82": "Limbo of the Children",
+    "P82": "Limbo of Infants",
     "P84": "Condemnation of unbaptized infants*",
     "P85": "Hope of salvation for unbaptized infants*",
     "P90": "Conversionism",
-    "P91": "IRRESISTIBLE GRACE",
+    "P91": "Irresistible Grace",
     "P92": "Resistible Grace",
-    "P93": "UNCONDITIONAL CHOICE",
-    "P94": "Conditional choice",
+    "P93": "Unconditional Election",
+    "P94": "Conditional Election",
     "P97": "Baptismal Salvation",
-    "P99": "THE PERSEVERANCE OF THE SAINTS",
-    "P100": "Conditional Preservation of Saints",
+    "P99": "Perseverance of the Saints",
+    "P100": "Conditional Preservation of the Saints",
     "P101": "Monergism",
-    "P102": "synergism",
-    "P103": "Plenary Inspirationalism",
-    "P104": "Limited Inspirationalism",
-    "P105": "Selective Limited Inspirationalism",
-    "P106": "Inspirationalism Limited Partial",
-    "P108": "Verbal Inspirationalism",
-    "P109": "Dynamic / Conceptual Inspirationalism",
-    "P110": "Mechanical Inspirationalism / Dictation",
-    "P111": "Organic / Bankruptcy / Confluent Inspirationalism",
-    "P116": "Homoiousianism / Semi-Arrianism",
+    "P102": "Synergism",
+    "P103": "Plenary Inspiration",
+    "P104": "Limited Inspiration",
+    "P105": "Selective Limited Inspiration",
+    "P106": "Partial Limited Inspiration",
+    "P108": "Verbal Inspiration",
+    "P109": "Dynamic Inspiration / Thought Inspiration",
+    "P110": "Mechanical Inspiration / Verbal Dictation",
+    "P111": "Organic Inspiration / Concursive Inspiration / Confluent Inspiration",
+    "P116": "Homoiousianism / Semi-Arianism",
     "P117": "Consubstantialism",
     "P118": "Eternal Consubstantialism*",
-    "P119": "Modalism / Oneness / Unitarianism",
-    "P120": "Trinitarianism/Trinitarianism",
+    "P119": "Modalism / Oneness Theology",
+    "P120": "Trinitarianism",
     "P121": "Docetism",
     "P123": "Apollinarianism",
-    "P125": "Christ's Hypostatic Duality *",
+    "P125": "Hypostatic Duality of Christ*",
     "P126": "Monoprosopism",
-    "P127": "Monophysicism / Eutychianism",
-    "P128": "Diophysicism / Chalcedonianism / Myaphysicism",
-    "P129": "Monothelitism / Monothelitism",
-    "P130": "Diothelitism",
+    "P127": "Monophysitism / Eutychianism",
+    "P128": "Dyophysitism / Chalcedonianism / Miaphysitism",
+    "P129": "Monothelitism",
+    "P130": "Dyothelitism",
     "P131": "Acquired consubstantialism*",
     "P132": "Non-creationist cosmology*",
-    "P133": "Uncaused eternity of the cosmos*",
-    "P135": "Panentheism / Platonic Demiurge / Creatio ex materia",
-    "P138": "Pantheism",
-    "P139": "Ultimate Foundation Compound*",
-    "P140": "Ultimate Unit Basis*",
-    "P141": "Materialism",
-    "P142": "Infinite regression*",
-    "P145": "Emanationism",
+    "P133": "Cosmos with a beginning*",
+    "P134": "Uncaused emergence* / Brute fact",
+    "P135": "Emanation with a beginning*",
+    "P136": "Eternity of the universe*",
+    "P137": "Cyclic cosmology",
+    "P138": "Non-cyclic cosmology*",
+    "P139": "Infinite regress",
+    "P140": "Permanent Ultimate Ground*",
+    "P141": "Acosmism / Vivartavada",
+    "P143": "Emanationism",
+    "P144": "Eternity of matter*",
+    "P145": "Materialism",
+    "P146": "Eternal mind and matter*",
+    "P148": "Impersonal pantheism*",
+    "P149": "Non-theistic dualism*",
+    "P150": "Ordering mind*",
+    "P152": "Providential pantheism*",
+    "P153": "Panentheism",
+    "P155": "Unmoved mover",
+    "P156": "Creatio ex materia",
+    "P157": "Absolute dualism",
+    "P159": "Eternal progression*",
     "PR1": "Existence"
   },
   "traditions": {
     "Advaita Vedānta": "Advaita Vedanta",
-    "Adventismo": "Seventh-day Adventist Church",
-    "Adventismo (inspiración del pensamiento)": "Adventism (inspiration of thought)",
+    "Adventismo": "Adventism",
+    "Adventismo (inspiración del pensamiento)": "Adventism (thought inspiration)",
     "Agustinismo (s. V–XII)": "Augustinianism (5th–12th centuries)",
     "Anabaptismo": "Anabaptism",
     "Anabaptismo (menonitas)": "Anabaptism (Mennonites)",
     "Anglicanismo": "Anglicanism",
     "Anglicanismo anglocatólico": "Anglo-Catholic Anglicanism",
     "Anglicanismo evangélico": "Evangelical Anglicanism",
+    "Aristotelismo": "Aristotelianism",
     "Arrianismo germánico (godos, vándalos, lombardos; histórico)": "Germanic Arianism (Goths, Vandals, Lombards; historical)",
     "Bautistas": "Baptists",
     "Bautistas (Bautistas del Sur, Bautistas reformados)": "Baptists (Southern Baptists, Reformed Baptists)",
-    "Bautistas (Confesión de 1689)": "Baptists (Confession of 1689)",
+    "Bautistas (Confesión de 1689)": "Baptists (1689 Confession)",
     "Bautistas (mayoría; Fe y Mensaje Bautista 2000)": "Baptists (majority; Baptist Faith and Message 2000)",
-    "Bautistas Libres": "Free Baptists",
-    "Bautistas no calvinistas (incl. Bautistas Libres)": "Non-Calvinist Baptists (incl. Free Baptists)",
+    "Bautistas Libres": "Free Will Baptists",
+    "Bautistas no calvinistas (incl. Bautistas Libres)": "Non-Calvinist Baptists (incl. Free Will Baptists)",
     "Bautistas reformados": "Reformed Baptists",
     "Bautistas reformados (Confesión de 1689, 10.3)": "Reformed Baptists (1689 Confession, 10.3)",
     "Budismo": "Buddhism",
     "Catolicismo": "Catholicism",
-    "Catolicismo escolástico (s. XIII–XX; Catecismo de Pío X)": "Scholastic Catholicism (13th–20th centuries; Catechism of Pius X)",
+    "Catolicismo escolástico (s. XIII–XX; Catecismo de Pío X)": "Scholastic Catholicism (13th–20th centuries; Catechism of Saint Pius X)",
     "Cristadelfianos": "Christadelphians",
-    "Cārvāka": "Cārvāka",
+    "Cārvāka": "Charvaka",
     "Deísmo": "Deism",
     "Ebionismo": "Ebionites",
     "Epicureísmo": "Epicureanism",
+    "Estoicismo": "Stoicism",
     "Evangelicalismo conservador (Declaración de Chicago)": "Conservative Evangelicalism (Chicago Statement)",
+    "Gnosticismo": "Gnosticism",
     "Hinduismo": "Hinduism",
     "Iglesia Asiria del Oriente (históricamente; hoy rechaza la etiqueta)": "Assyrian Church of the East (historically; today it rejects the label)",
-    "Iglesia ni Cristo": "cristo iglesia ni",
+    "Iglesia ni Cristo": "Iglesia ni Cristo",
     "Iglesias de Cristo (Restauracionismo)": "Churches of Christ (Restorationism)",
     "Islam Ahmadí": "Ahmadiyya Islam",
     "Islam Suní/Chiita": "Sunni/Shia Islam",
@@ -1031,6 +1125,7 @@
     "Luteranismo": "Lutheranism",
     "Luteranismo confesional": "Confessional Lutheranism",
     "Luteranismo confesional (LCMS, WELS)": "Confessional Lutheranism (LCMS, WELS)",
+    "Maniqueísmo": "Manichaeism",
     "Maronitas (históricamente)": "Maronites (historically)",
     "Metodismo": "Methodism",
     "Metodismo/Arminianismo": "Methodism/Arminianism",
@@ -1039,26 +1134,31 @@
     "Naturalismo ateo": "Atheistic naturalism",
     "Neoplatonismo": "Neoplatonism",
     "Nestorianismo": "Nestorianism",
-    "Ortodoxia (calcedonense)": "Orthodoxy (Chalcedonian)",
-    "Ortodoxia (calcedonense; Confesión de Dositeo, decreto 3)": "Orthodoxy (Chalcedonian; Confession of Dositheus, Decree 3)",
-    "Ortodoxia (calcedonense; pecado ancestral sin culpa heredada)": "Orthodoxy (Chalcedonian; ancestral sin without inherited guilt)",
-    "Ortodoxia oriental (no calcedonense)": "Eastern Orthodoxy (non-Chalcedonian)",
-    "Ortodoxia oriental (no calcedonense; una voluntad unida)": "Eastern Orthodoxy (non-Chalcedonian; one united will)",
+    "Nyāya-Vaiśeṣika": "Nyaya-Vaisheshika",
+    "Ortodoxia (calcedonense)": "Eastern Orthodoxy (Chalcedonian)",
+    "Ortodoxia (calcedonense; Confesión de Dositeo, decreto 3)": "Eastern Orthodoxy (Chalcedonian; Confession of Dositheus, Decree 3)",
+    "Ortodoxia (calcedonense; pecado ancestral sin culpa heredada)": "Eastern Orthodoxy (Chalcedonian; ancestral sin without inherited guilt)",
+    "Ortodoxia oriental (no calcedonense)": "Oriental Orthodoxy (non-Chalcedonian)",
+    "Ortodoxia oriental (no calcedonense; una voluntad unida)": "Oriental Orthodoxy (non-Chalcedonian; one united will)",
     "Pentecostalismo": "Pentecostalism",
     "Pentecostalismo (Asambleas de Dios)": "Pentecostalism (Assemblies of God)",
     "Pentecostalismo trinitario": "Trinitarian Pentecostalism",
     "Pentecostalismo unicitario (Iglesia Pentecostal Unida)": "Oneness Pentecostalism (United Pentecostal Church)",
-    "Protestantismo de línea principal (ELCA, PCUSA, Iglesia Episcopal, Metodismo Unido)": "Mainline Protestantism (ELCA, PCUSA, Episcopal Church, United Methodism)",
-    "Reformados conservadores": "Conservative Reformists",
+    "Platonismo medio": "Middle Platonism",
+    "Protestantismo de línea principal (ELCA, PCUSA, Iglesia Episcopal, Metodismo Unido)": "Mainline Protestantism (ELCA, PCUSA, Episcopal Church, United Methodist Church)",
+    "Reformados conservadores": "Conservative Reformed",
     "Reformados conservadores (PCA, OPC)": "Conservative Reformed (PCA, OPC)",
     "Reformados/Presbiterianos": "Reformed/Presbyterian",
     "Reformados/Presbiterianos (Confesión de Westminster 1.7)": "Reformed/Presbyterian (Westminster Confession 1.7)",
     "Reformados/Presbiterianos (Confesión de Westminster 10.3)": "Reformed/Presbyterian (Westminster Confession 10.3)",
     "Sabelianismo (histórico)": "Sabellianism (historical)",
-    "Sāṃkhya": "Sāṃkhya",
+    "Spinozismo": "Spinozism",
+    "Sāṃkhya": "Samkhya",
+    "Taoísmo": "Taoism",
+    "Teología del proceso": "Process theology",
     "Unitarismo bíblico": "Biblical Unitarianism",
-    "Vedānta Dvaita": "Vedānta Dvaita",
-    "Vedānta Viśiṣṭādvaita": "Vedanta Viśiṣṭādvaita"
+    "Vedānta Dvaita": "Dvaita Vedanta",
+    "Viśiṣṭādvaita": "Vishishtadvaita"
   }
 };
 })(window);

@@ -2,7 +2,7 @@
 /* Copia ejecutable de posturas-creencias.json para abrir el visor con file://. */
 window.__ARBOL_POSTURAS__ = {
   "version": "1.0.0",
-  "generated_at": "2026-11-25T00:21:07Z",
+  "generated_at": "2026-11-30T13:12:32Z",
   "source_document": "posturas-creencias.md",
   "root_questions": [
     "Q1"
@@ -2402,9 +2402,9 @@ window.__ARBOL_POSTURAS__ = {
     },
     "Q68": {
       "id": "Q68",
-      "formal_text": "¿Los elementos que conforman el cosmos que conocemos siempre han existido, sin haber sido causados por nada más?",
-      "colloquial_hint": "¿El cosmos es eterno y nada lo causó?",
-      "full_text": "¿Los elementos que conforman el cosmos que conocemos siempre han existido, sin haber sido causados por nada más? (¿El cosmos es eterno y nada lo causó?)",
+      "formal_text": "¿El cosmos (su materia, los elementos que lo componen o la cadena de sucesos de la que está hecho) ha existido siempre, aunque su orden cambie, de modo que nunca tuvo un primer momento?",
+      "colloquial_hint": "¿El universo es eterno?",
+      "full_text": "¿El cosmos (su materia, los elementos que lo componen o la cadena de sucesos de la que está hecho) ha existido siempre, aunque su orden cambie, de modo que nunca tuvo un primer momento? (¿El universo es eterno?)",
       "source_line": 261,
       "origin_posture_ids": [
         "P132"
@@ -2417,33 +2417,33 @@ window.__ARBOL_POSTURAS__ = {
       "answers": [
         {
           "key": "A",
-          "label": "Sí",
-          "full_label": "Sí",
-          "gloss": null,
+          "label": "No",
+          "full_label": "No -- tuvo un primer momento",
+          "gloss": "tuvo un primer momento",
           "target_posture_id": "P133",
           "source_line": 262
         },
         {
           "key": "B",
-          "label": "No",
-          "full_label": "No",
+          "label": "Sí",
+          "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P144",
-          "source_line": 278
+          "target_posture_id": "P136",
+          "source_line": 266
         }
       ]
     },
     "Q69": {
       "id": "Q69",
-      "formal_text": "¿Lo que existe eternamente y sin causa (el *Fundamento Último*) posee mente, en su totalidad o en alguna de sus partes, de modo que piensa y conoce?",
-      "colloquial_hint": "¿El Fundamento Último tiene mente y piensa?",
-      "full_text": "¿Lo que existe eternamente y sin causa (el *Fundamento Último*) posee mente, en su totalidad o en alguna de sus partes, de modo que piensa y conoce? (¿El Fundamento Último tiene mente y piensa?)",
+      "formal_text": "¿Ese primer momento surgió de la nada, sin que nada lo causara?",
+      "colloquial_hint": "¿El universo apareció de la nada, sin causa?",
+      "full_text": "¿Ese primer momento surgió de la nada, sin que nada lo causara? (¿El universo apareció de la nada, sin causa?)",
       "source_line": 263,
       "origin_posture_ids": [
         "P133"
       ],
       "origin_labels": [
-        "Eternidad incausada del cosmos*"
+        "Cosmos con principio*"
       ],
       "is_convergence": false,
       "wikilinks": [],
@@ -2459,24 +2459,24 @@ window.__ARBOL_POSTURAS__ = {
         {
           "key": "B",
           "label": "No",
-          "full_label": "No",
-          "gloss": null,
-          "target_posture_id": "P141",
-          "source_line": 274
+          "full_label": "No -- surgió del ser mismo de algo incausado y eterno",
+          "gloss": "surgió del ser mismo de algo incausado y eterno",
+          "target_posture_id": "P135",
+          "source_line": 265
         }
       ]
     },
     "Q70": {
       "id": "Q70",
-      "formal_text": "¿El cosmos que conocemos sí fue formado (no creado) por un `ente` con eternidad?",
-      "colloquial_hint": "¿El universo fue formado por alguien eterno?",
-      "full_text": "¿El cosmos que conocemos sí fue formado (no creado) por un `ente` con eternidad? (¿El universo fue formado por alguien eterno?)",
-      "source_line": 265,
+      "formal_text": "¿El universo pasa por fases que se repiten una y otra vez (se ordena y vuelve a deshacerse en lo que lo compone, o asciende y decae)?",
+      "colloquial_hint": "¿El universo se repite en ciclos?",
+      "full_text": "¿El universo pasa por fases que se repiten una y otra vez (se ordena y vuelve a deshacerse en lo que lo compone, o asciende y decae)? (¿El universo se repite en ciclos?)",
+      "source_line": 267,
       "origin_posture_ids": [
-        "P134"
+        "P136"
       ],
       "origin_labels": [
-        "?"
+        "Eternidad del universo*"
       ],
       "is_convergence": false,
       "wikilinks": [],
@@ -2486,8 +2486,8 @@ window.__ARBOL_POSTURAS__ = {
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P135",
-          "source_line": 266
+          "target_posture_id": "P137",
+          "source_line": 268
         },
         {
           "key": "B",
@@ -2495,54 +2495,54 @@ window.__ARBOL_POSTURAS__ = {
           "full_label": "No",
           "gloss": null,
           "target_posture_id": "P138",
-          "source_line": 270
+          "source_line": 269
         }
       ]
     },
     "Q71": {
       "id": "Q71",
-      "formal_text": "¿Esta conclusión se fundamenta puramente en el uso de lógica y filosofía?",
-      "colloquial_hint": null,
-      "full_text": "¿Esta conclusión se fundamenta puramente en el uso de lógica y filosofía?",
-      "source_line": 267,
+      "formal_text": "¿El cosmos es una cadena sin principio de sucesos pasajeros, en la que cada suceso es causado por el anterior y tiene final, sin que haya nada permanente que componga el cosmos ni de lo que este proceda?",
+      "colloquial_hint": "¿El universo es una cadena sin principio de sucesos sin nada permanente en ellos?",
+      "full_text": "¿El cosmos es una cadena sin principio de sucesos pasajeros, en la que cada suceso es causado por el anterior y tiene final, sin que haya nada permanente que componga el cosmos ni de lo que este proceda? (¿El universo es una cadena sin principio de sucesos sin nada permanente en ellos?)",
+      "source_line": 270,
       "origin_posture_ids": [
-        "P135"
+        "P136"
       ],
       "origin_labels": [
-        "Panenteísmo / Demiurgo platónico / creatio ex materia"
+        "Eternidad del universo*"
       ],
       "is_convergence": false,
       "wikilinks": [],
       "answers": [
         {
           "key": "A",
-          "label": "No",
-          "full_label": "No -- Existen otras fuentes confiables que lo afirman",
-          "gloss": "Existen otras fuentes confiables que lo afirman",
-          "target_posture_id": "P136",
-          "source_line": 268
+          "label": "Sí",
+          "full_label": "Sí -- esa cadena de sucesos es el *Fundamento Último*; como un linaje sin primer antepasado, cada miembro muere, pero el linaje nunca empezó",
+          "gloss": "esa cadena de sucesos es el *Fundamento Último*; como un linaje sin primer antepasado, cada miembro muere, pero el linaje nunca empezó",
+          "target_posture_id": "P139",
+          "source_line": 271
         },
         {
           "key": "B",
-          "label": "Sí",
-          "full_label": "Sí",
-          "gloss": null,
-          "target_posture_id": "P137",
-          "source_line": 269
+          "label": "No",
+          "full_label": "No -- hay algo permanente que lo compone o del que procede",
+          "gloss": "hay algo permanente que lo compone o del que procede",
+          "target_posture_id": "P140",
+          "source_line": 272
         }
       ]
     },
     "Q72": {
       "id": "Q72",
-      "formal_text": "¿El *Fundamento Último* está compuesto de dos partes, una que piensa (mente) y otra que no piensa (materia o cuerpo)?",
-      "colloquial_hint": "¿El Fundamento Último tiene una parte con mente y otra que no?",
-      "full_text": "¿El *Fundamento Último* está compuesto de dos partes, una que piensa (mente) y otra que no piensa (materia o cuerpo)? (¿El Fundamento Último tiene una parte con mente y otra que no?)",
-      "source_line": 271,
+      "formal_text": "¿La multiplicidad del cosmos es una ilusión superpuesta al *Fundamento Último*, de modo que lo único real es él?",
+      "colloquial_hint": "¿El universo es solo una ilusión y lo único real es el Fundamento Último?",
+      "full_text": "¿La multiplicidad del cosmos es una ilusión superpuesta al *Fundamento Último*, de modo que lo único real es él? (¿El universo es solo una ilusión y lo único real es el Fundamento Último?)",
+      "source_line": 273,
       "origin_posture_ids": [
-        "P134"
+        "P140"
       ],
       "origin_labels": [
-        "?"
+        "Fundamento Último permanente*"
       ],
       "is_convergence": false,
       "wikilinks": [],
@@ -2552,60 +2552,27 @@ window.__ARBOL_POSTURAS__ = {
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P139",
-          "source_line": 272
-        },
-        {
-          "key": "B",
-          "label": "No",
-          "full_label": "No -- piensa en su totalidad",
-          "gloss": "piensa en su totalidad",
-          "target_posture_id": "P140",
-          "source_line": 273
-        }
-      ]
-    },
-    "Q73": {
-      "id": "Q73",
-      "formal_text": "¿El cosmos eterno consiste en una sucesión de estados, cada uno causado por otro anterior, sin un primer estado?",
-      "colloquial_hint": "¿El universo siempre ha estado cambiando, sin un primer momento?",
-      "full_text": "¿El cosmos eterno consiste en una sucesión de estados, cada uno causado por otro anterior, sin un primer estado? (¿El universo siempre ha estado cambiando, sin un primer momento?)",
-      "source_line": 275,
-      "origin_posture_ids": [
-        "P133"
-      ],
-      "origin_labels": [
-        "Eternidad incausada del cosmos*"
-      ],
-      "is_convergence": false,
-      "wikilinks": [],
-      "answers": [
-        {
-          "key": "A",
-          "label": "Sí",
-          "full_label": "Sí",
-          "gloss": null,
-          "target_posture_id": "P142",
-          "source_line": 276
+          "target_posture_id": "P141",
+          "source_line": 274
         },
         {
           "key": "B",
           "label": "No",
           "full_label": "No",
           "gloss": null,
-          "target_posture_id": "P143",
-          "source_line": 277
+          "target_posture_id": "P142",
+          "source_line": 275
         }
       ]
     },
-    "Q74": {
-      "id": "Q74",
-      "formal_text": "¿Los elementos que conforman el cosmos surgieron de la sustancia misma del *Fundamento Último*, y no de la nada ni de una materia ajena a él?",
-      "colloquial_hint": "¿El universo salió del Fundamento Último mismo?",
-      "full_text": "¿Los elementos que conforman el cosmos surgieron de la sustancia misma del *Fundamento Último*, y no de la nada ni de una materia ajena a él? (¿El universo salió del Fundamento Último mismo?)",
-      "source_line": 279,
+    "Q73": {
+      "id": "Q73",
+      "formal_text": "¿La materia del cosmos (lo que en él no piensa) es ella misma incausada y eterna, y no algo producido por el *Fundamento Último*?",
+      "colloquial_hint": "¿La materia del universo siempre ha existido sin que nada la produjera?",
+      "full_text": "¿La materia del cosmos (lo que en él no piensa) es ella misma incausada y eterna, y no algo producido por el *Fundamento Último*? (¿La materia del universo siempre ha existido sin que nada la produjera?)",
+      "source_line": 276,
       "origin_posture_ids": [
-        "P144"
+        "P142"
       ],
       "origin_labels": [
         "?"
@@ -2615,16 +2582,49 @@ window.__ARBOL_POSTURAS__ = {
       "answers": [
         {
           "key": "A",
+          "label": "No",
+          "full_label": "No -- procede eternamente del ser mismo del *Fundamento Último*",
+          "gloss": "procede eternamente del ser mismo del *Fundamento Último*",
+          "target_posture_id": "P143",
+          "source_line": 277
+        },
+        {
+          "key": "B",
           "label": "Sí",
           "full_label": "Sí",
+          "gloss": null,
+          "target_posture_id": "P144",
+          "source_line": 278
+        }
+      ]
+    },
+    "Q74": {
+      "id": "Q74",
+      "formal_text": "¿Entre lo incausado y eterno hay, además de materia, alguna mente (algo que piensa o es consciente)?",
+      "colloquial_hint": "¿Además de la materia, hay alguna mente eterna?",
+      "full_text": "¿Entre lo incausado y eterno hay, además de materia, alguna mente (algo que piensa o es consciente)? (¿Además de la materia, hay alguna mente eterna?)",
+      "source_line": 279,
+      "origin_posture_ids": [
+        "P144"
+      ],
+      "origin_labels": [
+        "Eternidad de la materia*"
+      ],
+      "is_convergence": false,
+      "wikilinks": [],
+      "answers": [
+        {
+          "key": "A",
+          "label": "No",
+          "full_label": "No",
           "gloss": null,
           "target_posture_id": "P145",
           "source_line": 280
         },
         {
           "key": "B",
-          "label": "No",
-          "full_label": "No",
+          "label": "Sí",
+          "full_label": "Sí",
           "gloss": null,
           "target_posture_id": "P146",
           "source_line": 281
@@ -2633,12 +2633,45 @@ window.__ARBOL_POSTURAS__ = {
     },
     "Q75": {
       "id": "Q75",
-      "formal_text": "¿El cosmos surgió sin causa alguna?",
-      "colloquial_hint": "¿El universo apareció de la nada, sin que nada lo causara?",
-      "full_text": "¿El cosmos surgió sin causa alguna? (¿El universo apareció de la nada, sin que nada lo causara?)",
+      "formal_text": "¿El orden del cosmos se debe a una mente, ya sea porque lo forma, lo dirige o lo atrae hacia sí?",
+      "colloquial_hint": "¿Una mente ordena el universo?",
+      "full_text": "¿El orden del cosmos se debe a una mente, ya sea porque lo forma, lo dirige o lo atrae hacia sí? (¿Una mente ordena el universo?)",
       "source_line": 282,
       "origin_posture_ids": [
         "P146"
+      ],
+      "origin_labels": [
+        "Mente y materia eternas*"
+      ],
+      "is_convergence": false,
+      "wikilinks": [],
+      "answers": [
+        {
+          "key": "A",
+          "label": "No",
+          "full_label": "No",
+          "gloss": null,
+          "target_posture_id": "P147",
+          "source_line": 283
+        },
+        {
+          "key": "B",
+          "label": "Sí",
+          "full_label": "Sí",
+          "gloss": null,
+          "target_posture_id": "P150",
+          "source_line": 287
+        }
+      ]
+    },
+    "Q76": {
+      "id": "Q76",
+      "formal_text": "¿Todo lo incausado y eterno es una sola sustancia, de la que mente y materia son aspectos, y no varias realidades independientes?",
+      "colloquial_hint": "¿Todo lo eterno es una sola cosa?",
+      "full_text": "¿Todo lo incausado y eterno es una sola sustancia, de la que mente y materia son aspectos, y no varias realidades independientes? (¿Todo lo eterno es una sola cosa?)",
+      "source_line": 284,
+      "origin_posture_ids": [
+        "P147"
       ],
       "origin_labels": [
         "?"
@@ -2651,16 +2684,181 @@ window.__ARBOL_POSTURAS__ = {
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P147",
-          "source_line": 283
+          "target_posture_id": "P148",
+          "source_line": 285
         },
         {
           "key": "B",
           "label": "No",
           "full_label": "No",
           "gloss": null,
-          "target_posture_id": "P148",
-          "source_line": 284
+          "target_posture_id": "P149",
+          "source_line": 286
+        }
+      ]
+    },
+    "Q77": {
+      "id": "Q77",
+      "formal_text": "¿Esa mente es el alma del cosmos, de modo que el cosmos es su propio cuerpo, inseparable de ella?",
+      "colloquial_hint": "¿El universo es el cuerpo de esa mente?",
+      "full_text": "¿Esa mente es el alma del cosmos, de modo que el cosmos es su propio cuerpo, inseparable de ella? (¿El universo es el cuerpo de esa mente?)",
+      "source_line": 288,
+      "origin_posture_ids": [
+        "P150"
+      ],
+      "origin_labels": [
+        "Mente ordenadora*"
+      ],
+      "is_convergence": false,
+      "wikilinks": [],
+      "answers": [
+        {
+          "key": "A",
+          "label": "Sí",
+          "full_label": "Sí",
+          "gloss": null,
+          "target_posture_id": "P151",
+          "source_line": 289
+        },
+        {
+          "key": "B",
+          "label": "No",
+          "full_label": "No",
+          "gloss": null,
+          "target_posture_id": "P154",
+          "source_line": 293
+        }
+      ]
+    },
+    "Q78": {
+      "id": "Q78",
+      "formal_text": "¿Esa mente es más que el cosmos, de modo que el cosmos existe en ella sin agotarla?",
+      "colloquial_hint": "¿Esa mente es más grande que el universo?",
+      "full_text": "¿Esa mente es más que el cosmos, de modo que el cosmos existe en ella sin agotarla? (¿Esa mente es más grande que el universo?)",
+      "source_line": 290,
+      "origin_posture_ids": [
+        "P151"
+      ],
+      "origin_labels": [
+        "?"
+      ],
+      "is_convergence": false,
+      "wikilinks": [],
+      "answers": [
+        {
+          "key": "A",
+          "label": "No",
+          "full_label": "No",
+          "gloss": null,
+          "target_posture_id": "P152",
+          "source_line": 291
+        },
+        {
+          "key": "B",
+          "label": "Sí",
+          "full_label": "Sí",
+          "gloss": null,
+          "target_posture_id": "P153",
+          "source_line": 292
+        }
+      ]
+    },
+    "Q79": {
+      "id": "Q79",
+      "formal_text": "¿Esa mente dio forma a la materia, llevándola del desorden al orden, y no solo la atrae como el fin hacia el que se mueve?",
+      "colloquial_hint": "¿Esa mente le dio forma al universo?",
+      "full_text": "¿Esa mente dio forma a la materia, llevándola del desorden al orden, y no solo la atrae como el fin hacia el que se mueve? (¿Esa mente le dio forma al universo?)",
+      "source_line": 294,
+      "origin_posture_ids": [
+        "P154"
+      ],
+      "origin_labels": [
+        "?"
+      ],
+      "is_convergence": false,
+      "wikilinks": [],
+      "answers": [
+        {
+          "key": "A",
+          "label": "No",
+          "full_label": "No -- solo la atrae como fin",
+          "gloss": "solo la atrae como fin",
+          "target_posture_id": "P155",
+          "source_line": 295
+        },
+        {
+          "key": "B",
+          "label": "Sí",
+          "full_label": "Sí",
+          "gloss": null,
+          "target_posture_id": "P156",
+          "source_line": 296
+        }
+      ]
+    },
+    "Q80": {
+      "id": "Q80",
+      "formal_text": "¿Hay, entre lo incausado y eterno, un principio del mal independiente de esa mente y opuesto a ella, malo por naturaleza desde siempre, y no un ser que se volvió malo por su propia elección?",
+      "colloquial_hint": "¿Existe un principio del mal tan eterno como el bien?",
+      "full_text": "¿Hay, entre lo incausado y eterno, un principio del mal independiente de esa mente y opuesto a ella, malo por naturaleza desde siempre, y no un ser que se volvió malo por su propia elección? (¿Existe un principio del mal tan eterno como el bien?)",
+      "source_line": 297,
+      "origin_posture_ids": [
+        "P156"
+      ],
+      "origin_labels": [
+        "Creatio ex materia"
+      ],
+      "is_convergence": false,
+      "wikilinks": [],
+      "answers": [
+        {
+          "key": "A",
+          "label": "Sí",
+          "full_label": "Sí",
+          "gloss": null,
+          "target_posture_id": "P157",
+          "source_line": 298
+        },
+        {
+          "key": "B",
+          "label": "No",
+          "full_label": "No",
+          "gloss": null,
+          "target_posture_id": "P158",
+          "source_line": 299
+        }
+      ]
+    },
+    "Q81": {
+      "id": "Q81",
+      "formal_text": "¿Las mentes humanas son incausadas y eternas, de la misma especie que la mente que formó el cosmos, y pueden llegar a ser como ella?",
+      "colloquial_hint": "¿El ser humano es de la misma especie que quien formó el universo y puede llegar a ser como él?",
+      "full_text": "¿Las mentes humanas son incausadas y eternas, de la misma especie que la mente que formó el cosmos, y pueden llegar a ser como ella? (¿El ser humano es de la misma especie que quien formó el universo y puede llegar a ser como él?)",
+      "source_line": 300,
+      "origin_posture_ids": [
+        "P158"
+      ],
+      "origin_labels": [
+        "?"
+      ],
+      "is_convergence": false,
+      "wikilinks": [],
+      "answers": [
+        {
+          "key": "A",
+          "label": "Sí",
+          "full_label": "Sí",
+          "gloss": null,
+          "target_posture_id": "P159",
+          "source_line": 301
+        },
+        {
+          "key": "B",
+          "label": "No",
+          "full_label": "No",
+          "gloss": null,
+          "target_posture_id": "P160",
+          "source_line": 302
         }
       ]
     }
@@ -6024,7 +6222,20 @@ window.__ARBOL_POSTURAS__ = {
       "is_suggested": true,
       "is_uncertain": false,
       "search_excluded": [],
-      "traditions": [],
+      "traditions": [
+        {
+          "name": "Naturalismo ateo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q1",
+              "answer_key": "B"
+            }
+          ]
+        }
+      ],
       "notes": [],
       "wikilinks": [],
       "question_axes": [
@@ -6033,7 +6244,7 @@ window.__ARBOL_POSTURAS__ = {
     },
     "P133": {
       "id": "P133",
-      "label": "Eternidad incausada del cosmos*",
+      "label": "Cosmos con principio*",
       "is_unnamed": false,
       "is_suggested": true,
       "is_uncertain": false,
@@ -6042,15 +6253,63 @@ window.__ARBOL_POSTURAS__ = {
       "notes": [],
       "wikilinks": [],
       "question_axes": [
-        "Q69",
-        "Q73"
+        "Q69"
       ]
     },
     "P134": {
       "id": "P134",
-      "label": "?",
-      "is_unnamed": true,
+      "label": "Surgimiento incausado* / Hecho bruto",
+      "is_unnamed": false,
       "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P135": {
+      "id": "P135",
+      "label": "Emanación con principio*",
+      "is_unnamed": false,
+      "is_suggested": true,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [
+        {
+          "name": "Gnosticismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q69",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Taoísmo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q69",
+              "answer_key": "B"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P136": {
+      "id": "P136",
+      "label": "Eternidad del universo*",
+      "is_unnamed": false,
+      "is_suggested": true,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [],
@@ -6058,161 +6317,98 @@ window.__ARBOL_POSTURAS__ = {
       "wikilinks": [],
       "question_axes": [
         "Q70",
-        "Q72"
-      ]
-    },
-    "P135": {
-      "id": "P135",
-      "label": "Panenteísmo / Demiurgo platónico / creatio ex materia",
-      "is_unnamed": false,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": [
         "Q71"
       ]
     },
-    "P136": {
-      "id": "P136",
-      "label": "?",
-      "is_unnamed": true,
+    "P137": {
+      "id": "P137",
+      "label": "Cosmología cíclica",
+      "is_unnamed": false,
       "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [
         {
-          "name": "Mormonismo (SUD)",
+          "name": "Estoicismo",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
           "via": [
             {
-              "question_id": "Q71",
+              "question_id": "Q70",
               "answer_key": "A"
             }
           ]
         },
         {
-          "name": "Vedānta Viśiṣṭādvaita",
+          "name": "Hinduismo",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
           "via": [
             {
-              "question_id": "Q71",
+              "question_id": "Q70",
               "answer_key": "A"
             }
           ]
         },
         {
-          "name": "Vedānta Dvaita",
+          "name": "Jainismo",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
           "via": [
             {
-              "question_id": "Q71",
+              "question_id": "Q70",
+              "answer_key": "A"
+            }
+          ]
+        },
+        {
+          "name": "Budismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q70",
               "answer_key": "A"
             }
           ]
         }
       ],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": []
-    },
-    "P137": {
-      "id": "P137",
-      "label": "?",
-      "is_unnamed": true,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [],
       "notes": [],
       "wikilinks": [],
       "question_axes": []
     },
     "P138": {
       "id": "P138",
-      "label": "Panteísmo",
+      "label": "Cosmología no cíclica*",
       "is_unnamed": false,
-      "is_suggested": false,
+      "is_suggested": true,
       "is_uncertain": false,
       "search_excluded": [],
-      "traditions": [
-        {
-          "name": "Advaita Vedānta",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q70",
-              "answer_key": "B"
-            }
-          ]
-        },
-        {
-          "name": "Jainismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q70",
-              "answer_key": "B"
-            }
-          ]
-        },
-        {
-          "name": "Sāṃkhya",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q70",
-              "answer_key": "B"
-            }
-          ]
-        }
-      ],
+      "traditions": [],
       "notes": [],
       "wikilinks": [],
       "question_axes": []
     },
     "P139": {
       "id": "P139",
-      "label": "Fundamento Último compuesto*",
+      "label": "Regresión infinita",
       "is_unnamed": false,
-      "is_suggested": true,
+      "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [
         {
-          "name": "Sāṃkhya",
+          "name": "Budismo",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
           "via": [
             {
-              "question_id": "Q72",
-              "answer_key": "A"
-            }
-          ]
-        },
-        {
-          "name": "Jainismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q72",
+              "question_id": "Q71",
               "answer_key": "A"
             }
           ]
@@ -6224,9 +6420,36 @@ window.__ARBOL_POSTURAS__ = {
     },
     "P140": {
       "id": "P140",
-      "label": "Fundamento Último unitario*",
+      "label": "Fundamento Último permanente*",
       "is_unnamed": false,
       "is_suggested": true,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [
+        {
+          "name": "Hinduismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q71",
+              "answer_key": "B"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": [
+        "Q72"
+      ]
+    },
+    "P141": {
+      "id": "P141",
+      "label": "Acosmismo / Vivartavāda",
+      "is_unnamed": false,
+      "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [
@@ -6238,7 +6461,7 @@ window.__ARBOL_POSTURAS__ = {
           "via": [
             {
               "question_id": "Q72",
-              "answer_key": "B"
+              "answer_key": "A"
             }
           ]
         }
@@ -6247,8 +6470,61 @@ window.__ARBOL_POSTURAS__ = {
       "wikilinks": [],
       "question_axes": []
     },
-    "P141": {
-      "id": "P141",
+    "P142": {
+      "id": "P142",
+      "label": "?",
+      "is_unnamed": true,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": [
+        "Q73"
+      ]
+    },
+    "P143": {
+      "id": "P143",
+      "label": "Emanacionismo",
+      "is_unnamed": false,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [
+        {
+          "name": "Neoplatonismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q73",
+              "answer_key": "A"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P144": {
+      "id": "P144",
+      "label": "Eternidad de la materia*",
+      "is_unnamed": false,
+      "is_suggested": true,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": [
+        "Q74"
+      ]
+    },
+    "P145": {
+      "id": "P145",
       "label": "Materialismo",
       "is_unnamed": false,
       "is_suggested": false,
@@ -6262,125 +6538,13 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q69",
-              "answer_key": "B"
+              "question_id": "Q74",
+              "answer_key": "A"
             }
           ]
         },
         {
           "name": "Epicureísmo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q69",
-              "answer_key": "B"
-            }
-          ]
-        },
-        {
-          "name": "Naturalismo ateo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q69",
-              "answer_key": "B"
-            }
-          ]
-        }
-      ],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": []
-    },
-    "P142": {
-      "id": "P142",
-      "label": "Regresión infinita*",
-      "is_unnamed": false,
-      "is_suggested": true,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [
-        {
-          "name": "Hinduismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q73",
-              "answer_key": "A"
-            }
-          ]
-        },
-        {
-          "name": "Budismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q73",
-              "answer_key": "A"
-            }
-          ]
-        },
-        {
-          "name": "Jainismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q73",
-              "answer_key": "A"
-            }
-          ]
-        }
-      ],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": []
-    },
-    "P143": {
-      "id": "P143",
-      "label": "?",
-      "is_unnamed": true,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": []
-    },
-    "P144": {
-      "id": "P144",
-      "label": "?",
-      "is_unnamed": true,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": [
-        "Q74"
-      ]
-    },
-    "P145": {
-      "id": "P145",
-      "label": "Emanacionismo",
-      "is_unnamed": false,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [
-        {
-          "name": "Neoplatonismo",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
@@ -6398,9 +6562,9 @@ window.__ARBOL_POSTURAS__ = {
     },
     "P146": {
       "id": "P146",
-      "label": "?",
-      "is_unnamed": true,
-      "is_suggested": false,
+      "label": "Mente y materia eternas*",
+      "is_unnamed": false,
+      "is_suggested": true,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [],
@@ -6420,16 +6584,327 @@ window.__ARBOL_POSTURAS__ = {
       "traditions": [],
       "notes": [],
       "wikilinks": [],
-      "question_axes": []
+      "question_axes": [
+        "Q76"
+      ]
     },
     "P148": {
       "id": "P148",
+      "label": "Panteísmo impersonal*",
+      "is_unnamed": false,
+      "is_suggested": true,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [
+        {
+          "name": "Spinozismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q76",
+              "answer_key": "A"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P149": {
+      "id": "P149",
+      "label": "Dualismo no teísta*",
+      "is_unnamed": false,
+      "is_suggested": true,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [
+        {
+          "name": "Jainismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q76",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Sāṃkhya",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q76",
+              "answer_key": "B"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P150": {
+      "id": "P150",
+      "label": "Mente ordenadora*",
+      "is_unnamed": false,
+      "is_suggested": true,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": [
+        "Q77"
+      ]
+    },
+    "P151": {
+      "id": "P151",
       "label": "?",
       "is_unnamed": true,
       "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": [
+        "Q78"
+      ]
+    },
+    "P152": {
+      "id": "P152",
+      "label": "Panteísmo providencial*",
+      "is_unnamed": false,
+      "is_suggested": true,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [
+        {
+          "name": "Estoicismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q78",
+              "answer_key": "A"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P153": {
+      "id": "P153",
+      "label": "Panenteísmo",
+      "is_unnamed": false,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [
+        {
+          "name": "Viśiṣṭādvaita",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q78",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Teología del proceso",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q78",
+              "answer_key": "B"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P154": {
+      "id": "P154",
+      "label": "?",
+      "is_unnamed": true,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": [
+        "Q79"
+      ]
+    },
+    "P155": {
+      "id": "P155",
+      "label": "Motor inmóvil",
+      "is_unnamed": false,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [
+        {
+          "name": "Aristotelismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q79",
+              "answer_key": "A"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P156": {
+      "id": "P156",
+      "label": "Creatio ex materia",
+      "is_unnamed": false,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [
+        {
+          "name": "Platonismo medio",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q79",
+              "answer_key": "B"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": [
+        "Q80"
+      ]
+    },
+    "P157": {
+      "id": "P157",
+      "label": "Dualismo absoluto",
+      "is_unnamed": false,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [
+        {
+          "name": "Maniqueísmo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q80",
+              "answer_key": "A"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P158": {
+      "id": "P158",
+      "label": "?",
+      "is_unnamed": true,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": [
+        "Q81"
+      ]
+    },
+    "P159": {
+      "id": "P159",
+      "label": "Progreso eterno*",
+      "is_unnamed": false,
+      "is_suggested": true,
+      "is_uncertain": false,
+      "search_excluded": [
+        "Progreso eterno*"
+      ],
+      "traditions": [
+        {
+          "name": "Mormonismo (SUD)",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q81",
+              "answer_key": "A"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P160": {
+      "id": "P160",
+      "label": "?",
+      "is_unnamed": true,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [
+        {
+          "name": "Vedānta Dvaita",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q81",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Nyāya-Vaiśeṣika",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q81",
+              "answer_key": "B"
+            }
+          ]
+        }
+      ],
       "notes": [],
       "wikilinks": [],
       "question_axes": []
@@ -6454,8 +6929,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Advaita Vedānta",
       "aliases": [],
       "posture_ids": [
-        "P138",
-        "P140"
+        "P141"
       ],
       "tentative": false
     },
@@ -6537,6 +7011,14 @@ window.__ARBOL_POSTURAS__ = {
       "aliases": [],
       "posture_ids": [
         "P86"
+      ],
+      "tentative": false
+    },
+    "Aristotelismo": {
+      "canonical_name": "Aristotelismo",
+      "aliases": [],
+      "posture_ids": [
+        "P155"
       ],
       "tentative": false
     },
@@ -6627,7 +7109,8 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Budismo",
       "aliases": [],
       "posture_ids": [
-        "P142"
+        "P137",
+        "P139"
       ],
       "tentative": false
     },
@@ -6669,7 +7152,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Cārvāka",
       "aliases": [],
       "posture_ids": [
-        "P141"
+        "P145"
       ],
       "tentative": false
     },
@@ -6693,7 +7176,16 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Epicureísmo",
       "aliases": [],
       "posture_ids": [
-        "P141"
+        "P145"
+      ],
+      "tentative": false
+    },
+    "Estoicismo": {
+      "canonical_name": "Estoicismo",
+      "aliases": [],
+      "posture_ids": [
+        "P137",
+        "P152"
       ],
       "tentative": false
     },
@@ -6706,11 +7198,20 @@ window.__ARBOL_POSTURAS__ = {
       ],
       "tentative": false
     },
+    "Gnosticismo": {
+      "canonical_name": "Gnosticismo",
+      "aliases": [],
+      "posture_ids": [
+        "P135"
+      ],
+      "tentative": false
+    },
     "Hinduismo": {
       "canonical_name": "Hinduismo",
       "aliases": [],
       "posture_ids": [
-        "P142"
+        "P137",
+        "P140"
       ],
       "tentative": false
     },
@@ -6761,9 +7262,8 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Jainismo",
       "aliases": [],
       "posture_ids": [
-        "P138",
-        "P139",
-        "P142"
+        "P137",
+        "P149"
       ],
       "tentative": false
     },
@@ -6821,6 +7321,14 @@ window.__ARBOL_POSTURAS__ = {
       ],
       "tentative": false
     },
+    "Maniqueísmo": {
+      "canonical_name": "Maniqueísmo",
+      "aliases": [],
+      "posture_ids": [
+        "P157"
+      ],
+      "tentative": false
+    },
     "Maronitas (históricamente)": {
       "canonical_name": "Maronitas (históricamente)",
       "aliases": [],
@@ -6856,7 +7364,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Mormonismo (SUD)",
       "aliases": [],
       "posture_ids": [
-        "P136"
+        "P159"
       ],
       "tentative": false
     },
@@ -6875,7 +7383,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Naturalismo ateo",
       "aliases": [],
       "posture_ids": [
-        "P141"
+        "P132"
       ],
       "tentative": false
     },
@@ -6883,7 +7391,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Neoplatonismo",
       "aliases": [],
       "posture_ids": [
-        "P145"
+        "P143"
       ],
       "tentative": false
     },
@@ -6892,6 +7400,14 @@ window.__ARBOL_POSTURAS__ = {
       "aliases": [],
       "posture_ids": [
         "P125"
+      ],
+      "tentative": false
+    },
+    "Nyāya-Vaiśeṣika": {
+      "canonical_name": "Nyāya-Vaiśeṣika",
+      "aliases": [],
+      "posture_ids": [
+        "P160"
       ],
       "tentative": false
     },
@@ -6980,6 +7496,14 @@ window.__ARBOL_POSTURAS__ = {
       ],
       "tentative": false
     },
+    "Platonismo medio": {
+      "canonical_name": "Platonismo medio",
+      "aliases": [],
+      "posture_ids": [
+        "P156"
+      ],
+      "tentative": false
+    },
     "Protestantismo de línea principal (ELCA, PCUSA, Iglesia Episcopal, Metodismo Unido)": {
       "canonical_name": "Protestantismo de línea principal (ELCA, PCUSA, Iglesia Episcopal, Metodismo Unido)",
       "aliases": [],
@@ -7051,12 +7575,35 @@ window.__ARBOL_POSTURAS__ = {
       ],
       "tentative": false
     },
+    "Spinozismo": {
+      "canonical_name": "Spinozismo",
+      "aliases": [],
+      "posture_ids": [
+        "P148"
+      ],
+      "tentative": false
+    },
     "Sāṃkhya": {
       "canonical_name": "Sāṃkhya",
       "aliases": [],
       "posture_ids": [
-        "P138",
-        "P139"
+        "P149"
+      ],
+      "tentative": false
+    },
+    "Taoísmo": {
+      "canonical_name": "Taoísmo",
+      "aliases": [],
+      "posture_ids": [
+        "P135"
+      ],
+      "tentative": false
+    },
+    "Teología del proceso": {
+      "canonical_name": "Teología del proceso",
+      "aliases": [],
+      "posture_ids": [
+        "P153"
       ],
       "tentative": false
     },
@@ -7072,25 +7619,25 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Vedānta Dvaita",
       "aliases": [],
       "posture_ids": [
-        "P136"
+        "P160"
       ],
       "tentative": false
     },
-    "Vedānta Viśiṣṭādvaita": {
-      "canonical_name": "Vedānta Viśiṣṭādvaita",
+    "Viśiṣṭādvaita": {
+      "canonical_name": "Viśiṣṭādvaita",
       "aliases": [],
       "posture_ids": [
-        "P136"
+        "P153"
       ],
       "tentative": false
     }
   },
   "stats": {
-    "questions": 75,
-    "postures": 149,
-    "traditions": 67,
-    "unnamed_postures": 58,
+    "questions": 81,
+    "postures": 161,
+    "traditions": 76,
+    "unnamed_postures": 56,
     "convergences": 2,
-    "source_lines": 284
+    "source_lines": 302
   }
 };
