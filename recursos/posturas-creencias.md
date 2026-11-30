@@ -258,7 +258,7 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                                                   - Sí -- el "querer" es facultad de la naturaleza— una humanidad íntegra incluye su propio querer, que libremente se conforma al divino: [[diotelitismo#3-c-mo-operan-las-dos-voluntades-sin-entrar-en-conflicto|Diotelitismo]] {Ortodoxia (calcedonense), Catolicismo, Luteranismo, Anglicanismo, Reformados/Presbiterianos}
                           - No -- la adquirió en algún momento: Consustancialismo adquirido*
   - No: Cosmología no creacionista* {Naturalismo ateo}
-    - Cosmología no creacionista* -> ¿Lo que compone el universo (su materia, o la cadena de sucesos de la que está hecho) ha existido siempre, aunque su orden cambie, de modo que nunca tuvo un primer momento? (¿El universo es eterno?)
+    - Cosmología no creacionista* -> ¿El cosmos (su materia, los elementos que lo componen o la cadena de sucesos de la que está hecho) ha existido siempre, aunque su orden cambie, de modo que nunca tuvo un primer momento? (¿El universo es eterno?)
       - No -- tuvo un primer momento: Cosmos con principio*
         - Cosmos con principio* -> ¿Ese primer momento surgió de la nada, sin que nada lo causara? (¿El universo apareció de la nada, sin causa?)
           - Sí: Surgimiento incausado* / Hecho bruto
@@ -267,7 +267,7 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
         - Eternidad del universo* -> ¿El universo pasa por fases que se repiten una y otra vez (se ordena y vuelve a deshacerse en lo que lo compone, o asciende y decae)? (¿El universo se repite en ciclos?)
           - Sí: Cosmología cíclica {Estoicismo, Hinduismo, Jainismo, Budismo}
           - No: Cosmología no cíclica*
-        - Eternidad del universo* -> ¿El cosmos es una cadena de sucesos pasajeros sin principio, en la que cada suceso lo causa el anterior, sin que haya nada permanente que lo componga ni de lo que proceda? (¿Todo en el universo es pasajero?)
+        - Eternidad del universo* -> ¿El cosmos es una cadena sin principio de sucesos pasajeros, en la que cada suceso es causado por el anterior y tiene final, sin que haya nada permanente que componga el cosmos ni de lo que este proceda? (¿El universo es una cadena sin principio de sucesos sin nada permanente en ellos?)
           - Sí -- esa cadena de sucesos es el *Fundamento Último*; como un linaje sin primer antepasado, cada miembro muere, pero el linaje nunca empezó: Regresión infinita {Budismo}
           - No -- hay algo permanente que lo compone o del que procede: Fundamento Último permanente* {Hinduismo}
             - Fundamento Último permanente* -> ¿La multiplicidad del cosmos es una ilusión superpuesta al *Fundamento Último*, de modo que lo único real es él? (¿El universo es solo una ilusión y lo único real es el Fundamento Último?)
@@ -298,5 +298,5 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                                       - Sí: Dualismo absoluto {Maniqueísmo}
                                       - No: ?
                                         - ? -> ¿Las mentes humanas son incausadas y eternas, de la misma especie que la mente que formó el cosmos, y pueden llegar a ser como ella? (¿El ser humano es de la misma especie que quien formó el universo y puede llegar a ser como él?)
-                                          - Sí: Progresión eterna {Mormonismo (SUD)}
+                                          - Sí: ~Progreso eterno* {Mormonismo (SUD)}
                                           - No: ? {Vedānta Dvaita, Nyāya-Vaiśeṣika}

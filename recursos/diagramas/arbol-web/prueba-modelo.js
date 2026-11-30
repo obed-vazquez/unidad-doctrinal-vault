@@ -125,14 +125,24 @@ comprobar('Q1 revela las dos posturas destino, no solo la elegida',
   destinosQ1.join(',') + ' | visibles=' + Array.from(visibles).join(','));
 comprobar('no se filtran nietos sin responder', !visibles.has('T:P2') && !visibles.has('T:P3'));
 
-visibles = Arbol.nodosVisibles(grafo, { Q1: 'A', Q2: 'B' }, false);
-comprobar('Q2 abre Teísmo y Deísmo como nodos base',
-  visibles.has('B:P2') && visibles.has('B:P3'));
 // Una postura partida enseña su pregunta colgante igual que una tarjeta
 // unificada enseña la suya: el nodo convergente debe aparecer sin responder.
-comprobar('la pregunta convergente cuelga de ambas posturas, sin responder',
-  visibles.has('P:Q3') && !visibles.has('T:P4') && !visibles.has('T:P5'),
-  Array.from(visibles).join(','));
+// La convergencia y el recorrido hasta cada origen salen del dataset.
+const qConv = Object.values(datos.questions).find((q) => q.is_convergence);
+comprobar('hay una pregunta convergente para la prueba', !!qConv);
+const nodoConv = grafo.anfitrionDePregunta(qConv.id);
+const origenesConv = qConv.origin_posture_ids.map((pid) => ({
+  nodo: grafo.idDePostura(pid),
+  visibles: Arbol.nodosVisibles(grafo, Arbol.Busqueda.resolver(grafo, datos,
+    { tipo: 'postura', nombre: '', posturaIds: [pid] }).respuestas, false)
+}));
+comprobar('cada origen de la convergencia se abre como nodo base',
+  origenesConv.every((o) => o.nodo.charAt(0) === 'B' && o.visibles.has(o.nodo)),
+  origenesConv.map((o) => o.nodo).join(','));
+comprobar('la pregunta convergente cuelga de cada origen, sin responder',
+  nodoConv === 'P:' + qConv.id && origenesConv.every((o) => o.visibles.has(nodoConv)
+    && qConv.answers.every((a) => !o.visibles.has(grafo.idDePostura(a.target_posture_id)))),
+  nodoConv);
 
 const todos = Arbol.nodosVisibles(grafo, {}, true);
 comprobar('el modo «árbol completo» muestra todo', todos.size === grafo.nodos.size);
@@ -369,6 +379,31 @@ comprobar('cada botón anuncia los nodos que abre',
 comprobar('el botón reserva sitio para su conteo',
   listaBotones.every((boton) => boton.anchoConteo > 0
     && boton.ancho > boton.anchoConteo + 26));
+// La marca de aclaración: todos los botones del árbol, con y sin aclaración.
+// Solo la «i» ocupa sitio; el punto no cambia el ancho.
+{
+  const faltas = [];
+  let conAclaracion = 0;
+  Object.values(datos.questions).forEach((q) => {
+    Arbol.Layout.limpiarCache();
+    const nodoQ = grafo.nodos.get(grafo.anfitrionDePregunta(q.id));
+    const parte = Arbol.Layout.componer(nodoQ, null, contextoBotones)
+      .partes.find((p) => p.k === 'botones');
+    parte.filas.forEach((fila) => fila.forEach((b) => {
+      const r = q.answers.find((a) => a.key === b.clave);
+      if (r.gloss) conAclaracion += 1;
+      const contenido = b.anchoTexto + b.anchoInfo + b.anchoConteo;
+      const ocupa = !!r.gloss && Arbol.Layout.marcaAclaracion === 'icono';
+      if (!!r.gloss !== b.conAclaracion || ocupa !== b.anchoInfo > 0
+        || b.ancho < contenido + 26) {
+        faltas.push(q.id + ':' + b.clave);
+      }
+    }));
+  });
+  comprobar('solo los botones con aclaración llevan marca, con sitio si es la «i»',
+    conAclaracion > 0 && faltas.length === 0, conAclaracion + ' con aclaración; ' + faltas.join(','));
+  Arbol.Layout.limpiarCache();
+}
 comprobar('solo la rama más poblada queda marcada',
   listaBotones.filter((boton) => boton.densa).length === 1
   && listaBotones.filter((boton) => boton.densa)[0].peso
@@ -408,10 +443,18 @@ tradiciones.forEach((tradicion) => {
     resolucion.sinCamino.join(','));
 });
 
-const sud = tradiciones.find((t) => t.nombre === 'SUD');
-const resolucionSUD = Arbol.Busqueda.resolver(grafo, datos, sud);
+// El documento puede no tener adhesiones tentativas: se fabrica una sobre una
+// tradición real para no depender de que haya alguna.
+const modeloTentativo = JSON.parse(JSON.stringify(datos));
+const nombreTentativa = tradiciones[0].nombre;
+Object.values(modeloTentativo.postures).forEach((p) => (p.traditions || []).forEach((t) => {
+  if (t.name === nombreTentativa) t.is_tentative = true;
+}));
+const grafoTentativo = Arbol.construirGrafo(modeloTentativo);
+const resolucionTentativa = Arbol.Busqueda.resolver(grafoTentativo, modeloTentativo,
+  tradiciones[0]);
 comprobar('la adhesión tentativa marca su arista de llegada',
-  resolucionSUD.aristasTentativas.size > 0);
+  resolucionTentativa.aristasTentativas.size > 0);
 
 const islam = tradiciones.find((t) => t.nombre.startsWith('Islam Sun'));
 comprobar('los sinónimos con «/» generan alias de búsqueda',
@@ -420,17 +463,53 @@ comprobar('la búsqueda sin acentos encuentra la tradición',
   Arbol.Busqueda.filtrar(tradiciones, 'judaismo rabinico').length === 1);
 
 console.log('\n== Herencia causal ascendente ==');
-const diotelitismo = tradiciones.find((t) => t.nombre === 'Ortodoxia calcedonense');
-const caminoDiotelitismo = Arbol.Busqueda.resolver(grafo, datos, diotelitismo);
-comprobar('la ortodoxia calcedonense hereda toda la cadena hasta la raíz',
-  caminoDiotelitismo.respuestas.Q1 === 'A' && Object.keys(caminoDiotelitismo.respuestas).length >= 10,
-  Object.keys(caminoDiotelitismo.respuestas).length + ' respuestas heredadas');
+// La tradición con el camino más largo: la cadena esperada se calcula aparte,
+// subiendo por las entradas del grafo desde su postura.
+const masProfunda = tradiciones
+  .filter((t) => t.posturaIds.length === 1
+    && grafo.nodos.get(grafo.idDePostura(t.posturaIds[0])).entradas.length === 1)
+  .map((t) => ({ t, r: Arbol.Busqueda.resolver(grafo, datos, t) }))
+  .sort((a, b) => Object.keys(b.r.respuestas).length - Object.keys(a.r.respuestas).length)[0];
+const preguntasArriba = new Set();
+const subir = [grafo.idDePostura(masProfunda.t.posturaIds[0])];
+const subidos = new Set();
+while (subir.length) {
+  const id = subir.pop();
+  if (subidos.has(id)) continue;
+  subidos.add(id);
+  grafo.nodos.get(id).entradas.forEach((a) => {
+    if (a.tipo === 'respuesta') preguntasArriba.add(a.preguntaId);
+    subir.push(a.desde);
+  });
+}
+comprobar('«' + masProfunda.t.nombre + '» hereda toda la cadena hasta la raíz',
+  preguntasArriba.has('Q1') && preguntasArriba.size >= 10
+  && Object.keys(masProfunda.r.respuestas).sort().join()
+    === Array.from(preguntasArriba).sort().join(),
+  Object.keys(masProfunda.r.respuestas).length + ' de ' + preguntasArriba.size);
 
 console.log('\n== Razonar y comparar ==');
-const sujetos = [
-  tradiciones.find((t) => t.nombre.startsWith('Islam Sun')),
-  tradiciones.find((t) => t.nombre === 'Ortodoxia calcedonense')
-];
+// Dos tradiciones que pasan por la misma convergencia (misma pregunta
+// ambigua) y se separan en alguna otra pregunta. Salen del dataset.
+const conAmbiguas = tradiciones
+  .map((t) => ({ t, r: Arbol.Busqueda.resolver(grafo, datos, t) }))
+  .filter((x) => x.r.ambiguas.size);
+let sujetos = null;
+let qAmbigua = null;
+conAmbiguas.some((a) => conAmbiguas.some((b) => {
+  if (a === b) return false;
+  const comun = Array.from(a.r.ambiguas).find((q) => b.r.ambiguas.has(q)
+    && a.r.opciones[q].join() === b.r.opciones[q].join());
+  const separa = Object.keys(a.r.opciones).some((q) => b.r.opciones[q]
+    && a.r.opciones[q].length === 1 && b.r.opciones[q].length === 1
+    && a.r.opciones[q][0] !== b.r.opciones[q][0]);
+  if (!comun || !separa) return false;
+  sujetos = [a.t, b.t];
+  qAmbigua = comun;
+  return true;
+}));
+comprobar('hay dos tradiciones que comparten una convergencia y luego difieren', !!sujetos,
+  String(qAmbigua));
 const resoluciones = sujetos.map((s) => Arbol.Busqueda.resolver(grafo, datos, s));
 const lista = Arbol.Busqueda.construirLista(grafo, datos, resoluciones, 0);
 const planas = Arbol.Busqueda.preguntasUnicas(lista);
@@ -443,9 +522,9 @@ comprobar('la lista comparativa detecta consensos y divergencias',
 comprobar('cada pregunta aparece una sola vez en la comparación',
   new Set(planas.map((e) => e.preguntaId)).size === planas.length);
 
-// Antes del punto de convergencia «Teísmo & Deísmo» ambas ramas llevan a la
-// misma pregunta: la comparación debe declararlo en vez de elegir una.
-const previaConvergencia = planas.find((e) => e.preguntaId === 'Q2');
+// Antes de un punto de convergencia, varias ramas llevan a la misma pregunta:
+// la comparación debe declararlo en vez de elegir una.
+const previaConvergencia = planas.find((e) => e.preguntaId === qAmbigua);
 comprobar('una pregunta previa a una convergencia muestra ambas respuestas',
   previaConvergencia.respuestas.every((r) => r.ambigua && r.etiqueta.indexOf('/') !== -1),
   JSON.stringify(previaConvergencia.respuestas.map((r) => r.etiqueta)));
@@ -510,10 +589,10 @@ comprobar('hay una tradición previa, de una sola postura, para la prueba',
 
 const NUEVAS = [trExistente, 'Luteranismo', 'Anglicanismo', 'Metodismo', 'Presbiterianismo'];
 modeloVarias.postures[pidVarias].traditions = [
-  { name: 'Ortodoxia calcedonense', is_tentative: false, is_note: false, aliases: [] },
+  { name: 'Tradición tentativa A', is_tentative: true, is_note: false, aliases: [] },
   { name: trExistente, is_tentative: false, is_note: false, aliases: [] },
   { name: 'Luteranismo', is_tentative: false, is_note: false, aliases: ['Iglesia luterana'] },
-  { name: 'Anglicanismo', is_tentative: true, is_note: false, aliases: [] },
+  { name: 'Anglicanismo', is_tentative: false, is_note: false, aliases: [] },
   { name: 'Metodismo', is_tentative: false, is_note: false, aliases: [] },
   { name: 'Presbiterianismo', is_tentative: false, is_note: false, aliases: [] }
 ];
@@ -530,7 +609,7 @@ comprobar('basta una adhesión firme para que la tradición no sea tentativa',
   indiceVarias[trExistente].tentative === false,
   trExistente + ' salió tentative=' + indiceVarias[trExistente].tentative);
 comprobar('una tradición con todas sus adhesiones tentativas sí lo es',
-  indiceVarias.Anglicanismo.tentative === true && indiceVarias.SUD.tentative === true);
+  indiceVarias['Tradición tentativa A'].tentative === true);
 comprobar('los alias de la adhesión llegan al índice',
   indiceVarias.Luteranismo.aliases.indexOf('Iglesia luterana') !== -1,
   indiceVarias.Luteranismo.aliases.join(','));
@@ -621,10 +700,10 @@ comprobar('el nodo profundo está visible antes de podar', antesDePodar.has(nodo
 Arbol.Estado.borrarRespuesta('Q3');
 const trasPodar = Arbol.Estado.visibles();
 comprobar('podar Q3 elimina su subárbol dependiente',
-  !trasPodar.has(nodoProfundo) && !trasPodar.has('P:Q4'),
+  !trasPodar.has(nodoProfundo) && !trasPodar.has(grafo.anfitrionDePregunta('Q4')),
   trasPodar.size + ' nodos visibles');
 comprobar('el nodo de la pregunta podada sobrevive como hoja sin responder',
-  trasPodar.has('P:Q3') && Arbol.Estado.respuestas.Q3 === undefined);
+  trasPodar.has(grafo.anfitrionDePregunta('Q3')) && Arbol.Estado.respuestas.Q3 === undefined);
 comprobar('las respuestas anteriores a la poda no se tocan',
   Arbol.Estado.respuestas.Q1 === 'A' && Arbol.Estado.respuestas.Q2 === 'B');
 comprobar('la poda arrastra también las respuestas del subárbol',
@@ -804,20 +883,37 @@ comprobar('renombrar una postura no toca el JSON canónico',
 const md = Arbol.Edits.aMarkdown(datos);
 comprobar('el export Markdown arranca como el documento fuente',
   md.indexOf('## Árbol de Decisión:') !== -1 && md.indexOf('Creacionismo') !== -1);
-comprobar('el export conserva el wikilink de la pregunta raíz',
-  md.indexOf('¿El universo fue causado por un Creador? { [[La inexistencia de un Dios creador]] }') !== -1);
-comprobar('el wikilink de La Perdida de la Salvación queda en la pregunta',
-  md.indexOf('¿El volver a pecar después de esa conversión remueve del humano el derecho a entrar al cielo? { [[La Perdida de la Salvación]] }') !== -1);
-const idxDeismo = md.indexOf('- No: Deísmo');
-const idxTeismo = md.indexOf('- Sí: Teísmo');
-const idxConvergencia = md.indexOf('Teísmo & Deísmo ->');
-comprobar('Sí: Teísmo queda junto a Deísmo, no al final del archivo',
-  idxDeismo !== -1 && idxTeismo !== -1 && idxTeismo - idxDeismo < 80,
-  'delta=' + (idxTeismo - idxDeismo));
-comprobar('la pregunta compartida cuelga de Teísmo, no de Deísmo',
-  idxConvergencia !== -1 && idxTeismo !== -1 && idxConvergencia > idxTeismo
-  && (idxDeismo === -1 || idxConvergencia > idxTeismo),
-  String(idxConvergencia));
+// Cada pregunta con documento de análisis: su línea lleva, después del texto,
+// los mismos wikilinks que trae el dataset.
+const lineasMd = md.split('\n');
+const conAnalisis = Object.values(datos.questions)
+  .filter((q) => (q.wikilinks || []).length);
+const sinEnlace = conAnalisis.filter((q) => !lineasMd.some((linea) =>
+  linea.indexOf(' -> ' + q.formal_text) !== -1
+  && q.wikilinks.every((w) => linea.indexOf('[[' + w.target) > linea.indexOf(q.formal_text))));
+comprobar('el export conserva los wikilinks de cada pregunta, incluida la raíz',
+  conAnalisis.some((q) => q.id === 'Q1') && sinEnlace.length === 0,
+  conAnalisis.length + ' con análisis; faltan: ' + sinEnlace.map((q) => q.id).join(','));
+// Las respuestas de una pregunta salen bajo ella y al mismo nivel, y una
+// pregunta compartida se escribe una sola vez, tras introducir sus orígenes.
+const sangriaMd = (linea) => linea.length - linea.trimStart().length;
+const lineaRaiz = lineasMd.findIndex((l) => l.indexOf(datos.questions.Q1.formal_text) !== -1);
+const nivelRespuestas = lineaRaiz < 0 ? -1 : sangriaMd(lineasMd[lineaRaiz + 1]);
+const respuestasRaiz = lineasMd.slice(lineaRaiz + 1)
+  .filter((l) => l.trim() && sangriaMd(l) === nivelRespuestas);
+comprobar('las respuestas de la raíz quedan bajo su pregunta, en orden',
+  lineaRaiz >= 0 && respuestasRaiz.length === datos.questions.Q1.answers.length
+  && datos.questions.Q1.answers.every((a, i) =>
+    respuestasRaiz[i].indexOf(datos.postures[a.target_posture_id].label) !== -1),
+  respuestasRaiz.map((l) => l.trim().slice(0, 50)).join(' | '));
+const lineasConv = lineasMd.map((l, i) => (l.indexOf(qConv.formal_text) !== -1 ? i : -1))
+  .filter((i) => i >= 0);
+const introducciones = qConv.origin_posture_ids.map((pid) => lineasMd.findIndex((l) =>
+  l.indexOf(' -> ') === -1 && l.indexOf(': ' + datos.postures[pid].label) !== -1));
+comprobar('la pregunta compartida se escribe una vez, tras todos sus orígenes',
+  lineasConv.length === 1 && lineasMd[lineasConv[0]].indexOf(' & ') !== -1
+  && introducciones.every((i) => i >= 0 && i < lineasConv[0]),
+  lineasConv.join(',') + ' | orígenes ' + introducciones.join(','));
 // La postura de muestra se busca en el dataset (con religiones, con eje propio
 // y sin wikilink que sustituya su nombre) en vez de nombrarla: la que estaba
 // fija aquí se renombró en el documento y la prueba se quedó comprobando un
@@ -1018,14 +1114,17 @@ comprobar('cambiar la glosa no borra la etiqueta de la arista',
   JSON.stringify(respA2));
 
 console.log('\n== Convergencias: attachAxis/removeAxis/rewireAxis (specs/convergencias.md) ==');
-const qConvergente = 'Q3';
-const origenesQ3 = (datos.questions[qConvergente].origin_posture_ids || []).slice();
-comprobar('Q3 ya converge con dos posturas en el documento fuente',
-  origenesQ3.length === 2, origenesQ3.join(','));
+// Se necesita una con exactamente dos orígenes; cuál sea lo decide el documento.
+const qConvergente = Object.keys(datos.questions).find((qid) =>
+  datos.questions[qid].is_convergence
+  && datos.questions[qid].origin_posture_ids.length === 2);
+const origenesConvergente = (datos.questions[qConvergente].origin_posture_ids || []).slice();
+comprobar('el documento fuente tiene una pregunta con dos orígenes',
+  origenesConvergente.length === 2, origenesConvergente.join(','));
 
 const posturaExtra = Object.keys(datos.postures).find((pid) =>
-  origenesQ3.indexOf(pid) === -1 && !Edits.seriaCicloEje(datos, pid, qConvergente));
-comprobar('se encontró una tercera postura sin ciclo para converger con Q3',
+  origenesConvergente.indexOf(pid) === -1 && !Edits.seriaCicloEje(datos, pid, qConvergente));
+comprobar('se encontró una tercera postura sin ciclo para converger con ella',
   !!posturaExtra, String(posturaExtra));
 
 const editsConv = Edits.vacio();
@@ -1039,10 +1138,10 @@ comprobar('attachAxis se refleja en question_axes de la postura nueva',
   (trasLigar.postures[posturaExtra].question_axes || []).indexOf(qConvergente) !== -1);
 
 const grafoTrasLigar = Arbol.construirGrafo(trasLigar, { separarSiempre: true });
-const nodoQ3 = grafoTrasLigar.nodos.get('P:' + qConvergente);
+const nodoConvergente = grafoTrasLigar.nodos.get('P:' + qConvergente);
 comprobar('el grafo dibuja una arista eje por cada origen, entrando al mismo nodo pregunta',
-  !!nodoQ3 && nodoQ3.entradas.filter((a) => a.tipo === 'eje').length === 3,
-  nodoQ3 ? nodoQ3.entradas.length : 'sin nodo');
+  !!nodoConvergente && nodoConvergente.entradas.filter((a) => a.tipo === 'eje').length === 3,
+  nodoConvergente ? nodoConvergente.entradas.length : 'sin nodo');
 
 Edits.ligarEje(editsConv, qConvergente, posturaExtra);
 const trasLigarOtraVez = Edits.aplicar(datos, editsConv);
@@ -1055,16 +1154,16 @@ Edits.desconectarEje(editsQuitarUno, qConvergente, posturaExtra);
 const trasQuitarUno = Edits.aplicar(datos, editsQuitarUno);
 comprobar('removeAxis quita solo la unión indicada y deja las otras dos intactas (R4/R6)',
   trasQuitarUno.questions[qConvergente].origin_posture_ids.length === 2
-  && trasQuitarUno.questions[qConvergente].origin_posture_ids.indexOf(origenesQ3[0]) !== -1
-  && trasQuitarUno.questions[qConvergente].origin_posture_ids.indexOf(origenesQ3[1]) !== -1,
+  && trasQuitarUno.questions[qConvergente].origin_posture_ids.indexOf(origenesConvergente[0]) !== -1
+  && trasQuitarUno.questions[qConvergente].origin_posture_ids.indexOf(origenesConvergente[1]) !== -1,
   trasQuitarUno.questions[qConvergente].origin_posture_ids.join(','));
 
 const editsFusion = Edits.vacio();
-Edits.reengancharEje(editsFusion, qConvergente, origenesQ3[0], { toPostureId: origenesQ3[1] });
+Edits.reengancharEje(editsFusion, qConvergente, origenesConvergente[0], { toPostureId: origenesConvergente[1] });
 const trasFusion = Edits.aplicar(datos, editsFusion);
 comprobar('rewireAxis hacia un origen ya existente funde las dos uniones en una (R5, mover)',
   trasFusion.questions[qConvergente].origin_posture_ids.length === 1
-  && trasFusion.questions[qConvergente].origin_posture_ids[0] === origenesQ3[1]
+  && trasFusion.questions[qConvergente].origin_posture_ids[0] === origenesConvergente[1]
   && trasFusion.questions[qConvergente].is_convergence === false,
   trasFusion.questions[qConvergente].origin_posture_ids.join(','));
 
@@ -1117,9 +1216,31 @@ console.log('\n== Tradiciones por respuesta (cuestionario) ==');
   const directas = (pid) => (datos.postures[pid].traditions || [])
     .filter((t) => t.name && !t.is_note).length;
   const respuestasQ1 = datos.questions.Q1.answers;
-  comprobar('las respuestas de Q1 no tienen tradiciones escritas directamente (premisa del caso)',
-    respuestasQ1.every((r) => directas(r.target_posture_id) === 0));
-  comprobar('aun así, cada respuesta de Q1 hereda tradiciones de su rama',
+  // Premisa: hay respuestas cuya postura no tiene tradiciones propias, pero
+  // alguna postura de más abajo sí. Cuáles son depende del documento.
+  const debeHeredar = Array.from(g.aristas.values()).filter((a) => {
+    if (a.tipo !== 'respuesta') return false;
+    const destino = g.nodos.get(a.hasta);
+    if (!destino.posturaId || directas(destino.posturaId)) return false;
+    const porVer = destino.salidas.map((x) => x.hasta);
+    const vistos = new Set();
+    while (porVer.length) {
+      const id = porVer.pop();
+      if (vistos.has(id)) continue;
+      vistos.add(id);
+      const n = g.nodos.get(id);
+      // Con una sola entrada, todas sus tradiciones llegan por esta rama.
+      if (n.posturaId && n.entradas.length === 1 && directas(n.posturaId)) return true;
+      n.salidas.forEach((x) => porVer.push(x.hasta));
+    }
+    return false;
+  });
+  const sinHerencia = debeHeredar.filter((a) =>
+    !(porRespuesta[a.preguntaId + ':' + a.clave] || []).length);
+  comprobar('las respuestas sin tradiciones directas heredan las de su rama',
+    debeHeredar.length > 0 && sinHerencia.length === 0,
+    debeHeredar.length + ' casos; fallan ' + sinHerencia.map((a) => a.id).join(','));
+  comprobar('cada respuesta de Q1 reúne tradiciones de su rama',
     respuestasQ1.every((r) => (porRespuesta['Q1:' + r.key] || []).length > 0),
     respuestasQ1.map((r) => r.key + '=' + (porRespuesta['Q1:' + r.key] || []).length).join(','));
   const ubicadas = new Set();

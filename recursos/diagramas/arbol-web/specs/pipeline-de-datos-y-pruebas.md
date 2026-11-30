@@ -179,3 +179,42 @@ Al revisar la estructura de `posturas-creencias.md` se detectó que las posturas
 - **`tradicionesDeRespuestas` (`state.js`):** en una postura repetida, una tradición solo cuenta para la rama que pasa por su `via`.
 - **Fuera de alcance:** el resaltado de la tradición en el árbol sigue cubriendo todas las ramas de una convergencia (`respuestas`/`ambiguas` no cambian). Para las tradiciones anotadas *debajo* de una postura repetida (p. ej. bajo «Postura de la inspiración bíblica»), el documento no dice por cuál de sus entradas llegan; se tratan igual que una convergencia.
 - **Pruebas:** sección «Tradiciones en posturas repetidas y convergencias» de `prueba-modelo.js`.
+
+## Suites detenidas y problemas de layout que ocultaban (2026-11-30)
+
+### Petición
+`prueba-modelo.js` y `prueba-creencias.js` fallaban y no llegaban al final. No deberían fallar: hay que corregirlas.
+
+### Causas
+1. **`prueba-creencias.js` no arrancaba:** tenía `cancelAnimationFrame` duplicado y sin coma. Al corregirlo aparecieron 19 fallas y otro error que detenía la suite.
+2. **`prueba-modelo.js` se detenía a la mitad:** buscaba la tradición `SUD`, que ahora es `Mormonismo (SUD)`. Mostraba 3 fallas; sin ese error eran 22.
+3. **Pruebas desactualizadas:** usaban ids, nombres y conteos que el documento ya cambió.
+4. **Dos problemas reales de `layout.js`:** calcular el layout de edición desplegado (426 nodos) tardaba unos 6 s (límite: 3 s). Además había 3 cruces en el árbol completo (límite: 1) y 128 al expandir rama a rama (límite: 6).
+
+### Decisiones tomadas al implementar
+- **Los límites no se subieron.** Se corrigió `layout.js`.
+- **Tiempo:** dos flechas solo se comparan si los niveles que ocupan se traslapan (`rivalesPorSegmento`). Con nodos anclados se comparan todas en la última pasada, porque la altura ya no depende del nivel. Este cambio por sí solo no mueve nada: las coordenadas del árbol completo y de edición salieron idénticas. El caso de 426 nodos bajó de 5.7 s a 0.35 s.
+- **Orden de ramas (`ordenarPorRamas`):** prueba a mover ramas hermanas completas y a colocar una convergencia bajo otro de sus padres. Solo usa el orden nuevo si tiene menos cruces entre niveles.
+- **Ajuste final (`deslizarParaDescruzar`):** si una flecha visible aún cruza otra, mueve una de sus cajas dentro del hueco libre de su fila, solo si baja los cruces. No mueve nodos anclados. Antes de este paso se quitan los nodos virtuales de las filas; por eso la pasada posterior a los anclajes ya solo usa flechas reales.
+- **Resultado:** 0 cruces en el árbol completo y 5 al expandir rama a rama. Los dos últimos cambios sí modifican la posición de algunos nodos.
+- **Pruebas:** los casos se eligen por su lugar en el árbol. Lo esperado se deriva del dataset y, en las rutas, se calcula aparte subiendo por el grafo. Si el documento no trae un caso (p. ej. una adhesión tentativa), la prueba lo fabrica. Las dos suites terminan sin fallas.
+
+### Fuera de alcance: dibujo en equipos modestos
+Se probó en Chrome, con el CPU 6 veces más lento, quitar sombras difuminadas y reducir las mediciones del minimapa. Ninguna prueba dio una mejora clara y todas se descartaron. No se quitó ninguna animación ni efecto visual, y no deben quitarse en equipos que sí pueden mostrarlos. Se retomará si hay datos de un equipo con el problema.
+
+## Traducciones literales que no correspondían al término real (2026-11-30)
+
+### Petición
+Revisar que todas las traducciones estén bien. Algunos términos no se traducen literalmente: hay que usar el nombre que usa la propia asociación y el que aparece al buscarlo, según el contexto.
+
+### Decisiones tomadas al implementar
+- Se revisaron todos los textos que usa el árbol. Las correcciones al inglés están en `datos/traducciones-en.cache.json`; el convertidor las conserva mientras no cambie el texto en español. **Si ese texto cambia, MyMemory lo vuelve a traducir y hay que revisarlo.**
+- **Nombres:** se usa el término establecido en inglés (`Bautistas Libres` → *Free Will Baptists*, `Pecado original` → *Original Sin*, `Ortodoxia oriental` → *Oriental Orthodoxy*). Los nombres de escuelas indias van sin diacríticos, como en Wikipedia en inglés.
+- **`Fundamento Último`** se traduce siempre como *Ultimate Ground*; antes se alternaba con *Ultimate Foundation*.
+- **`Postura de…`** ya no se traduce como *Posture*: se usa *View* o el nombre establecido.
+- **Sinónimos:** si dos tienen el mismo nombre en inglés, se escribe una sola vez (`Monotelitismo / monotelismo` → *Monothelitism*).
+- **En el documento fuente** solo cambió `Progresión eterna*` a `~Progreso eterno*`, el término que usa la Iglesia SUD en español. Lleva `~` porque Wikipedia en español no tiene ese artículo y la búsqueda devolvía «Progreso tecnológico». En inglés es *Eternal progression*.
+- **`js/i18n.js`:** la lista `correcciones`, que arregla traducciones guardadas en el navegador, tenía dos valores erróneos («Lunatic Posture» y «Modalism / Oneness / Unitarianism»). Ahora coinciden con la caché.
+
+### Pendiente
+En inglés, el visor busca las definiciones en Wikipedia en inglés, pero **con el nombre en español** (`pintarDefinicionesEn`, en `app.js`, pasa la postura sin traducir). Por eso corregir los nombres en inglés no cambia las definiciones. No se modificó porque es un cambio de comportamiento, no de traducción. Si se corrige, hay que considerar que `search_excluded` también está en español.

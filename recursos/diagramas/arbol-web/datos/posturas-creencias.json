@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generated_at": "2026-11-30T09:17:50Z",
+  "generated_at": "2026-11-30T13:12:32Z",
   "source_document": "posturas-creencias.md",
   "root_questions": [
     "Q1"
@@ -2400,9 +2400,9 @@
     },
     "Q68": {
       "id": "Q68",
-      "formal_text": "¿Lo que compone el universo (su materia, o la cadena de sucesos de la que está hecho) ha existido siempre, aunque su orden cambie, de modo que nunca tuvo un primer momento?",
+      "formal_text": "¿El cosmos (su materia, los elementos que lo componen o la cadena de sucesos de la que está hecho) ha existido siempre, aunque su orden cambie, de modo que nunca tuvo un primer momento?",
       "colloquial_hint": "¿El universo es eterno?",
-      "full_text": "¿Lo que compone el universo (su materia, o la cadena de sucesos de la que está hecho) ha existido siempre, aunque su orden cambie, de modo que nunca tuvo un primer momento? (¿El universo es eterno?)",
+      "full_text": "¿El cosmos (su materia, los elementos que lo componen o la cadena de sucesos de la que está hecho) ha existido siempre, aunque su orden cambie, de modo que nunca tuvo un primer momento? (¿El universo es eterno?)",
       "source_line": 261,
       "origin_posture_ids": [
         "P132"
@@ -2499,9 +2499,9 @@
     },
     "Q71": {
       "id": "Q71",
-      "formal_text": "¿El cosmos es una cadena de sucesos pasajeros sin principio, en la que cada suceso lo causa el anterior, sin que haya nada permanente que lo componga ni de lo que proceda?",
-      "colloquial_hint": "¿Todo en el universo es pasajero?",
-      "full_text": "¿El cosmos es una cadena de sucesos pasajeros sin principio, en la que cada suceso lo causa el anterior, sin que haya nada permanente que lo componga ni de lo que proceda? (¿Todo en el universo es pasajero?)",
+      "formal_text": "¿El cosmos es una cadena sin principio de sucesos pasajeros, en la que cada suceso es causado por el anterior y tiene final, sin que haya nada permanente que componga el cosmos ni de lo que este proceda?",
+      "colloquial_hint": "¿El universo es una cadena sin principio de sucesos sin nada permanente en ellos?",
+      "full_text": "¿El cosmos es una cadena sin principio de sucesos pasajeros, en la que cada suceso es causado por el anterior y tiene final, sin que haya nada permanente que componga el cosmos ni de lo que este proceda? (¿El universo es una cadena sin principio de sucesos sin nada permanente en ellos?)",
       "source_line": 270,
       "origin_posture_ids": [
         "P136"
@@ -6845,11 +6845,13 @@
     },
     "P159": {
       "id": "P159",
-      "label": "Progresión eterna",
+      "label": "Progreso eterno*",
       "is_unnamed": false,
-      "is_suggested": false,
+      "is_suggested": true,
       "is_uncertain": false,
-      "search_excluded": [],
+      "search_excluded": [
+        "Progreso eterno*"
+      ],
       "traditions": [
         {
           "name": "Mormonismo (SUD)",
