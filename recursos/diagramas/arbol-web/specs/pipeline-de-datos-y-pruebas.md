@@ -201,20 +201,3 @@ Al revisar la estructura de `posturas-creencias.md` se detectó que las posturas
 
 ### Fuera de alcance: dibujo en equipos modestos
 Se probó en Chrome, con el CPU 6 veces más lento, quitar sombras difuminadas y reducir las mediciones del minimapa. Ninguna prueba dio una mejora clara y todas se descartaron. No se quitó ninguna animación ni efecto visual, y no deben quitarse en equipos que sí pueden mostrarlos. Se retomará si hay datos de un equipo con el problema.
-
-## Traducciones literales que no correspondían al término real (2026-11-30)
-
-### Petición
-Revisar que todas las traducciones estén bien. Algunos términos no se traducen literalmente: hay que usar el nombre que usa la propia asociación y el que aparece al buscarlo, según el contexto.
-
-### Decisiones tomadas al implementar
-- Se revisaron todos los textos que usa el árbol. Las correcciones al inglés están en `datos/traducciones-en.cache.json`; el convertidor las conserva mientras no cambie el texto en español. **Si ese texto cambia, MyMemory lo vuelve a traducir y hay que revisarlo.**
-- **Nombres:** se usa el término establecido en inglés (`Bautistas Libres` → *Free Will Baptists*, `Pecado original` → *Original Sin*, `Ortodoxia oriental` → *Oriental Orthodoxy*). Los nombres de escuelas indias van sin diacríticos, como en Wikipedia en inglés.
-- **`Fundamento Último`** se traduce siempre como *Ultimate Ground*; antes se alternaba con *Ultimate Foundation*.
-- **`Postura de…`** ya no se traduce como *Posture*: se usa *View* o el nombre establecido.
-- **Sinónimos:** si dos tienen el mismo nombre en inglés, se escribe una sola vez (`Monotelitismo / monotelismo` → *Monothelitism*).
-- **En el documento fuente** solo cambió `Progresión eterna*` a `~Progreso eterno*`, el término que usa la Iglesia SUD en español. Lleva `~` porque Wikipedia en español no tiene ese artículo y la búsqueda devolvía «Progreso tecnológico». En inglés es *Eternal progression*.
-- **`js/i18n.js`:** la lista `correcciones`, que arregla traducciones guardadas en el navegador, tenía dos valores erróneos («Lunatic Posture» y «Modalism / Oneness / Unitarianism»). Ahora coinciden con la caché.
-
-### Pendiente
-En inglés, el visor busca las definiciones en Wikipedia en inglés, pero **con el nombre en español** (`pintarDefinicionesEn`, en `app.js`, pasa la postura sin traducir). Por eso corregir los nombres en inglés no cambia las definiciones. No se modificó porque es un cambio de comportamiento, no de traducción. Si se corrige, hay que considerar que `search_excluded` también está en español.
