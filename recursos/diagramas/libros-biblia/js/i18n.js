@@ -1,125 +1,130 @@
-/* Textos de interfaz en español e inglés. */
-
+/* Textos de la interfaz en español e inglés. */
 (function (global) {
   "use strict";
-
   global.I18N = {
     es: {
       tituloPagina: "Libros de la Biblia",
-      subtitulo: "39 → 24 → 22 → 3 → 1",
-      volver: "Unidad Doctrinal",
-      volverTitulo: "Volver a la página principal",
-      ariaGrafica: "Gráfica de árbol: los 39 libros del Antiguo Testamento agrupados en los 24 de la Biblia hebrea, los 22 de Josefo, sus 3 grupos y el total.",
-
-      capas: [
-        { titulo: "39 libros", sub: "Antiguo Testamento" },
-        { titulo: "24 · hebrea", sub: "Biblia hebrea" },
-        { titulo: "22 · Josefo", sub: "Contra Apión 1.8, ~95 d.C." },
-        { titulo: "3 grupos", sub: "Según Josefo" },
-        { titulo: "Total", sub: "Antiguo Testamento" }
-      ],
-
-      deJosefo: function (n) { return n + " de Josefo"; },
-      tanajSecciones: { T: ["T", "Torá"], P: ["P", "Profetas"], E: ["E", "Escritos"] },
-      tanajDetalle: function (seccion, pos) { return "Tanaj: " + seccion + ", n.º " + pos; },
-      libros: function (n) { return n === 1 ? "1 libro" : n + " libros"; },
-      total: "Total",
-
-      leyendaTitulo: "Leyenda",
+      subtitulo: "Cómo cada orden (tradición) cuenta, nombra, agrupa y numera los libros",
+      volver: "Inicio", volverTitulo: "Volver a la página principal",
+      descargarSvg: "SVG", descargarPng: "PNG",
+      descargarSvgTitulo: "Descargar la gráfica como SVG", descargarPngTitulo: "Descargar la gráfica como PNG",
+      columnas: "Columnas", columnasTitulo: "Elegir qué columnas se ven",
+      idiomaBoton: "EN", idiomaTitulo: "Switch to English",
+      temaTitulo: "Cambiar entre tema claro y oscuro",
+      acercar: "Acercar", alejar: "Alejar", ajustar: "Volver a la vista inicial",
+      pistaVista: "Rueda: zoom · Arrastra para moverte",
       pieResumen: "Leyenda y notas",
-      leyenda: {
-        hebrea: "Azules: se juntan en la capa hebrea",
-        josefo: "Rosas: se juntan en la capa de Josefo",
-        grupos: "Verde, morado y coral: los 3 grupos",
-        total: "Gris: total",
-        neutro: "Gris neutro: libro que pasa sin juntarse",
-        tanaj: "Posición en el Tanaj: T = Torá, P = Profetas, E = Escritos"
-      },
-
+      leyendaTitulo: "Cómo leer la gráfica",
       comprobacionTitulo: "Comprobación",
-      comprobacion: "39 libros → 24 hebreos (−11 por Los Doce; −4 por Samuel, Reyes, Crónicas y Esdras + Nehemías) → 22 de Josefo (−2 por Rut y Lamentaciones) → 3 grupos (5 + 13 + 4) → 1 total (5 + 30 + 4 = 39 libros).",
-
-      notaTitulo: "Nota",
+      notaTitulo: "Notas",
+      errorDatos: "Los datos no cuadran: ",
+      ariaGrafica: "Gráfica de árbol con los libros de la Biblia y cómo los agrupa cada orden.",
+      nombreArchivo: "libros-biblia",
+      libros: "Libros", librosSub: function (n) { return n + (n === 1 ? " libro" : " libros"); },
+      cajasSub: function (n) { return n + (n === 1 ? " libro" : " libros"); },
+      soloEste: "solo sus libros",
+      ordenar: "Ordenar por esta columna", menu: "Más acciones",
+      menuOrdenar: "Ordenar por esta columna",
+      menuOcultarLibros: "Ocultar los libros que no están en este orden",
+      menuAgrupaciones: "Mostrar sus agrupaciones mayores",
+      menuOcultarColumna: "Ocultar esta columna",
+      selector: { titulo: "Columnas visibles", ambos: "Órdenes de toda la Biblia", at: "Órdenes del Antiguo Testamento", nt: "Órdenes del Nuevo Testamento", datos: "Datos de cada libro", restablecer: "Restablecer" },
+      datos: { autor: "Atribuido a", idioma: "Idioma original", fecha: "Fecha", test: "Testamento", sec: "Sección", sub: "Subsección", tipo: "Tipo de libro", base: "Orden de la lista" },
+      tipos: { can: "De los 66", deu: "Deuterocanónico", ort: "Adicional ortodoxo", eti: "Adicional etíope", ex: "Estuvo en un canon", pse: "Pseudoepígrafo del AT", apn: "Apócrifo del NT", pad: "Padre apostólico", per: "Libro perdido" },
+      testamentos: { AT: "Antiguo Testamento", NT: "Nuevo Testamento", ninguno: "Fuera de los testamentos" },
+      idiomas: { heb: "Hebreo", arc: "Arameo", grc: "Griego", lat: "Latín", gez: "Ge'ez (etíope)", sir: "Siríaco", cop: "Copto", arm: "Armenio", ara: "Árabe", esl: "Eslavo", ita: "Italiano" },
+      y: " y ", o: " o ",
+      desconocido: "desconocido", desconocida: "Desconocida", noAplica: "no aplica", perdido: "perdido",
+      conservado: "se conserva en ",
+      periodos: ["Época de Moisés", "Jueces", "Reino unido", "Reino dividido", "Exilio", "Período persa", "Período helenístico", "Período romano (a. C.)", "Siglo I d. C.", "Siglo II", "Siglo III", "Siglos IV y V", "Siglo VI en adelante"],
+      aC: "a. C.", dC: "d. C.", anios: "años ",
+      d: {
+        tipo: "Tipo", test: "Testamento", heb: "Nombre hebreo", tema: "Tema", autor: "Atribuido a", idioma: "Idioma", fecha: "Fecha",
+        sec: "Sección", wiki: "Wikipedia", enOrdenes: "En cada orden", noAparece: function (n) { return "No aparece en " + n + (n === 1 ? " orden" : " órdenes") + " de las visibles."; },
+        caja: function (num, total) { return "N.º " + num + " · " + total + (total === 1 ? " libro" : " libros"); },
+        pedazo: function (i, n) { return "Pedazo " + i + " de " + n + ": el orden elegido separa sus libros."; },
+        contiene: "Contiene", verLibro: "Toca un libro para ver sus datos.",
+        adoptan: "Lo adoptan", reconstruido: "Orden reconstruido: la fuente no da la secuencia completa.",
+        fijar: "Clic para fijar · Esc para cerrar"
+      },
+      leyenda: {
+        numero: "Número del libro en ese orden, continuo de principio a fin. Con * es una reconstrucción.",
+        cuenta: "A la derecha: cuántos libros sueltos (renglones) abarca la caja.",
+        llave: "Llave: la caja junta varios renglones contiguos. Línea corta: solo pasa uno.",
+        color: "Color: la caja junta varios libros. Cada columna tiene su familia de color.",
+        neutro: "Gris: la caja tiene un solo libro.",
+        pedazo: "1/2, 2/2: la caja se partió porque el orden elegido separa sus libros.",
+        tipo: "Franja a la izquierda del libro: tipo de libro.",
+        marcas: "~ año estimado (se aplica a cada año) · * dato incierto · \"desconocido\" · \"no aplica\".",
+        barra: "Barra de fecha: del inicio al fin; un extremo difuminado es estimado."
+      },
+      comprobacionOk: function (n, r) { return n + " órdenes y " + r + " libros comprobados, sin errores. 66 = 39 + 27; hebreo, 24; Josefo, 22 (5 / 13 / 4)."; },
       nota: [
-        "Josefo solo da los totales 5 / 13 / 4 (Contra Apión 1.8, §§ 38–41). Qué libro va en cada grupo es la reconstrucción más aceptada entre los estudiosos; existen variantes menores.",
-        "La columna «24 · hebrea» sigue el orden de Josefo, no el del Tanaj. La etiqueta de cada caja (por ejemplo, P3) indica su sección y posición en el Tanaj, según el orden de las Biblias hebreas impresas; el Talmud (Bava Batra 14b) da un orden algo distinto."
-      ],
-
-      descargarSvg: "SVG",
-      descargarSvgTitulo: "Descargar la gráfica como SVG",
-      descargarPng: "PNG",
-      descargarPngTitulo: "Descargar la gráfica como imagen PNG",
-      idiomaBoton: "EN",
-      idiomaTitulo: "Cambiar a inglés",
-      temaTitulo: "Cambiar entre tema oscuro y claro",
-      acercar: "Acercar",
-      alejar: "Alejar",
-      ajustar: "Ajustar al ancho",
-      pistaVista: "Rueda: zoom · Arrastrar: mover",
-
-      detalleCapa: "Capa",
-      detalleContiene: function (n) { return n === 1 ? "Contiene 1 libro" : "Contiene " + n + " libros:"; },
-      errorTotales: "Los totales de los datos no cuadran: ",
-      nombreArchivo: "libros-biblia"
+        "Orden y tradición se usan como sinónimos: un orden es el listado de libros que adopta una tradición. Pasa el cursor por el nombre de una columna para ver quién la adopta.",
+        "Las fechas de la hoja son aproximadas; solo llevan ~ las que la hoja marca como dudosas. Los datos de los libros fuera de los 66 vienen de fuentes generales y llevan * cuando son inciertos."
+      ]
     },
-
     en: {
       tituloPagina: "Books of the Bible",
-      subtitulo: "39 → 24 → 22 → 3 → 1",
-      volver: "Unidad Doctrinal",
-      volverTitulo: "Back to the main page",
-      ariaGrafica: "Tree chart: the 39 books of the Old Testament grouped into the 24 of the Hebrew Bible, the 22 of Josephus, his 3 groups and the total.",
-
-      capas: [
-        { titulo: "39 books", sub: "Old Testament" },
-        { titulo: "24 · Hebrew", sub: "Hebrew Bible" },
-        { titulo: "22 · Josephus", sub: "Against Apion 1.8, c. AD 95" },
-        { titulo: "3 groups", sub: "According to Josephus" },
-        { titulo: "Total", sub: "Old Testament" }
-      ],
-
-      deJosefo: function (n) { return n + " of Josephus"; },
-      tanajSecciones: { T: ["T", "Torah"], P: ["P", "Prophets"], E: ["W", "Writings"] },
-      tanajDetalle: function (seccion, pos) { return "Tanakh: " + seccion + ", no. " + pos; },
-      libros: function (n) { return n === 1 ? "1 book" : n + " books"; },
-      total: "Total",
-
-      leyendaTitulo: "Legend",
+      subtitulo: "How each order (tradition) counts, names, groups and numbers the books",
+      volver: "Home", volverTitulo: "Back to the main page",
+      descargarSvg: "SVG", descargarPng: "PNG",
+      descargarSvgTitulo: "Download the chart as SVG", descargarPngTitulo: "Download the chart as PNG",
+      columnas: "Columns", columnasTitulo: "Choose which columns are shown",
+      idiomaBoton: "ES", idiomaTitulo: "Cambiar a español",
+      temaTitulo: "Switch between light and dark theme",
+      acercar: "Zoom in", alejar: "Zoom out", ajustar: "Back to the initial view",
+      pistaVista: "Wheel: zoom · Drag to move",
       pieResumen: "Legend and notes",
-      leyenda: {
-        hebrea: "Blues: joined in the Hebrew layer",
-        josefo: "Pinks: joined in the Josephus layer",
-        grupos: "Green, purple and coral: the 3 groups",
-        total: "Gray: total",
-        neutro: "Neutral gray: book that passes through unjoined",
-        tanaj: "Position in the Tanakh: T = Torah, P = Prophets, W = Writings"
-      },
-
+      leyendaTitulo: "How to read the chart",
       comprobacionTitulo: "Check",
-      comprobacion: "39 books → 24 Hebrew (−11 for The Twelve; −4 for Samuel, Kings, Chronicles and Ezra + Nehemiah) → 22 of Josephus (−2 for Ruth and Lamentations) → 3 groups (5 + 13 + 4) → 1 total (5 + 30 + 4 = 39 books).",
-
-      notaTitulo: "Note",
+      notaTitulo: "Notes",
+      errorDatos: "The data does not add up: ",
+      ariaGrafica: "Tree chart with the books of the Bible and how each order groups them.",
+      nombreArchivo: "books-of-the-bible",
+      libros: "Books", librosSub: function (n) { return n + (n === 1 ? " book" : " books"); },
+      cajasSub: function (n) { return n + (n === 1 ? " book" : " books"); },
+      soloEste: "its books only",
+      ordenar: "Sort by this column", menu: "More actions",
+      menuOrdenar: "Sort by this column",
+      menuOcultarLibros: "Hide books that are not in this order",
+      menuAgrupaciones: "Show its major groupings",
+      menuOcultarColumna: "Hide this column",
+      selector: { titulo: "Visible columns", ambos: "Orders of the whole Bible", at: "Old Testament orders", nt: "New Testament orders", datos: "Book data", restablecer: "Reset" },
+      datos: { autor: "Attributed to", idioma: "Original language", fecha: "Date", test: "Testament", sec: "Section", sub: "Subsection", tipo: "Kind of book", base: "List order" },
+      tipos: { can: "One of the 66", deu: "Deuterocanonical", ort: "Orthodox addition", eti: "Ethiopian addition", ex: "Was in a canon", pse: "OT pseudepigraphon", apn: "NT apocryphon", pad: "Apostolic Father", per: "Lost book" },
+      testamentos: { AT: "Old Testament", NT: "New Testament", ninguno: "Outside the testaments" },
+      idiomas: { heb: "Hebrew", arc: "Aramaic", grc: "Greek", lat: "Latin", gez: "Ge'ez (Ethiopic)", sir: "Syriac", cop: "Coptic", arm: "Armenian", ara: "Arabic", esl: "Slavonic", ita: "Italian" },
+      y: " and ", o: " or ",
+      desconocido: "unknown", desconocida: "Unknown", noAplica: "not applicable", perdido: "lost",
+      conservado: "preserved in ",
+      periodos: ["Age of Moses", "Judges", "United monarchy", "Divided monarchy", "Exile", "Persian period", "Hellenistic period", "Roman period (BC)", "1st century AD", "2nd century", "3rd century", "4th and 5th centuries", "6th century onward"],
+      aC: "BC", dC: "AD", anios: "",
+      d: {
+        tipo: "Kind", test: "Testament", heb: "Hebrew name", tema: "Theme", autor: "Attributed to", idioma: "Language", fecha: "Date",
+        sec: "Section", wiki: "Wikipedia", enOrdenes: "In each order", noAparece: function (n) { return "Not in " + n + (n === 1 ? " visible order." : " visible orders."); },
+        caja: function (num, total) { return "No. " + num + " · " + total + (total === 1 ? " book" : " books"); },
+        pedazo: function (i, n) { return "Piece " + i + " of " + n + ": the chosen order separates its books."; },
+        contiene: "Contains", verLibro: "Tap a book to see its data.",
+        adoptan: "Adopted by", reconstruido: "Reconstructed order: the source does not give the full sequence.",
+        fijar: "Click to pin · Esc to close"
+      },
+      leyenda: {
+        numero: "Number of the book in that order, running from start to end. With * it is a reconstruction.",
+        cuenta: "On the right: how many single books (rows) the box spans.",
+        llave: "Brace: the box joins several adjacent rows. Short line: only one passes.",
+        color: "Color: the box joins several books. Each column has its own color family.",
+        neutro: "Gray: the box has a single book.",
+        pedazo: "1/2, 2/2: the box was split because the chosen order separates its books.",
+        tipo: "Stripe left of the book: kind of book.",
+        marcas: "~ estimated year (applies to each year) · * uncertain data · \"unknown\" · \"not applicable\".",
+        barra: "Date bar: from start to end; a faded end is estimated."
+      },
+      comprobacionOk: function (n, r) { return n + " orders and " + r + " books checked, no errors. 66 = 39 + 27; Hebrew, 24; Josephus, 22 (5 / 13 / 4)."; },
       nota: [
-        "Josephus only gives the totals 5 / 13 / 4 (Against Apion 1.8, §§ 38–41). Which book goes in each group is the reconstruction most widely accepted among scholars; minor variants exist.",
-        "The “24 · Hebrew” column follows Josephus’s order, not that of the Tanakh. Each box’s tag (e.g. P3) gives its section and position in the Tanakh, following printed Hebrew Bibles; the Talmud (Bava Batra 14b) gives a slightly different order."
-      ],
-
-      descargarSvg: "SVG",
-      descargarSvgTitulo: "Download the chart as SVG",
-      descargarPng: "PNG",
-      descargarPngTitulo: "Download the chart as a PNG image",
-      idiomaBoton: "ES",
-      idiomaTitulo: "Switch to Spanish",
-      temaTitulo: "Toggle dark and light theme",
-      acercar: "Zoom in",
-      alejar: "Zoom out",
-      ajustar: "Fit to width",
-      pistaVista: "Wheel: zoom · Drag: pan",
-
-      detalleCapa: "Layer",
-      detalleContiene: function (n) { return n === 1 ? "Contains 1 book" : "Contains " + n + " books:"; },
-      errorTotales: "The data totals do not add up: ",
-      nombreArchivo: "books-of-the-bible"
+        "Order and tradition are used as synonyms: an order is the list of books a tradition adopts. Hover over a column name to see who adopts it.",
+        "The sheet's dates are approximate; only those the sheet marks as doubtful carry ~. Data for books outside the 66 comes from general sources and carries * when uncertain."
+      ]
     }
   };
 })(window);

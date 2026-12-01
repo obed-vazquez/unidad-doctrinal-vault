@@ -1,186 +1,356 @@
-/* Dibuja la gráfica de árbol en SVG a partir de LIBROS_BIBLIA: calcula posiciones,
-   colores, sombreados y llaves, comprueba los totales y maneja tema, idioma,
-   detalle al pasar el cursor y exportación. */
-
+/* Libros de la Biblia: gráfica de árbol en SVG.
+   La primera columna lista cada libro suelto (renglón). Cada columna de orden
+   junta esos renglones como los cuenta ese orden; las columnas de dato los
+   juntan por autor, idioma, fecha, etc. El orden elegido acomoda los renglones;
+   las cajas que ese orden separa se parten en pedazos. */
 (function () {
   "use strict";
 
   var T = window.I18N;
-  var D = window.LIBROS_BIBLIA;
+  var RENG = window.LIBROS_BIBLIA_RENGLONES;
+  var ORD = window.LIBROS_BIBLIA_ORDENES;
   var SVG_NS = "http://www.w3.org/2000/svg";
-
   var LS_TEMA = "librosBiblia.tema.v1";
   var LS_IDIOMA = "librosBiblia.idioma.v1";
-
-  // ---------- geometría ----------
+  var LS_VISTA = "librosBiblia.columnas.v2";
 
   var G = {
-    margen: 10,
-    alturaEncabezado: 54,
-    alturaLibro: 22,
-    // Espacio entre dos libros consecutivos según el nivel del ancestro común
-    // más cercano: 1 = mismo grupo hebreo, 2 = mismo libro de Josefo,
-    // 3 = misma categoría, 4 = categorías distintas.
-    espacio: { 1: 2, 2: 6, 3: 10, 4: 24 },
-    anchos: [138, 168, 158, 156, 116],
-    separacion: 42,
-    relleno: 8,
-    radio: 5,
-    // Margen del sombreado alrededor del área de los predecesores, por capa.
-    margenSombra: { 1: 1, 2: 2, 3: 5 },
-    tamLetra: 12.5,
-    tamLetraChica: 11,
-    interlinea: 14
+    margenX: 18, margenY: 14,
+    encabezado: 74,
+    fila: 22,
+    espacio: { caja: 2, grupo: 6, mayor: 12, fuera: 26 },
+    sep: 34,
+    ancho: { base: 210, orden: 206, agrup: 150, dato: 170, fecha: 178, barra: 190 },
+    paso: 4
   };
 
-  var estado = { tema: "oscuro", idioma: "es" };
-  var modelo = null;
-  var nodoPorId = {};
+  var DATOS = ["tipo", "test", "sec", "sub", "autor", "idioma", "fecha"];
+  var PALETA = [215, 330, 145, 268, 18, 188, 45, 300, 100, 240, 160, 0, 205, 280, 60, 350, 125, 228, 30, 315, 175, 255, 85, 195, 5, 290];
+  var COLOR_TIPO = { can: null, deu: "hsl(35,85%,55%)", ort: "hsl(200,80%,55%)", eti: "hsl(140,55%,45%)", ex: "hsl(280,60%,62%)", pse: "hsl(15,75%,58%)", apn: "hsl(330,70%,60%)", pad: "hsl(175,60%,42%)", per: "hsl(220,10%,55%)" };
+  var ORDEN_TIPO = ["can", "deu", "ort", "eti", "ex", "pse", "apn", "pad", "per"];
+  var ORDEN_IDIOMA = ["heb", "heb+arc", "arc", "grc", "lat", "sir", "cop", "gez", "arm", "esl", "ara", "ita", ""];
+
+  var R = {}; RENG.forEach(function (r, i) { r.i = i; R[r.id] = r; });
+  var O = {}; ORD.forEach(function (o, i) { o.i = i; O[o.id] = o; o.hue = PALETA[i % PALETA.length]; prepararOrden(o); });
+
+  var DEFECTO = { orden: "o66", ocultarPor: "o66", visibles: ["o66", "hebImp", "josefo"], agrup: { o66: true } };
+  var estado = { tema: "oscuro", idioma: "es", orden: "o66", ocultarPor: "o66", visibles: [], agrup: {} };
   var fijado = null;
+  var piezasPorId = {};
+  var contenido = { ancho: 1, alto: 1 };
 
   function $(id) { return document.getElementById(id); }
-
+  function t() { return T[estado.idioma]; }
+  function L(par) { return par ? par[estado.idioma === "es" ? 0 : 1] : ""; }
   function el(nombre, attrs, padre) {
     var e = document.createElementNS(SVG_NS, nombre);
-    if (attrs) for (var k in attrs) if (attrs.hasOwnProperty(k)) e.setAttribute(k, attrs[k]);
+    for (var k in attrs) if (attrs[k] !== undefined && attrs[k] !== null) e.setAttribute(k, attrs[k]);
+    if (padre) padre.appendChild(e);
+    return e;
+  }
+  function html(tag, cls, texto, padre) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (texto !== undefined && texto !== null) e.textContent = texto;
     if (padre) padre.appendChild(e);
     return e;
   }
 
-  function colX(capa) {
-    var x = G.margen;
-    for (var i = 0; i < capa; i++) x += G.anchos[i] + G.separacion;
-    return x;
-  }
+  // ---------- órdenes ----------
 
-  // ---------- modelo ----------
-
-  // Construye las 5 capas de nodos. Cada nodo: capa, hijos, libros (hojas),
-  // y0/y1, union (si junta 2 o más hijos), color (propio si hay unión,
-  // heredado si solo pasa, null si es neutro), sombra (si sombrea).
-  function construirModelo() {
-    var capas = [[], [], [], [], []];
-    var hojas = [];
-    var siguienteId = 0;
-
-    function nodo(capa, datos, hijos) {
-      var n = {
-        id: "n" + (siguienteId++),
-        capa: capa,
-        datos: datos,
-        hijos: hijos,
-        padre: null
-      };
-      hijos.forEach(function (h) { h.padre = n; });
-      n.hojas = capa === 0 ? [n] : [].concat.apply([], hijos.map(function (h) { return h.hojas; }));
-      n.union = hijos.length > 1;
-      if (capa === 0) n.color = null;
-      else if (n.union) n.color = datos.color || null;
-      else n.color = hijos[0].color;
-      n.sombra = n.union && capa >= 1 && capa <= 3;
-      capas[capa].push(n);
-      nodoPorId[n.id] = n;
-      return n;
-    }
-
-    var cats = D.categorias.map(function (cat) {
-      var josefos = cat.josefo.map(function (jos) {
-        var hebreos = jos.hebreos.map(function (heb) {
-          var libros = heb.libros.map(function (lib) {
-            var h = nodo(0, lib, []);
-            hojas.push(h);
-            return h;
-          });
-          return nodo(1, heb, libros);
-        });
-        return nodo(2, jos, hebreos);
-      });
-      return nodo(3, cat, josefos);
+  function prepararOrden(o) {
+    o.cajasN = o.cajas.map(function (c, k) {
+      var caja = typeof c === "string" ? { r: [c] } : { r: c.r, n: c.n };
+      caja.k = k;
+      return caja;
     });
-    nodo(4, D.total, cats);
-
-    // Posiciones verticales de las hojas.
-    var y = G.alturaEncabezado;
-    hojas.forEach(function (h, i) {
-      if (i > 0) y += G.espacio[nivelComun(hojas[i - 1], h)];
-      h.y0 = y;
-      h.y1 = y + G.alturaLibro;
-      y = h.y1;
-    });
-    for (var c = 1; c < 5; c++) {
-      capas[c].forEach(function (n) {
-        n.y0 = n.hojas[0].y0;
-        n.y1 = n.hojas[n.hojas.length - 1].y1;
+    o.de = {};
+    o.cajasN.forEach(function (c) { c.r.forEach(function (id) { o.de[id] = c; }); });
+    o.niveles = (o.agrup || []).map(function (nv) {
+      var k = 0;
+      var grupos = nv.grupos.map(function (gr, j) {
+        var rs = [];
+        for (var q = 0; q < gr[1]; q++) { if (o.cajasN[k]) rs = rs.concat(o.cajasN[k].r); k++; }
+        return { n: gr[0], r: rs, k: j };
       });
-    }
-
-    return { capas: capas, hojas: hojas, alto: y };
+      var de = {};
+      grupos.forEach(function (gr) { gr.r.forEach(function (id) { de[id] = gr; }); });
+      return { nivel: nv.nivel, grupos: grupos, de: de };
+    });
   }
 
-  function nivelComun(a, b) {
-    var pa = a, pb = b;
-    for (var nivel = 1; nivel <= 4; nivel++) {
-      pa = pa.padre; pb = pb.padre;
-      if (pa === pb) return nivel;
-    }
-    return 4;
+  function nombreCaja(o, caja) {
+    if (caja.n) return L(caja.n);
+    var r = R[caja.r[0]];
+    return estado.idioma === "es" ? r.es : r.en;
+  }
+  function nombreR(r) { return estado.idioma === "es" ? r.es : r.en; }
+
+  // ---------- fechas ----------
+
+  function tok(s) {
+    s = s.trim();
+    if (s === "?" || s === "") return null;
+    var est = s.charAt(0) === "~"; if (est) s = s.slice(1);
+    var dec = s.charAt(0) === "d"; if (dec) s = s.slice(1);
+    var y = parseInt(s, 10);
+    return { y: y, est: est, dec: dec };
+  }
+  function parseFecha(f) {
+    if (!f || f === "?") return null;
+    var alts = f.split("|").map(function (a) {
+      var p = a.split("/");
+      return { de: tok(p[0]), a: p.length > 1 ? tok(p[1]) : tok(p[0]), rango: p.length > 1 };
+    });
+    var ys = [];
+    alts.forEach(function (a) {
+      if (a.de) ys.push(a.de.y);
+      if (a.a) ys.push(a.a.y + (a.a.dec ? 9 : 0));
+    });
+    var min = Math.min.apply(null, ys), max = Math.max.apply(null, ys);
+    return { alts: alts, min: min, max: max, medio: (min + max) / 2 };
+  }
+  RENG.forEach(function (r) { r.fp = parseFecha(r.f); });
+
+  function textoAnio(x, conEra) {
+    var tt = t();
+    if (!x) return "?";
+    var s = (x.est ? "~" : "") + (x.dec ? tt.anios : "") + Math.abs(x.y) + (x.dec && estado.idioma === "en" ? "s" : "");
+    if (conEra) s += " " + (x.y < 0 ? tt.aC : tt.dC);
+    return s;
+  }
+  function textoFecha(fp) {
+    var tt = t();
+    if (!fp) return tt.desconocido;
+    return fp.alts.map(function (a) {
+      if (!a.rango) return textoAnio(a.de, true);
+      var mismaEra = a.de && a.a && (a.de.y < 0) === (a.a.y < 0);
+      if (!a.de) return "? – " + textoAnio(a.a, true);
+      if (mismaEra) {
+        var de = textoAnio(a.de, false);
+        var aa = textoAnio(a.a, true);
+        if (a.de.dec && a.a.dec && estado.idioma === "es") aa = aa.replace(tt.anios, "");
+        return de + "–" + aa;
+      }
+      return textoAnio(a.de, true) + " – " + textoAnio(a.a, true);
+    }).join(tt.o);
+  }
+  var LIMITES_PERIODO = [-1380, -1050, -930, -586, -538, -332, -63, 1, 101, 201, 301, 501];
+  function periodo(r) {
+    if (!r.fp) return null;
+    var m = r.fp.medio;
+    for (var i = 0; i < LIMITES_PERIODO.length; i++) if (m < LIMITES_PERIODO[i]) return i;
+    return LIMITES_PERIODO.length;
   }
 
-  // ---------- comprobación de totales ----------
+  // ---------- columnas de dato ----------
 
-  function comprobar(m) {
-    var errores = [];
-    m.capas.forEach(function (capa, i) {
-      if (capa.length !== D.esperadoPorCapa[i]) {
-        errores.push("capa " + (i + 1) + ": " + capa.length + " ≠ " + D.esperadoPorCapa[i]);
+  function valorDato(d, r) {
+    switch (d) {
+      case "tipo": return r.tipo;
+      case "test": return r.test || "ninguno";
+      case "sec": return r.sec || "";
+      case "sub": return r.sub || "";
+      case "autor": return r.autorGrupo || "";
+      case "idioma": return r.idioma.join("+");
+      case "fecha": var p = periodo(r); return p === null ? "" : String(p);
+    }
+    return "";
+  }
+  var SECCIONES = [], SUBSECCIONES = [];
+  RENG.forEach(function (r) {
+    if (r.sec && SECCIONES.indexOf(r.sec) < 0) SECCIONES.push(r.sec);
+    if (r.sub && SUBSECCIONES.indexOf(r.sub) < 0) SUBSECCIONES.push(r.sub);
+  });
+  function rangoValor(d, v) {
+    if (v === "") return 1e6;
+    switch (d) {
+      case "tipo": return ORDEN_TIPO.indexOf(v);
+      case "test": return ["AT", "NT", "ninguno"].indexOf(v);
+      case "sec": return SECCIONES.indexOf(v);
+      case "sub": return SUBSECCIONES.indexOf(v);
+      case "idioma": var i = ORDEN_IDIOMA.indexOf(v); return i < 0 ? 500 : i;
+      case "fecha": return parseInt(v, 10);
+    }
+    return 0;
+  }
+  var AUTORES = [];
+  RENG.forEach(function (r) { if (r.autorGrupo && AUTORES.indexOf(r.autorGrupo) < 0) AUTORES.push(r.autorGrupo); });
+  AUTORES.sort(function (a, b) { return a.localeCompare(b, "es"); });
+  function nombreValor(d, v) {
+    var tt = t();
+    if (v === "") return d === "sec" || d === "sub" ? tt.noAplica : (d === "fecha" ? tt.desconocida : tt.desconocido);
+    switch (d) {
+      case "tipo": return tt.tipos[v];
+      case "test": return tt.testamentos[v];
+      case "sec": case "sub": return v;
+      case "autor":
+        var r = RENG.filter(function (x) { return x.autorGrupo === v; })[0];
+        return estado.idioma === "es" ? v : (r.autor[1] && r.autor[0] === v ? r.autor[1] : v);
+      case "idioma": return v.split("+").map(function (c) { return tt.idiomas[c] || c; }).join(tt.y);
+      case "fecha": return tt.periodos[parseInt(v, 10)];
+    }
+    return v;
+  }
+  // Valores de una columna de dato: su número es su lugar en el orden del dato.
+  function valoresDato(d) {
+    var vals = [];
+    RENG.forEach(function (r) { var v = valorDato(d, r); if (vals.indexOf(v) < 0) vals.push(v); });
+    vals.sort(function (a, b) {
+      if (d === "autor") { if (a === "") return 1; if (b === "") return -1; return a.localeCompare(b, "es"); }
+      return rangoValor(d, a) - rangoValor(d, b);
+    });
+    return vals;
+  }
+
+  // ---------- modelo de la vista ----------
+
+  function esDato(col) { return col.indexOf("d:") === 0; }
+
+  function filasVisibles() {
+    var lista;
+    if (estado.orden === "base") lista = RENG.slice();
+    else if (esDato(estado.orden)) {
+      var d = estado.orden.slice(2);
+      var vals = valoresDato(d);
+      lista = RENG.slice().sort(function (a, b) {
+        var va = vals.indexOf(valorDato(d, a)), vb = vals.indexOf(valorDato(d, b));
+        if (va !== vb) return va - vb;
+        if (d === "fecha" && a.fp && b.fp && a.fp.medio !== b.fp.medio) return a.fp.medio - b.fp.medio;
+        return a.i - b.i;
+      });
+    } else {
+      var o = O[estado.orden];
+      var vistos = {};
+      lista = [];
+      o.cajasN.forEach(function (c) { c.r.forEach(function (id) { lista.push(R[id]); vistos[id] = true; }); });
+      RENG.forEach(function (r) { if (!vistos[r.id]) lista.push(r); });
+    }
+    if (estado.ocultarPor && O[estado.ocultarPor]) {
+      var h = O[estado.ocultarPor];
+      lista = lista.filter(function (r) { return !!h.de[r.id]; });
+    }
+    return lista;
+  }
+
+  // Espacio antes de cada fila según la estructura del orden elegido.
+  function espacios(filas) {
+    var res = [0];
+    var o = esDato(estado.orden) || estado.orden === "base" ? null : O[estado.orden];
+    var d = esDato(estado.orden) ? estado.orden.slice(2) : null;
+    for (var i = 1; i < filas.length; i++) {
+      var a = filas[i - 1], b = filas[i], e;
+      if (o) {
+        var ca = o.de[a.id], cb = o.de[b.id];
+        if (!ca || !cb) e = (!ca && !cb) ? G.espacio.grupo : G.espacio.fuera;
+        else if (ca === cb) e = G.espacio.caja;
+        else {
+          e = G.espacio.grupo;
+          for (var n = o.niveles.length - 1; n >= 0; n--) {
+            if (o.niveles[n].de[a.id] !== o.niveles[n].de[b.id]) { e = n === o.niveles.length - 1 ? 10 : G.espacio.mayor + 12 * (o.niveles.length - 1 - n - 1 < 0 ? 0 : 1); }
+          }
+          if (o.niveles.length && o.niveles[0].de[a.id] !== o.niveles[0].de[b.id]) e = 24;
+        }
+      } else if (d) {
+        e = valorDato(d, a) === valorDato(d, b) ? G.espacio.caja : G.espacio.mayor;
+      } else {
+        e = a.tipo === b.tipo ? G.espacio.caja : G.espacio.mayor;
+      }
+      res.push(e);
+    }
+    return res;
+  }
+
+  function columnas() {
+    var cols = [{ id: "base", tipo: "base", ancho: G.ancho.base }];
+    estado.visibles.forEach(function (id) {
+      if (esDato(id)) {
+        var d = id.slice(2);
+        cols.push({ id: id, tipo: "dato", dato: d, ancho: d === "fecha" ? G.ancho.fecha : G.ancho.dato });
+        if (d === "fecha") cols.push({ id: "barra", tipo: "barra", ancho: G.ancho.barra });
+      } else if (O[id]) {
+        cols.push({ id: id, tipo: "orden", orden: O[id], ancho: G.ancho.orden });
+        if (estado.agrup[id]) {
+          for (var n = O[id].niveles.length - 1; n >= 0; n--) {
+            cols.push({ id: id + "#" + n, tipo: "agrup", orden: O[id], nivel: n, ancho: G.ancho.agrup });
+          }
+        }
       }
     });
-    m.capas[3].forEach(function (n) {
-      var e = n.datos.esperado;
-      if (n.hijos.length !== e.josefo || n.hojas.length !== e.libros) {
-        errores.push(n.datos.es + ": " + n.hijos.length + "/" + n.hojas.length +
-          " ≠ " + e.josefo + "/" + e.libros);
-      }
-    });
-    // Cada caja hebrea debe tener su posición en el Tanaj, sin repetirse.
-    var vistas = {};
-    m.capas[1].forEach(function (n) {
-      var tj = tanajDe(n);
-      if (!tj) { errores.push("sin posición en el Tanaj: " + nombrePlanoEs(n)); return; }
-      var clave = tj[0] + tj[1];
-      if (vistas[clave]) errores.push("posición repetida en el Tanaj: " + clave);
-      vistas[clave] = true;
-    });
-    // Cada caja debe sumar exactamente los libros de sus hijos.
-    for (var c = 1; c < 5; c++) {
-      m.capas[c].forEach(function (n) {
-        var suma = n.hijos.reduce(function (s, h) { return s + h.hojas.length; }, 0);
-        if (suma !== n.hojas.length) errores.push(n.id + ": " + suma + " ≠ " + n.hojas.length);
+    return cols;
+  }
+
+  // Cajas de una columna, partidas en tramos contiguos (pedazos).
+  function cajasDe(col, filaDe) {
+    var grupos = [];
+    if (col.tipo === "orden") {
+      grupos = col.orden.cajasN.map(function (c) {
+        return { num: c.k + 1, nombre: nombreCaja(col.orden, c), r: c.r, total: c.r.length, caja: c };
       });
+    } else if (col.tipo === "agrup") {
+      grupos = col.orden.niveles[col.nivel].grupos.map(function (gr) {
+        return { num: gr.k + 1, nombre: L(gr.n), r: gr.r, total: gr.r.length };
+      });
+    } else if (col.tipo === "dato") {
+      var vals = valoresDato(col.dato);
+      var por = {};
+      RENG.forEach(function (r) { var v = valorDato(col.dato, r); (por[v] = por[v] || []).push(r.id); });
+      grupos = vals.map(function (v, k) { return { num: k + 1, nombre: nombreValor(col.dato, v), r: por[v], total: por[v].length, valor: v }; });
+    } else if (col.tipo === "base") {
+      grupos = RENG.map(function (r) { return { num: null, nombre: nombreR(r), r: [r.id], total: 1, reng: r }; });
     }
-    return errores;
+    var piezas = [];
+    grupos.forEach(function (gr, gi) {
+      var idx = gr.r.map(function (id) { return filaDe[id]; }).filter(function (x) { return x !== undefined; }).sort(function (a, b) { return a - b; });
+      if (!idx.length) return;
+      var tramos = [[idx[0], idx[0]]];
+      for (var q = 1; q < idx.length; q++) {
+        if (idx[q] === tramos[tramos.length - 1][1] + 1) tramos[tramos.length - 1][1] = idx[q];
+        else tramos.push([idx[q], idx[q]]);
+      }
+      tramos.forEach(function (tr, ti) {
+        piezas.push({ col: col, g: gr, gi: gi, f0: tr[0], f1: tr[1], parte: ti + 1, partes: tramos.length });
+      });
+    });
+    return piezas;
   }
 
-  // ---------- textos de cada caja ----------
+  // ---------- color ----------
 
-  function lineasDe(n) {
-    var t = T[estado.idioma];
-    var idioma = estado.idioma;
-    if (n.capa === 4) return [t.total, t.libros(n.hojas.length)];
-    if (n.capa === 3) return [n.datos[idioma], t.deJosefo(n.hijos.length), t.libros(n.hojas.length)];
-    // Un grupo que solo pasa toma el nombre de su único hijo.
-    var actual = n;
-    while (actual.capa > 0 && !actual.union && !actual.datos[idioma]) actual = actual.hijos[0];
-    var nombre = actual.datos[idioma];
-    return Array.isArray(nombre) ? nombre : [nombre];
+  function colorDe(col, pieza) {
+    var hue;
+    if (col.tipo === "orden") hue = col.orden.hue;
+    else if (col.tipo === "agrup") hue = (col.orden.hue + 35 + col.nivel * 25) % 360;
+    else if (col.tipo === "dato") hue = (DATOS.indexOf(col.dato) * 47 + 20) % 360;
+    else return null;
+    var var_ = [0, 16, -14, 28, -26, 8, -6, 22][pieza.gi % 8];
+    var luz = [58, 50, 64, 46, 60, 54][pieza.gi % 6];
+    return "hsl(" + ((hue + var_ + 360) % 360) + ",72%," + luz + "%)";
   }
 
-  function nombrePlano(n) { return lineasDe(n).join(" "); }
+  // ---------- medir texto ----------
 
-  function nombrePlanoEs(n) {
-    var actual = n;
-    while (!actual.datos.es && actual.capa > 0) actual = actual.hijos[0];
-    return actual.datos.es;
+  var lienzoMedida = document.createElement("canvas").getContext("2d");
+  function medir(texto, px, peso) {
+    lienzoMedida.font = (peso || 500) + " " + px + "px " + getComputedStyle(document.documentElement).getPropertyValue("--fuente");
+    return lienzoMedida.measureText(texto).width;
+  }
+  function recortar(texto, px, peso, max) {
+    if (medir(texto, px, peso) <= max) return texto;
+    var s = texto;
+    while (s.length > 1 && medir(s + "…", px, peso) > max) s = s.slice(0, -1);
+    return s.replace(/\s+$/, "") + "…";
+  }
+  function partirEnDos(texto, px, peso, max) {
+    if (medir(texto, px, peso) <= max) return [texto];
+    var palabras = texto.split(" ");
+    var a = "";
+    for (var i = 0; i < palabras.length; i++) {
+      var prueba = a ? a + " " + palabras[i] : palabras[i];
+      if (medir(prueba, px, peso) > max && a) return [a, recortar(palabras.slice(i).join(" "), px, peso, max)];
+      a = prueba;
+    }
+    return [recortar(texto, px, peso, max)];
   }
 
   // ---------- dibujo ----------
@@ -188,305 +358,269 @@
   function dibujar() {
     var svg = $("grafica");
     while (svg.firstChild) svg.removeChild(svg.firstChild);
+    svg.setAttribute("aria-label", t().ariaGrafica);
+    piezasPorId = {};
 
-    var ancho = colX(4) + G.anchos[4] + G.margen;
-    var alto = modelo.alto + G.margen;
-    contenido.ancho = ancho;
-    contenido.alto = alto;
-    svg.setAttribute("aria-label", T[estado.idioma].ariaGrafica);
-    if (!vista.tocada) vistaInicial();
+    var filas = filasVisibles();
+    var filaDe = {};
+    filas.forEach(function (r, i) { filaDe[r.id] = i; });
+    var esp = espacios(filas);
+    var ys = [], y = G.margenY + G.encabezado;
+    filas.forEach(function (r, i) { y += esp[i]; ys.push(y); y += G.fila; });
+    var alto = y + G.margenY + 6;
+
+    var cols = columnas();
+    var x = G.margenX;
+    cols.forEach(function (c, i) {
+      c.x = x;
+      x += c.ancho + (cols[i + 1] && cols[i + 1].tipo === "barra" ? 10 : G.sep);
+    });
+    var ancho = x - G.sep + G.margenX;
+    contenido.ancho = ancho; contenido.alto = alto;
+
+    el("rect", { "class": "base", x: 0, y: 0, width: ancho, height: alto }, svg);
+    var capaSombras = el("g", { "class": "capa-sombras" }, svg);
+    var capaConectores = el("g", { "class": "capa-conectores" }, svg);
+    var capaCajas = el("g", { "class": "capa-cajas" }, svg);
+    var capaEnc = el("g", { "class": "capa-encabezados" }, svg);
+
+    function yDe(f) { return ys[f]; }
+    function altoDe(p) { return ys[p.f1] + G.fila - ys[p.f0]; }
+
+    var idPieza = 0;
+    cols.forEach(function (col, ci) {
+      dibujarEncabezado(capaEnc, col, filas.length);
+      if (col.tipo === "barra") { dibujarBarras(capaCajas, col, filas, ys); return; }
+      var piezas = cajasDe(col, filaDe);
+      var elegida = col.id === estado.orden || (col.tipo === "agrup" && col.orden.id === estado.orden);
+      piezas.forEach(function (p) {
+        p.id = "p" + (idPieza++);
+        piezasPorId[p.id] = p;
+        var y0 = yDe(p.f0), h = altoDe(p);
+        var varias = p.g.total > 1 && col.tipo !== "base";
+        var color = varias ? colorDe(col, p) : null;
+        var rs = p.g.r.filter(function (id) { return filaDe[id] !== undefined; }).join(" ");
+        // Sombra: solo para las uniones del orden elegido y sus agrupaciones.
+        if (varias && elegida && p.f1 > p.f0) {
+          el("rect", { "class": "sombra", "data-r": rs, x: cols[0].x, y: y0, width: col.x - cols[0].x, height: h, rx: 4, fill: color }, capaSombras);
+        }
+        // Conector desde la columna anterior.
+        if (ci > 0 && cols[ci - 1].tipo !== "barra" || ci > 0 && col.tipo !== "barra" && cols[ci - 1].tipo === "barra") {
+          var prev = cols[ci - 1];
+          var xa = prev.x + prev.ancho + 4, xb = col.x - 4;
+          if (prev.tipo === "barra") xa = prev.x + prev.ancho + 4;
+          var gC = el("g", { "class": "conector", "data-r": rs }, capaConectores);
+          if (p.f1 > p.f0) dibujarLlave(gC, xa, xb, y0 + 2, y0 + h - 2, color || "var(--linea)");
+          else el("line", { "class": "linea-paso", x1: xa + (xb - xa) * 0.25, x2: xb, y1: y0 + h / 2, y2: y0 + h / 2 }, gC);
+        }
+        dibujarCaja(capaCajas, col, p, y0, h, color, rs);
+      });
+    });
     aplicarVista();
-
-    // Base opaca del color del fondo: los puntos del fondo no se ven a través
-    // de las cajas ni de los sombreados.
-    el("rect", { "class": "base", x: 0, y: 0, width: ancho, height: alto, rx: 10 }, svg);
-    var capaSombras = el("g", { "class": "sombras" }, svg);
-    var capaConectores = el("g", { "class": "conectores" }, svg);
-    var capaEncabezados = el("g", { "class": "encabezados" }, svg);
-    var capaCajas = el("g", { "class": "cajas" }, svg);
-
-    dibujarEncabezados(capaEncabezados);
-
-    // Sombreados: de la capa más alta a la más baja para que el orden de
-    // superposición sea estable; se mezclan por transparencia.
-    for (var c = 3; c >= 1; c--) {
-      modelo.capas[c].forEach(function (n) {
-        if (!n.sombra) return;
-        var m = G.margenSombra[c];
-        el("rect", {
-          "class": "sombra",
-          "data-de": n.id,
-          x: G.margen - m - 2,
-          y: n.y0 - m,
-          width: colX(c) - 7 - (G.margen - m - 2),
-          height: n.y1 - n.y0 + 2 * m,
-          rx: G.radio + m,
-          fill: n.color
-        }, capaSombras);
-      });
-    }
-
-    for (var capa = 0; capa < 5; capa++) {
-      modelo.capas[capa].forEach(function (n) {
-        dibujarCaja(capaCajas, n);
-        if (capa > 0) dibujarConector(capaConectores, n);
-      });
-    }
-
-    ajustarTextos(svg);
   }
 
-  function dibujarEncabezados(padre) {
-    var capas = T[estado.idioma].capas;
-    capas.forEach(function (cap, i) {
-      var x = colX(i);
-      var g = el("g", { "class": "encabezado" }, padre);
-      var t1 = el("text", { x: x + 2, y: 20, "class": "encabezado-titulo" }, g);
-      t1.textContent = cap.titulo;
-      var t2 = el("text", { x: x + 2, y: 36, "class": "encabezado-sub" }, g);
-      t2.textContent = cap.sub;
-      el("line", {
-        x1: x, x2: x + G.anchos[i], y1: 44, y2: 44, "class": "encabezado-linea"
-      }, g);
-    });
+  function dibujarLlave(g, xa, xb, y0, y1, color) {
+    var xm = (xa + xb) / 2 - 2, r = Math.min(6, (y1 - y0) / 4), ym = (y0 + y1) / 2;
+    var d = "M" + xa + "," + y0 + " Q" + xm + "," + y0 + " " + xm + "," + (y0 + r) +
+      " L" + xm + "," + (ym - r) + " Q" + xm + "," + ym + " " + (xm + 6) + "," + ym +
+      " Q" + xm + "," + ym + " " + xm + "," + (ym + r) +
+      " L" + xm + "," + (y1 - r) + " Q" + xm + "," + y1 + " " + xa + "," + y1;
+    el("path", { "class": "llave", d: d, stroke: color }, g);
+    el("line", { "class": "linea-paso", x1: xm + 6, x2: xb, y1: ym, y2: ym }, g);
   }
 
-  function claseTono(n) {
-    if (n.capa === 4) return "tono-total";
-    return n.color ? "tono-color" : "tono-neutro";
-  }
+  function dibujarCaja(capa, col, p, y0, h, color, rs) {
+    var g = el("g", { "class": "caja " + (color ? "tono-color" : "tono-neutro") + (col.tipo === "base" ? " es-base" : ""), "data-p": p.id, "data-r": rs, tabindex: 0 }, capa);
+    var w = col.ancho;
+    el("rect", { "class": "caja-fondo", x: col.x, y: y0 + 1, width: w, height: h - 2, rx: 6, fill: color || undefined, stroke: color || undefined }, g);
 
-  function dibujarCaja(padre, n) {
-    var x = colX(n.capa);
-    var w = G.anchos[n.capa];
-    var h = n.y1 - n.y0;
-    var g = el("g", {
-      "class": "caja " + claseTono(n) + (n.union ? " union" : ""),
-      "data-id": n.id,
-      tabindex: "0",
-      role: "img",
-      "aria-label": nombrePlano(n) + ": " + T[estado.idioma].libros(n.hojas.length)
-    }, padre);
-    var titulo = el("title", null, g);
-    titulo.textContent = nombrePlano(n) + " — " + T[estado.idioma].libros(n.hojas.length);
-
-    var attrs = { x: x, y: n.y0, width: w, height: h, rx: G.radio, "class": "caja-fondo" };
-    if (n.color) { attrs.fill = n.color; attrs.stroke = n.color; }
-    el("rect", attrs, g);
-
-    var lineas = lineasDe(n);
-    var cy = n.y0 + h / 2;
-    var primerY = cy - (lineas.length - 1) * G.interlinea / 2;
-    var texto = el("text", {
-      x: x + G.relleno,
-      y: primerY,
-      "class": "caja-nombre" + (n.capa >= 3 ? " varias" : ""),
-      "dominant-baseline": "central"
-    }, g);
-    lineas.forEach(function (linea, i) {
-      var ts = el("tspan", {
-        x: x + G.relleno,
-        dy: i === 0 ? 0 : G.interlinea,
-        "class": i === 0 ? "linea-principal" : "linea-secundaria"
-      }, texto);
-      ts.textContent = linea;
-    });
-
-    var cuenta = el("text", {
-      x: x + w - G.relleno,
-      y: cy,
-      "class": "caja-cuenta",
-      "text-anchor": "end",
-      "dominant-baseline": "central"
-    }, g);
-    cuenta.textContent = String(n.hojas.length);
-
-    var tj = tanajDe(n);
-    if (tj) {
-      var etiqueta = el("text", {
-        x: x + w - G.relleno - 22,
-        y: cy,
-        "class": "etiqueta-tanaj",
-        "text-anchor": "end",
-        "dominant-baseline": "central"
-      }, g);
-      etiqueta.textContent = T[estado.idioma].tanajSecciones[tj[0]][0] + tj[1];
-    }
-  }
-
-  // Sección y posición en el Tanaj; solo para las cajas de la capa hebrea.
-  function tanajDe(n) {
-    if (n.capa !== 1) return null;
-    var actual = n;
-    while (!actual.datos.es && actual.capa > 0) actual = actual.hijos[0];
-    return D.tanaj[actual.datos.es] || null;
-  }
-
-  function dibujarConector(padre, n) {
-    var xr = colX(n.capa - 1) + G.anchos[n.capa - 1];
-    var xp = colX(n.capa);
-    var g = el("g", { "class": "conector", "data-de": n.id }, padre);
-
-    if (!n.union) {
-      var yc = (n.y0 + n.y1) / 2;
-      el("line", { x1: xr + 4, x2: xp - 4, y1: yc, y2: yc, "class": "linea-paso" }, g);
+    if (col.tipo === "base") {
+      var r = p.g.reng;
+      var franja = COLOR_TIPO[r.tipo];
+      if (franja) el("rect", { "class": "franja-tipo", x: col.x + 1, y: y0 + 3, width: 3.5, height: h - 6, rx: 1.5, fill: franja }, g);
+      var nom = recortar(nombreR(r), 12, 500, w - 22);
+      var tx = el("text", { "class": "caja-nombre" + (r.tipo === "per" ? " perdido" : ""), x: col.x + 11, y: y0 + h / 2 + 4.2 }, g);
+      tx.textContent = nom;
       return;
     }
 
-    var primero = n.hijos[0];
-    var ultimo = n.hijos[n.hijos.length - 1];
-    var y0 = primero.y0 + 1;
-    var y1 = ultimo.y1 - 1;
-    var ym = (n.y0 + n.y1) / 2;
-    var x0 = xr + 5;
-    var x1 = xp - 5;
-    var xm = x0 + (x1 - x0) * 0.42;
-    var r = Math.min(xm - x0, (ym - y0) / 2, (y1 - ym) / 2, 9);
-    var rp = Math.min(x1 - xm, (ym - y0) / 2, (y1 - ym) / 2, 9);
-
-    var d = [
-      "M", x0, y0,
-      "Q", xm, y0, xm, y0 + r,
-      "L", xm, ym - rp,
-      "Q", xm, ym, x1, ym,
-      "Q", xm, ym, xm, ym + rp,
-      "L", xm, y1 - r,
-      "Q", xm, y1, x0, y1
-    ].join(" ");
-    el("path", { d: d, "class": "llave", stroke: n.color || "currentColor" }, g);
+    var o = col.orden;
+    var reconstruido = o && o.reconstruido && col.tipo === "orden";
+    var numTxt = String(p.g.num) + (reconstruido ? "*" : "");
+    var xNum = col.x + 8;
+    var tn = el("text", { "class": "caja-numero", x: xNum, y: y0 + h / 2 + 4 }, g);
+    tn.textContent = numTxt;
+    var anchoNum = Math.max(18, medir(numTxt, 10.5, 650) + 6);
+    var cuenta = String(p.g.total);
+    var anchoCuenta = medir(cuenta, 11.5, 650) + 10;
+    var parteTxt = p.partes > 1 ? p.parte + "/" + p.partes : "";
+    var anchoParte = parteTxt ? medir(parteTxt, 10, 600) + 8 : 0;
+    var disponible = w - anchoNum - anchoCuenta - anchoParte - 12;
+    var varias = p.g.total > 1;
+    var lineas = h >= 40 ? partirEnDos(p.g.nombre, 12.5, varias ? 650 : 500, disponible) : [recortar(p.g.nombre, 12.5, varias ? 650 : 500, disponible)];
+    var tx2 = el("text", { "class": "caja-nombre" + (varias ? " varias" : ""), x: xNum + anchoNum, y: y0 + h / 2 + 4.3 - (lineas.length - 1) * 7.5 }, g);
+    lineas.forEach(function (ln, i) {
+      var s = el("tspan", { x: xNum + anchoNum, dy: i ? 15 : 0 }, tx2);
+      s.textContent = ln;
+    });
+    if (parteTxt) {
+      var tp = el("text", { "class": "caja-parte", x: col.x + w - anchoCuenta - 4, y: y0 + h / 2 + 4, "text-anchor": "end" }, g);
+      tp.textContent = parteTxt;
+    }
+    var tc = el("text", { "class": "caja-cuenta", x: col.x + w - 8, y: y0 + h / 2 + 4.2, "text-anchor": "end" }, g);
+    tc.textContent = cuenta;
   }
 
-  // Si algún nombre no cabe en su caja, reduce su tamaño hasta que quepa.
-  function ajustarTextos(svg) {
-    var cajas = svg.querySelectorAll(".caja");
-    Array.prototype.forEach.call(cajas, function (g) {
-      var n = nodoPorId[g.getAttribute("data-id")];
-      var nombre = g.querySelector(".caja-nombre");
-      var cuenta = g.querySelector(".caja-cuenta");
-      if (!nombre.getBBox) return;
-      var etiqueta = g.querySelector(".etiqueta-tanaj");
-      var disponible = etiqueta
-        ? etiqueta.getBBox().x - (colX(n.capa) + G.relleno) - 6
-        : G.anchos[n.capa] - 2 * G.relleno - cuenta.getBBox().width - 6;
-      var actual = nombre.getBBox().width;
-      if (actual > disponible && actual > 0) {
-        var escala = disponible / actual;
-        var tam = parseFloat(getComputedStyle(nombre).fontSize) || G.tamLetra;
-        nombre.style.fontSize = (tam * escala).toFixed(2) + "px";
+  function dibujarEncabezado(capa, col, nFilas) {
+    var tt = t();
+    var g = el("g", { "class": "encabezado", "data-col": col.id }, capa);
+    var titulo, sub, acciones = col.tipo !== "agrup" && col.tipo !== "barra";
+    if (col.tipo === "base") { titulo = tt.libros; sub = tt.librosSub(nFilas); }
+    else if (col.tipo === "orden") {
+      titulo = L(col.orden.nombre);
+      sub = tt.cajasSub(col.orden.cajasN.length) + (estado.ocultarPor === col.orden.id ? " · " + tt.soloEste : "");
+    } else if (col.tipo === "agrup") { titulo = L(col.orden.niveles[col.nivel].nivel); sub = L(col.orden.nombre); }
+    else if (col.tipo === "dato") { titulo = tt.datos[col.dato]; sub = ""; }
+    else if (col.tipo === "barra") { titulo = ""; sub = ""; }
+
+    var anchoTexto = col.ancho - (acciones ? 50 : 4);
+    var lineas = partirEnDos(titulo, 13.5, 650, anchoTexto);
+    var y0 = G.margenY + 16;
+    var tx = el("text", { "class": "encabezado-titulo" + (col.tipo === "orden" ? " con-ayuda" : ""), x: col.x + 2, y: y0, "data-col": col.id }, g);
+    lineas.forEach(function (ln, i) { var s = el("tspan", { x: col.x + 2, dy: i ? 16 : 0 }, tx); s.textContent = ln; });
+    if (sub) {
+      var ts = el("text", { "class": "encabezado-sub", x: col.x + 2, y: y0 + 16 * lineas.length + 1 }, g);
+      ts.textContent = recortar(sub, 10.5, 400, col.ancho - 4);
+    }
+    if (col.tipo === "barra") dibujarEje(g, col);
+    el("line", { "class": "encabezado-linea", x1: col.x, x2: col.x + col.ancho, y1: G.margenY + G.encabezado - 10, y2: G.margenY + G.encabezado - 10 }, g);
+
+    if (acciones) {
+      var activo = estado.orden === col.id;
+      var bo = el("g", { "class": "accion accion-ordenar" + (activo ? " activa" : ""), "data-accion": "ordenar", "data-col": col.id, tabindex: 0, role: "button" }, g);
+      var tit = el("title", {}, bo); tit.textContent = tt.ordenar;
+      el("rect", { x: col.x + col.ancho - 46, y: G.margenY + 2, width: 21, height: 21, rx: 6 }, bo);
+      dibujarIconoOrdenar(bo, col.x + col.ancho - 35.5, G.margenY + 12.5);
+      var bm = el("g", { "class": "accion accion-menu", "data-accion": "menu", "data-col": col.id, tabindex: 0, role: "button" }, g);
+      var tit2 = el("title", {}, bm); tit2.textContent = tt.menu;
+      el("rect", { x: col.x + col.ancho - 22, y: G.margenY + 2, width: 21, height: 21, rx: 6 }, bm);
+      [-5, 0, 5].forEach(function (dx) { el("circle", { cx: col.x + col.ancho - 11.5 + dx, cy: G.margenY + 12.5, r: 1.5 }, bm); });
+    }
+  }
+
+  function dibujarIconoOrdenar(g, cx, cy) {
+    el("path", { "class": "icono-trazo", d: "M" + (cx - 3) + "," + (cy + 5) + " V" + (cy - 5) + " M" + (cx - 6) + "," + (cy - 2) + " L" + (cx - 3) + "," + (cy - 5) + " L" + cx + "," + (cy - 2) +
+      " M" + (cx + 3) + "," + (cy - 5) + " V" + (cy + 5) + " M" + cx + "," + (cy + 2) + " L" + (cx + 3) + "," + (cy + 5) + " L" + (cx + 6) + "," + (cy + 2) }, g);
+  }
+
+  // ---------- barras de fecha ----------
+
+  var EJE = { min: -1500, max: 1600 };
+  function xAnio(col, y) { return col.x + 6 + (Math.min(Math.max(y, EJE.min), EJE.max) - EJE.min) / (EJE.max - EJE.min) * (col.ancho - 12); }
+  function dibujarEje(g, col) {
+    var yEje = G.margenY + G.encabezado - 16;
+    [-1500, -1000, -500, 0, 500, 1000, 1500].forEach(function (a) {
+      var x = xAnio(col, a);
+      el("line", { "class": "eje-marca", x1: x, x2: x, y1: yEje - 3, y2: yEje + 3 }, g);
+      var tx = el("text", { "class": "eje-texto", x: x, y: yEje - 6, "text-anchor": "middle" }, g);
+      tx.textContent = a === 0 ? "0" : (Math.abs(a) + (a < 0 ? "−" : "+")).replace(/(\d+)([−+])/, function (m, n, s) { return (s === "−" ? "−" : "") + n; });
+    });
+  }
+  var idGrad = 0;
+  function dibujarBarras(capa, col, filas, ys) {
+    var defs = el("defs", {}, capa);
+    var x0 = xAnio(col, 0);
+    filas.forEach(function (r, i) {
+      var y = ys[i] + G.fila / 2;
+      var g = el("g", { "class": "barra", "data-r": r.id }, capa);
+      el("line", { "class": "barra-guia", x1: col.x, x2: col.x + col.ancho, y1: y, y2: y }, g);
+      el("line", { "class": "barra-cero", x1: x0, x2: x0, y1: ys[i] + 3, y2: ys[i] + G.fila - 3 }, g);
+      if (!r.fp) {
+        var q = el("text", { "class": "barra-desconocida", x: col.x + col.ancho - 4, y: y + 4, "text-anchor": "end" }, g);
+        q.textContent = "?";
+        return;
       }
+      r.fp.alts.forEach(function (a) {
+        var de = a.de ? a.de.y : a.a.y - 150, al = a.a ? a.a.y + (a.a.dec ? 9 : 0) : de;
+        var xa = xAnio(col, de), xb = Math.max(xAnio(col, al), xa + 3);
+        var estA = !a.de || a.de.est, estB = a.a && a.a.est;
+        var id = "gb" + (idGrad++);
+        var lg = el("linearGradient", { id: id, x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+        var color = COLOR_TIPO[r.tipo] || "var(--acento)";
+        el("stop", { offset: "0", "stop-color": color, "stop-opacity": estA ? 0.1 : 0.95 }, lg);
+        el("stop", { offset: estA ? "0.45" : "0", "stop-color": color, "stop-opacity": 0.95 }, lg);
+        el("stop", { offset: estB ? "0.55" : "1", "stop-color": color, "stop-opacity": 0.95 }, lg);
+        el("stop", { offset: "1", "stop-color": color, "stop-opacity": estB ? 0.1 : 0.95 }, lg);
+        var ext = (estA ? 4 : 0);
+        el("rect", { "class": "barra-rango", x: xa - ext, y: y - 4, width: xb - xa + ext + (estB ? 4 : 0), height: 8, rx: 3, fill: "url(#" + id + ")" }, g);
+      });
     });
   }
 
-  // ---------- vista: zoom con la rueda y arrastre ----------
+  // ---------- vista: zoom y arrastre ----------
 
-  // La vista se guarda como escala (píxeles por unidad) y esquina superior
-  // izquierda en unidades de la gráfica; el viewBox se calcula de ahí.
   var vista = { x: 0, y: 0, s: 1, tocada: false };
-  var contenido = { ancho: 1, alto: 1 };
-  var ESCALA_LEGIBLE = 0.75;
-  var ZOOM_MAXIMO = 4;
-  var PASO_BOTON = 1.3;
+  var ESCALA_LEGIBLE = 0.75, ZOOM_MAXIMO = 4, PASO_BOTON = 1.3;
 
   function medidas() {
     var r = $("grafica").getBoundingClientRect();
     return { w: Math.max(r.width, 1), h: Math.max(r.height, 1), izq: r.left, arr: r.top };
   }
-
   function limitesEscala(m) {
-    var ajusteAncho = m.w / contenido.ancho;
-    var completo = Math.min(ajusteAncho, m.h / contenido.alto);
-    return { min: completo * 0.9, max: Math.max(completo, 1) * ZOOM_MAXIMO };
+    var completo = Math.min(m.w / contenido.ancho, m.h / contenido.alto);
+    return { min: Math.min(completo * 0.9, 0.5), max: Math.max(completo, 1) * ZOOM_MAXIMO };
   }
-
-  // Al abrir: ajustada al ancho y arriba; en pantallas angostas, sin bajar
-  // de una escala en la que el texto se siga leyendo.
   // Al abrir: la gráfica completa si así se lee; si no, ajustada al ancho
-  // (sin pasar de tamaño natural ni bajar de la escala legible), desde arriba.
+  // sin bajar de la escala legible, desde arriba.
   function vistaInicial() {
     var m = medidas();
     var completo = Math.min(m.w / contenido.ancho, m.h / contenido.alto);
-    if (completo >= ESCALA_LEGIBLE) {
-      vista.s = completo;
-    } else {
-      vista.s = Math.max(Math.min(m.w / contenido.ancho, 1.25), ESCALA_LEGIBLE);
-    }
-    vista.x = 0;
-    vista.y = 0;
+    vista.s = completo >= ESCALA_LEGIBLE ? Math.min(completo, 1.25) : Math.max(Math.min(m.w / contenido.ancho, 1.1), ESCALA_LEGIBLE);
+    vista.x = 0; vista.y = 0;
   }
-
   function acotarEje(pos, visible, total) {
     if (visible >= total) return (total - visible) / 2;
     return Math.min(Math.max(pos, 0), total - visible);
   }
-
   function aplicarVista() {
     var m = medidas();
     var lim = limitesEscala(m);
     vista.s = Math.min(Math.max(vista.s, lim.min), lim.max);
-    var vw = m.w / vista.s;
-    var vh = m.h / vista.s;
+    var vw = m.w / vista.s, vh = m.h / vista.s;
     vista.x = acotarEje(vista.x, vw, contenido.ancho);
     vista.y = acotarEje(vista.y, vh, contenido.alto);
     $("grafica").setAttribute("viewBox", [vista.x, vista.y, vw, vh].map(function (v) { return v.toFixed(2); }).join(" "));
   }
-
-  // Cambia la escala manteniendo fijo el punto (px, py) de la pantalla.
   function zoomEn(px, py, factor) {
-    var ux = vista.x + px / vista.s;
-    var uy = vista.y + py / vista.s;
+    var ux = vista.x + px / vista.s, uy = vista.y + py / vista.s;
     var lim = limitesEscala(medidas());
     vista.s = Math.min(Math.max(vista.s * factor, lim.min), lim.max);
-    vista.x = ux - px / vista.s;
-    vista.y = uy - py / vista.s;
+    vista.x = ux - px / vista.s; vista.y = uy - py / vista.s;
     vista.tocada = true;
     aplicarVista();
   }
-
-  function zoomAlCentro(factor) {
-    var m = medidas();
-    zoomEn(m.w / 2, m.h / 2, factor);
-  }
+  function zoomAlCentro(factor) { var m = medidas(); zoomEn(m.w / 2, m.h / 2, factor); }
 
   function conectarVista() {
     var svg = $("grafica");
-    var punteros = {};
-    var arrastre = null;
-    var pellizco = null;
-
+    var punteros = {}, arrastre = null, pellizco = null;
     function cuantos() { return Object.keys(punteros).length; }
     function lista() { return Object.keys(punteros).map(function (k) { return punteros[k]; }); }
-
-    function iniciarArrastre(p) {
-      arrastre = { x0: p.x, y0: p.y, vx: vista.x, vy: vista.y, movido: false, id: p.id };
-    }
-
+    function iniciarArrastre(p) { arrastre = { x0: p.x, y0: p.y, vx: vista.x, vy: vista.y, movido: false }; }
     function iniciarPellizco() {
-      var ps = lista();
-      var m = medidas();
-      var mx = (ps[0].x + ps[1].x) / 2 - m.izq;
-      var my = (ps[0].y + ps[1].y) / 2 - m.arr;
-      pellizco = {
-        d0: Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y) || 1,
-        s0: vista.s,
-        ux: vista.x + mx / vista.s,
-        uy: vista.y + my / vista.s
-      };
+      var ps = lista(), m = medidas();
+      var mx = (ps[0].x + ps[1].x) / 2 - m.izq, my = (ps[0].y + ps[1].y) / 2 - m.arr;
+      pellizco = { d0: Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y) || 1, s0: vista.s, ux: vista.x + mx / vista.s, uy: vista.y + my / vista.s };
     }
-
     svg.addEventListener("wheel", function (e) {
       e.preventDefault();
       var unidad = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
       var m = medidas();
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && !e.ctrlKey) {
-        vista.x += e.deltaX * unidad / vista.s;
-        vista.tocada = true;
-        aplicarVista();
-      } else {
-        zoomEn(e.clientX - m.izq, e.clientY - m.arr, Math.exp(-e.deltaY * unidad * 0.0015));
-      }
+      if (e.shiftKey || (Math.abs(e.deltaX) > Math.abs(e.deltaY) && !e.ctrlKey)) {
+        vista.x += (e.deltaX || e.deltaY) * unidad / vista.s; vista.tocada = true; aplicarVista();
+      } else zoomEn(e.clientX - m.izq, e.clientY - m.arr, Math.exp(-e.deltaY * unidad * 0.0015));
       if (!fijado) { quitarResaltado(); ocultarDetalle(); }
     }, { passive: false });
-
     svg.addEventListener("pointerdown", function (e) {
       if (e.pointerType === "mouse" && e.button !== 0) return;
       svg.ignorarClic = false;
@@ -494,278 +628,451 @@
       if (cuantos() === 1) iniciarArrastre(punteros[e.pointerId]);
       else if (cuantos() === 2) { arrastre = null; iniciarPellizco(); }
     });
-
     svg.addEventListener("pointermove", function (e) {
       var p = punteros[e.pointerId];
       if (!p) return;
-      p.x = e.clientX;
-      p.y = e.clientY;
-
+      p.x = e.clientX; p.y = e.clientY;
       if (pellizco && cuantos() >= 2) {
-        var ps = lista();
-        var m = medidas();
+        var ps = lista(), m = medidas();
         var d = Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y) || 1;
-        var mx = (ps[0].x + ps[1].x) / 2 - m.izq;
-        var my = (ps[0].y + ps[1].y) / 2 - m.arr;
+        var mx = (ps[0].x + ps[1].x) / 2 - m.izq, my = (ps[0].y + ps[1].y) / 2 - m.arr;
         var lim = limitesEscala(m);
         vista.s = Math.min(Math.max(pellizco.s0 * d / pellizco.d0, lim.min), lim.max);
-        vista.x = pellizco.ux - mx / vista.s;
-        vista.y = pellizco.uy - my / vista.s;
-        vista.tocada = true;
-        svg.ignorarClic = true;
-        aplicarVista();
+        vista.x = pellizco.ux - mx / vista.s; vista.y = pellizco.uy - my / vista.s;
+        vista.tocada = true; svg.ignorarClic = true; aplicarVista();
         return;
       }
-
       if (!arrastre) return;
-      var dx = e.clientX - arrastre.x0;
-      var dy = e.clientY - arrastre.y0;
+      var dx = e.clientX - arrastre.x0, dy = e.clientY - arrastre.y0;
       if (!arrastre.movido && Math.hypot(dx, dy) > 4) {
-        arrastre.movido = true;
-        svg.ignorarClic = true;
+        arrastre.movido = true; svg.ignorarClic = true;
         try { svg.setPointerCapture(e.pointerId); } catch (err) { /* sin captura */ }
         svg.classList.add("arrastrando");
         if (!fijado) quitarResaltado();
-        ocultarDetalle();
+        ocultarDetalle(); cerrarMenus();
       }
       if (arrastre.movido) {
-        vista.x = arrastre.vx - dx / vista.s;
-        vista.y = arrastre.vy - dy / vista.s;
-        vista.tocada = true;
-        aplicarVista();
+        vista.x = arrastre.vx - dx / vista.s; vista.y = arrastre.vy - dy / vista.s;
+        vista.tocada = true; aplicarVista();
       }
     });
-
     function soltar(e) {
       if (!punteros[e.pointerId]) return;
       delete punteros[e.pointerId];
       if (cuantos() < 2) pellizco = null;
       if (cuantos() === 1) iniciarArrastre(lista()[0]);
-      if (cuantos() === 0) {
-        arrastre = null;
-        svg.classList.remove("arrastrando");
-      }
+      if (cuantos() === 0) { arrastre = null; svg.classList.remove("arrastrando"); }
     }
     svg.addEventListener("pointerup", soltar);
     svg.addEventListener("pointercancel", soltar);
-
     $("btn-acercar").addEventListener("click", function () { zoomAlCentro(PASO_BOTON); });
     $("btn-alejar").addEventListener("click", function () { zoomAlCentro(1 / PASO_BOTON); });
-    $("btn-ajustar").addEventListener("click", function () {
-      vista.tocada = false;
-      vistaInicial();
-      aplicarVista();
-    });
-
-    window.addEventListener("resize", function () {
-      if (!vista.tocada) vistaInicial();
-      aplicarVista();
-    });
+    $("btn-ajustar").addEventListener("click", function () { vista.tocada = false; vistaInicial(); aplicarVista(); });
+    window.addEventListener("resize", function () { if (!vista.tocada) vistaInicial(); aplicarVista(); });
   }
 
-  // ---------- resaltado y detalle ----------
+  // ---------- resaltado ----------
 
-  function descendientes(n, lista) {
-    lista.push(n.id);
-    n.hijos.forEach(function (h) { descendientes(h, lista); });
-    return lista;
-  }
-
-  function resaltar(n) {
+  function resaltar(rs) {
     var svg = $("grafica");
-    var marcados = {};
-    descendientes(n, []).forEach(function (id) { marcados[id] = true; });
+    var set = {}; rs.forEach(function (id) { set[id] = true; });
     svg.classList.add("enfocando");
-    Array.prototype.forEach.call(svg.querySelectorAll("[data-id],[data-de]"), function (e) {
-      var id = e.getAttribute("data-id") || e.getAttribute("data-de");
-      e.classList.toggle("activo", !!marcados[id]);
+    Array.prototype.forEach.call(svg.querySelectorAll("[data-r]"), function (e) {
+      var lista = e.getAttribute("data-r").split(" ");
+      var toca = lista.some(function (id) { return set[id]; });
+      e.classList.toggle("activo", toca);
     });
   }
-
   function quitarResaltado() {
     var svg = $("grafica");
     svg.classList.remove("enfocando");
-    Array.prototype.forEach.call(svg.querySelectorAll(".activo"), function (e) {
-      e.classList.remove("activo");
+    Array.prototype.forEach.call(svg.querySelectorAll(".activo"), function (e) { e.classList.remove("activo"); });
+  }
+
+  // ---------- detalle ----------
+
+  function fila(cont, etiqueta, valor, clase) {
+    var d = html("div", "detalle-fila" + (clase ? " " + clase : ""), null, cont);
+    html("span", "detalle-etq", etiqueta, d);
+    var v = html("span", "detalle-val", null, d);
+    if (typeof valor === "string") v.textContent = valor; else if (valor) v.appendChild(valor);
+    return d;
+  }
+
+  function textoAutor(r) {
+    var tt = t();
+    if (!r.autor[0]) return tt.desconocido;
+    return (estado.idioma === "es" ? r.autor[0] : r.autor[1]) + (r.autorInc ? "*" : "");
+  }
+  function textoIdioma(r) {
+    var tt = t();
+    var s = r.idioma.length ? r.idioma.map(function (c) { return tt.idiomas[c]; }).join(tt.y) + (r.idiomaInc ? "*" : "") : tt.desconocido;
+    if (r.conservado) s += " (" + tt.conservado + tt.idiomas[r.conservado].toLowerCase() + ")";
+    return s;
+  }
+  function textoHebreo(r) {
+    var tt = t();
+    if (r.heb) return r.heb + (r.tr ? " · " + r.tr : "");
+    var orig = r.idioma.indexOf("heb") >= 0 || r.idioma.indexOf("arc") >= 0;
+    return orig ? tt.desconocido : tt.noAplica;
+  }
+
+  function detalleRenglon(det, r) {
+    var tt = t(), d = tt.d;
+    html("strong", "detalle-titulo", nombreR(r), det);
+    var tipo = html("div", "detalle-capa", tt.tipos[r.tipo] + " · " + tt.testamentos[r.test || "ninguno"], det);
+    if (COLOR_TIPO[r.tipo]) tipo.style.borderLeft = "3px solid " + COLOR_TIPO[r.tipo];
+    fila(det, d.tema, L(r.tema));
+    fila(det, d.heb, textoHebreo(r));
+    fila(det, d.autor, textoAutor(r));
+    fila(det, d.idioma, textoIdioma(r));
+    fila(det, d.fecha, textoFecha(r.fp));
+    fila(det, d.sec, r.sec ? r.sec + (r.sub ? " · " + r.sub : "") : tt.noAplica);
+    var en = html("div", "detalle-ordenes", null);
+    var faltan = 0;
+    estado.visibles.forEach(function (id) {
+      if (!O[id]) return;
+      var o = O[id], c = o.de[r.id];
+      if (!c) { faltan++; return; }
+      var li = html("div", "detalle-orden", null, en);
+      html("b", null, (c.k + 1) + (o.reconstruido ? "*" : ""), li);
+      li.appendChild(document.createTextNode(" " + L(o.nombre) + (c.r.length > 1 || c.n ? " — " + nombreCaja(o, c) : "")));
+    });
+    if (en.childNodes.length) fila(det, d.enOrdenes, en, "bloque-fila");
+    if (faltan) html("div", "detalle-capa", d.noAparece(faltan), det);
+    if (r.nota) html("div", "detalle-nota", L(r.nota), det);
+    var wk = html("div", "detalle-enlaces", null, det);
+    html("span", "detalle-etq", d.wiki, wk);
+    [["ES", r.wiki[0]], ["EN", r.wiki[1]]].forEach(function (p) {
+      var a = html("a", null, p[0], wk); a.href = p[1]; a.target = "_blank"; a.rel = "noopener";
     });
   }
 
-  function mostrarDetalle(n, evento) {
-    var t = T[estado.idioma];
+  function detallePieza(det, p) {
+    var tt = t(), d = tt.d, col = p.col;
+    if (col.tipo === "base") { detalleRenglon(det, p.g.reng); return; }
+    if (p.g.total === 1 && col.tipo === "orden") {
+      detalleRenglon(det, R[p.g.r[0]]);
+      return;
+    }
+    html("strong", "detalle-titulo", p.g.nombre, det);
+    var de = col.tipo === "orden" ? L(col.orden.nombre) : col.tipo === "agrup" ? L(col.orden.niveles[col.nivel].nivel) + " · " + L(col.orden.nombre) : tt.datos[col.dato];
+    html("div", "detalle-capa", de + " · " + d.caja(p.g.num + (col.orden && col.orden.reconstruido ? "*" : ""), p.g.total), det);
+    if (p.partes > 1) html("div", "detalle-capa", d.pedazo(p.parte, p.partes), det);
+    var lista = html("div", "detalle-lista", null);
+    p.g.r.forEach(function (id, i) {
+      var b = html("button", "detalle-libro", nombreR(R[id]), lista);
+      b.type = "button";
+      b.addEventListener("click", function (e) { e.stopPropagation(); mostrarDetalle({ reng: R[id] }, null, true); });
+    });
+    fila(det, d.contiene, lista, "bloque-fila");
+    if (col.tipo === "orden" && col.orden.reconstruido) html("div", "detalle-nota", d.reconstruido, det);
+    if (col.tipo === "orden" && p.g.r.indexOf("esd") >= 0 && R.esd.nota) html("div", "detalle-nota", L(R.esd.nota), det);
+    html("div", "detalle-capa detalle-pista", fijado ? d.verLibro : d.fijar, det);
+  }
+
+  function detalleOrden(det, o) {
+    var tt = t(), d = tt.d;
+    html("strong", "detalle-titulo", L(o.nombre), det);
+    html("div", "detalle-capa", tt.cajasSub(o.cajasN.length), det);
+    html("div", "detalle-texto", L(o.desc), det);
+    var ul = html("ul", "detalle-grupos", null);
+    o.grupos.forEach(function (gr) { html("li", null, L(gr), ul); });
+    fila(det, d.adoptan, ul, "bloque-fila");
+    if (o.reconstruido) html("div", "detalle-nota", d.reconstruido, det);
+    if (o.nota) html("div", "detalle-nota", L(o.nota), det);
+  }
+
+  function mostrarDetalle(obj, evento, fijar) {
     var det = $("detalle");
     det.innerHTML = "";
-    var cab = document.createElement("strong");
-    cab.textContent = nombrePlano(n);
-    det.appendChild(cab);
-    var capa = document.createElement("span");
-    capa.className = "detalle-capa";
-    capa.textContent = t.detalleCapa + ": " + t.capas[n.capa].titulo;
-    det.appendChild(capa);
-    var contiene = document.createElement("span");
-    contiene.textContent = t.detalleContiene(n.hojas.length);
-    det.appendChild(contiene);
-    if (n.hojas.length > 1) {
-      var lista = document.createElement("span");
-      lista.className = "detalle-lista";
-      lista.textContent = n.hojas.map(function (h) { return h.datos[estado.idioma]; }).join(", ");
-      det.appendChild(lista);
-    }
-    var tj = tanajDe(n);
-    if (tj) {
-      var lt = document.createElement("span");
-      lt.className = "detalle-capa";
-      lt.textContent = t.tanajDetalle(t.tanajSecciones[tj[0]][1], tj[1]);
-      det.appendChild(lt);
-    }
-    var nota = notaDe(n);
-    if (nota) {
-      var pn = document.createElement("span");
-      pn.className = "detalle-nota";
-      pn.textContent = nota[estado.idioma];
-      det.appendChild(pn);
-    }
+    if (obj.reng) detalleRenglon(det, obj.reng);
+    else if (obj.pieza) detallePieza(det, obj.pieza);
+    else if (obj.orden) detalleOrden(det, obj.orden);
     det.hidden = false;
-    posicionarDetalle(n, evento);
-  }
-
-  // Nota de la caja; un grupo que solo pasa muestra la de su único hijo.
-  function notaDe(n) {
-    var actual = n;
-    while (!actual.datos.nota && actual.capa > 0 && !actual.union) actual = actual.hijos[0];
-    return actual.datos.nota || null;
-  }
-
-  function posicionarDetalle(n, evento) {
-    var det = $("detalle");
-    var x, y;
+    det.classList.toggle("fijo", !!fijar || !!fijado);
     if (evento && evento.clientX !== undefined && evento.type.indexOf("mouse") === 0) {
-      x = evento.clientX + 16;
-      y = evento.clientY + 14;
-    } else {
-      var caja = $("grafica").querySelector('[data-id="' + n.id + '"]').getBoundingClientRect();
-      x = caja.right + 8;
-      y = caja.top;
+      posicionar(det, evento.clientX + 16, evento.clientY + 14);
+    } else if (obj.ancla) {
+      var b = obj.ancla.getBoundingClientRect();
+      posicionar(det, b.right + 8, b.top);
+    } else if (!fijar || !det.style.left) {
+      posicionar(det, 40, 120);
     }
+  }
+  function posicionar(det, x, y) {
     var w = det.offsetWidth, h = det.offsetHeight;
     if (x + w > window.innerWidth - 8) x = Math.max(8, x - w - 32);
     if (y + h > window.innerHeight - 8) y = Math.max(8, window.innerHeight - h - 8);
-    det.style.left = x + "px";
-    det.style.top = y + "px";
+    det.style.left = x + "px"; det.style.top = y + "px";
   }
-
   function ocultarDetalle() { $("detalle").hidden = true; }
 
-  function nodoDeEvento(e) {
-    var g = e.target.closest ? e.target.closest(".caja") : null;
-    return g ? nodoPorId[g.getAttribute("data-id")] : null;
+  function objetoDe(e) {
+    var tgt = e.target;
+    if (!tgt.closest) return null;
+    var c = tgt.closest(".caja");
+    if (c) { var p = piezasPorId[c.getAttribute("data-p")]; return { pieza: p, ancla: c, r: c.getAttribute("data-r").split(" ") }; }
+    var h = tgt.closest(".encabezado-titulo.con-ayuda");
+    if (h) { var o = O[h.getAttribute("data-col")]; return { orden: o, ancla: h, r: o.cajasN.reduce(function (a, k) { return a.concat(k.r); }, []) }; }
+    return null;
   }
+  function mismo(a, b) { return a && b && (a.pieza ? a.pieza === b.pieza : a.orden === b.orden); }
 
   function conectarInteraccion() {
     var svg = $("grafica");
     svg.addEventListener("mousemove", function (e) {
       if (fijado || svg.classList.contains("arrastrando")) return;
-      var n = nodoDeEvento(e);
-      if (n) { resaltar(n); mostrarDetalle(n, e); }
+      var o = objetoDe(e);
+      if (o) { if (o.pieza) resaltar(o.r); else quitarResaltado(); mostrarDetalle(o, e); }
       else { quitarResaltado(); ocultarDetalle(); }
     });
-    svg.addEventListener("mouseleave", function () {
-      if (fijado) return;
-      quitarResaltado(); ocultarDetalle();
-    });
-    // Toque o clic: fija el detalle hasta tocar fuera o la misma caja.
+    svg.addEventListener("mouseleave", function () { if (!fijado) { quitarResaltado(); ocultarDetalle(); } });
     svg.addEventListener("click", function (e) {
-      // Un clic que terminó un arrastre no abre ni cierra el detalle.
       if (svg.ignorarClic) { svg.ignorarClic = false; return; }
-      var n = nodoDeEvento(e);
-      if (!n || fijado === n) { fijado = null; quitarResaltado(); ocultarDetalle(); return; }
-      fijado = n;
-      resaltar(n);
-      mostrarDetalle(n, null);
+      var acc = e.target.closest && e.target.closest(".accion");
+      if (acc) { accion(acc.getAttribute("data-accion"), acc.getAttribute("data-col"), acc); return; }
+      cerrarMenus();
+      var o = objetoDe(e);
+      if (!o || mismo(fijado, o)) { fijado = null; quitarResaltado(); ocultarDetalle(); return; }
+      fijado = o;
+      if (o.pieza) resaltar(o.r); else quitarResaltado();
+      mostrarDetalle(o, null, true);
+    });
+    svg.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var acc = e.target.closest && e.target.closest(".accion");
+      if (acc) { e.preventDefault(); accion(acc.getAttribute("data-accion"), acc.getAttribute("data-col"), acc); }
     });
     svg.addEventListener("focusin", function (e) {
-      var n = nodoDeEvento(e);
-      if (n) { resaltar(n); mostrarDetalle(n, null); }
+      var o = objetoDe(e);
+      if (o && o.pieza) { resaltar(o.r); mostrarDetalle(o, null); }
     });
-    svg.addEventListener("focusout", function () {
-      if (fijado) return;
-      quitarResaltado(); ocultarDetalle();
-    });
+    svg.addEventListener("focusout", function () { if (!fijado) { quitarResaltado(); ocultarDetalle(); } });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { fijado = null; quitarResaltado(); ocultarDetalle(); }
+      if (e.key === "Escape") { fijado = null; quitarResaltado(); ocultarDetalle(); cerrarMenus(); }
     });
     document.addEventListener("click", function (e) {
-      if (fijado && !svg.contains(e.target)) { fijado = null; quitarResaltado(); ocultarDetalle(); }
-    });
-    window.addEventListener("scroll", function () { if (!fijado) ocultarDetalle(); }, true);
-  }
-
-  // ---------- textos de la página ----------
-
-  function pintarTextos() {
-    var t = T[estado.idioma];
-    document.documentElement.lang = estado.idioma;
-    document.title = t.tituloPagina;
-    $("titulo-pagina").textContent = t.tituloPagina;
-    $("subtitulo-pagina").textContent = t.subtitulo;
-    $("lbl-volver").textContent = t.volver;
-    $("btn-volver").title = t.volverTitulo;
-    $("btn-svg").title = t.descargarSvgTitulo;
-    $("btn-png").title = t.descargarPngTitulo;
-    $("lbl-svg").textContent = t.descargarSvg;
-    $("lbl-png").textContent = t.descargarPng;
-    $("btn-idioma").textContent = t.idiomaBoton;
-    $("btn-idioma").title = t.idiomaTitulo;
-    $("btn-tema").title = t.temaTitulo;
-    $("btn-tema").setAttribute("aria-label", t.temaTitulo);
-    $("btn-acercar").title = t.acercar;
-    $("btn-acercar").setAttribute("aria-label", t.acercar);
-    $("btn-alejar").title = t.alejar;
-    $("btn-alejar").setAttribute("aria-label", t.alejar);
-    $("btn-ajustar").title = t.ajustar;
-    $("btn-ajustar").setAttribute("aria-label", t.ajustar);
-    $("pista-vista").textContent = t.pistaVista;
-
-    $("leyenda-titulo").textContent = t.leyendaTitulo;
-    $("pie-resumen").textContent = t.pieResumen;
-    $("ley-hebrea").textContent = t.leyenda.hebrea;
-    $("ley-josefo").textContent = t.leyenda.josefo;
-    $("ley-grupos").textContent = t.leyenda.grupos;
-    $("ley-total").textContent = t.leyenda.total;
-    $("ley-neutro").textContent = t.leyenda.neutro;
-    $("ley-tanaj").textContent = t.leyenda.tanaj;
-    $("comprobacion-titulo").textContent = t.comprobacionTitulo;
-    $("comprobacion").textContent = t.comprobacion;
-    $("nota-titulo").textContent = t.notaTitulo;
-    var nota = $("nota");
-    nota.innerHTML = "";
-    t.nota.forEach(function (p) {
-      var e = document.createElement("p");
-      e.textContent = p;
-      nota.appendChild(e);
+      if (fijado && !svg.contains(e.target) && !$("detalle").contains(e.target)) { fijado = null; quitarResaltado(); ocultarDetalle(); }
+      if (!e.target.closest(".menu-flotante") && !e.target.closest("#btn-columnas") && !svg.contains(e.target)) cerrarMenus();
     });
   }
 
-  // Muestras de la leyenda tomadas de los mismos datos que la gráfica.
-  function pintarMuestras() {
-    function muestras(id, colores) {
-      var cont = $(id);
-      cont.innerHTML = "";
-      colores.forEach(function (c) {
-        var i = document.createElement("i");
-        i.className = "muestra";
-        if (c) { i.style.background = c; i.style.borderColor = c; }
-        else i.classList.add("muestra-neutra");
-        cont.appendChild(i);
+  // ---------- acciones de columna y menús ----------
+
+  function accion(tipo, colId, ancla) {
+    if (tipo === "ordenar") { ordenarPor(colId); return; }
+    if (tipo === "menu") abrirMenuColumna(colId, ancla);
+  }
+
+  function ordenarPor(colId) {
+    estado.orden = colId;
+    if (O[colId] && estado.agrup[colId] === undefined) estado.agrup[colId] = true;
+    guardarVista();
+    fijado = null; ocultarDetalle(); cerrarMenus();
+    dibujar();
+  }
+
+  function cerrarMenus() {
+    Array.prototype.forEach.call(document.querySelectorAll(".menu-flotante"), function (m) { m.hidden = true; });
+  }
+
+  function opcion(menu, texto, marcado, alHacer, deshabilitado) {
+    var b = html("button", "menu-opcion", null, menu);
+    b.type = "button";
+    if (marcado !== null) {
+      b.setAttribute("role", "menuitemcheckbox");
+      b.setAttribute("aria-checked", marcado ? "true" : "false");
+      html("span", "menu-marca", marcado ? "✓" : "", b);
+    } else html("span", "menu-marca", "", b);
+    html("span", null, texto, b);
+    if (deshabilitado) b.disabled = true;
+    b.addEventListener("click", function (e) { e.stopPropagation(); alHacer(); });
+    return b;
+  }
+
+  function abrirMenuColumna(colId, ancla) {
+    var tt = t();
+    var menu = $("menu-columna");
+    menu.innerHTML = "";
+    opcion(menu, tt.menuOrdenar, estado.orden === colId, function () { ordenarPor(colId); });
+    if (O[colId]) {
+      opcion(menu, tt.menuOcultarLibros, estado.ocultarPor === colId, function () {
+        estado.ocultarPor = estado.ocultarPor === colId ? null : colId;
+        guardarVista(); cerrarMenus(); dibujar();
+      });
+      opcion(menu, tt.menuAgrupaciones, !!estado.agrup[colId], function () {
+        estado.agrup[colId] = !estado.agrup[colId];
+        guardarVista(); cerrarMenus(); dibujar();
+      }, !O[colId].niveles.length);
+    }
+    if (colId !== "base") {
+      opcion(menu, tt.menuOcultarColumna, null, function () {
+        estado.visibles = estado.visibles.filter(function (v) { return v !== colId; });
+        if (estado.orden === colId) estado.orden = estado.visibles.filter(function (v) { return O[v]; })[0] || "base";
+        if (estado.ocultarPor === colId) estado.ocultarPor = null;
+        guardarVista(); cerrarMenus(); dibujar();
       });
     }
-    function uniones(capa) {
-      return modelo.capas[capa].filter(function (n) { return n.union; }).map(function (n) { return n.color; });
+    menu.hidden = false;
+    var b = ancla.getBoundingClientRect();
+    var x = Math.min(b.left, window.innerWidth - menu.offsetWidth - 8);
+    menu.style.left = Math.max(8, x) + "px";
+    menu.style.top = (b.bottom + 6) + "px";
+  }
+
+  function abrirSelector() {
+    var tt = t(), menu = $("menu-selector");
+    if (!menu.hidden) { menu.hidden = true; return; }
+    cerrarMenus();
+    menu.innerHTML = "";
+    html("div", "menu-titulo", tt.selector.titulo, menu);
+    function seccion(titulo, ids, nombre) {
+      html("div", "menu-seccion", titulo, menu);
+      ids.forEach(function (id) {
+        opcion(menu, nombre(id), estado.visibles.indexOf(id) >= 0, function () {
+          var i = estado.visibles.indexOf(id);
+          if (i >= 0) {
+            estado.visibles.splice(i, 1);
+            if (estado.orden === id) estado.orden = estado.visibles.filter(function (v) { return O[v]; })[0] || "base";
+            if (estado.ocultarPor === id) estado.ocultarPor = null;
+          } else estado.visibles.push(id);
+          guardarVista(); dibujar(); menu.hidden = true; abrirSelector();
+        });
+      });
     }
-    muestras("mue-hebrea", uniones(1));
-    muestras("mue-josefo", uniones(2));
-    muestras("mue-grupos", uniones(3));
-    muestras("mue-total", [D.total.color]);
-    muestras("mue-neutro", [null]);
+    function porTipo(tp) { return ORD.filter(function (o) { return o.tipo === tp; }).map(function (o) { return o.id; }); }
+    var nombreO = function (id) { return L(O[id].nombre); };
+    seccion(tt.selector.ambos, porTipo("ambos"), nombreO);
+    seccion(tt.selector.at, porTipo("AT"), nombreO);
+    seccion(tt.selector.nt, porTipo("NT"), nombreO);
+    seccion(tt.selector.datos, DATOS.map(function (d) { return "d:" + d; }), function (id) { return tt.datos[id.slice(2)]; });
+    var pie = html("div", "menu-pie", null, menu);
+    var rb = html("button", "boton compacto", tt.selector.restablecer, pie);
+    rb.type = "button";
+    rb.addEventListener("click", function (e) {
+      e.stopPropagation();
+      restablecer(); guardarVista(); dibujar(); menu.hidden = true;
+      vista.tocada = false; vistaInicial(); aplicarVista();
+    });
+    menu.hidden = false;
+    var b = $("btn-columnas").getBoundingClientRect();
+    menu.style.top = (b.bottom + 6) + "px";
+    menu.style.left = Math.max(8, Math.min(b.left, window.innerWidth - menu.offsetWidth - 8)) + "px";
+  }
+
+  // ---------- estado guardado ----------
+
+  function restablecer() {
+    estado.orden = DEFECTO.orden; estado.ocultarPor = DEFECTO.ocultarPor;
+    estado.visibles = DEFECTO.visibles.slice();
+    estado.agrup = JSON.parse(JSON.stringify(DEFECTO.agrup));
+  }
+  function guardarVista() {
+    try { localStorage.setItem(LS_VISTA, JSON.stringify({ orden: estado.orden, ocultarPor: estado.ocultarPor, visibles: estado.visibles, agrup: estado.agrup })); } catch (e) { /* sin almacenamiento */ }
+  }
+  function leerVista() {
+    restablecer();
+    try {
+      var v = JSON.parse(localStorage.getItem(LS_VISTA) || "null");
+      if (v && Array.isArray(v.visibles)) {
+        var validos = v.visibles.filter(function (id) { return O[id] || (esDato(id) && DATOS.indexOf(id.slice(2)) >= 0); });
+        estado.visibles = validos;
+        estado.orden = (v.orden === "base" || O[v.orden] || (esDato(v.orden) && validos.indexOf(v.orden) >= 0)) ? v.orden : DEFECTO.orden;
+        estado.ocultarPor = v.ocultarPor && O[v.ocultarPor] ? v.ocultarPor : null;
+        estado.agrup = v.agrup || {};
+      }
+    } catch (e) { /* datos viejos */ }
+  }
+
+  // ---------- comprobación ----------
+
+  function comprobar() {
+    var err = [];
+    ORD.forEach(function (o) {
+      var vistos = {};
+      o.cajasN.forEach(function (c) {
+        c.r.forEach(function (id) {
+          if (!R[id]) err.push(o.id + ": no existe " + id);
+          if (vistos[id]) err.push(o.id + ": " + id + " repetido");
+          vistos[id] = true;
+        });
+      });
+      (o.agrup || []).forEach(function (nv) {
+        var s = nv.grupos.reduce(function (a, g) { return a + g[1]; }, 0);
+        if (s !== o.cajasN.length) err.push(o.id + ": " + nv.nivel[0] + " suma " + s + " de " + o.cajasN.length);
+      });
+      if (o.esperado && o.esperado !== o.cajasN.length) err.push(o.id + ": " + o.cajasN.length + " en vez de " + o.esperado);
+      if (o.esperadoGrupos) {
+        var reales = o.niveles[0].grupos.map(function (g) { return o.agrup[0].grupos[g.k][1]; });
+        if (reales.join("/") !== o.esperadoGrupos.join("/")) err.push(o.id + ": grupos " + reales.join("/"));
+      }
+    });
+    var at = O.o66.cajasN.filter(function (c) { return R[c.r[0]].test === "AT"; }).length;
+    if (at !== 39) err.push("o66: " + at + " libros del AT");
+    RENG.forEach(function (r) { if (r.f && r.f !== "?" && !r.fp) err.push(r.id + ": fecha " + r.f); });
+    return err;
+  }
+
+  // ---------- textos y leyenda ----------
+
+  function pintarTextos(errores) {
+    var tt = t();
+    document.documentElement.lang = estado.idioma;
+    document.title = tt.tituloPagina;
+    $("titulo-pagina").textContent = tt.tituloPagina;
+    $("subtitulo-pagina").textContent = tt.subtitulo;
+    $("lbl-volver").textContent = tt.volver;
+    $("btn-volver").title = tt.volverTitulo;
+    $("btn-svg").title = tt.descargarSvgTitulo;
+    $("btn-png").title = tt.descargarPngTitulo;
+    $("lbl-svg").textContent = tt.descargarSvg;
+    $("lbl-png").textContent = tt.descargarPng;
+    $("lbl-columnas").textContent = tt.columnas;
+    $("btn-columnas").title = tt.columnasTitulo;
+    $("btn-idioma").textContent = tt.idiomaBoton;
+    $("btn-idioma").title = tt.idiomaTitulo;
+    $("btn-tema").title = tt.temaTitulo;
+    $("btn-tema").setAttribute("aria-label", tt.temaTitulo);
+    [["btn-acercar", tt.acercar], ["btn-alejar", tt.alejar], ["btn-ajustar", tt.ajustar]].forEach(function (p) {
+      $(p[0]).title = p[1]; $(p[0]).setAttribute("aria-label", p[1]);
+    });
+    $("pista-vista").textContent = tt.pistaVista;
+    $("pie-resumen").textContent = tt.pieResumen;
+    $("leyenda-titulo").textContent = tt.leyendaTitulo;
+    $("comprobacion-titulo").textContent = tt.comprobacionTitulo;
+    $("comprobacion").textContent = errores.length ? tt.errorDatos + errores.join("; ") : tt.comprobacionOk(ORD.length, RENG.length);
+    $("nota-titulo").textContent = tt.notaTitulo;
+    var nota = $("nota"); nota.innerHTML = "";
+    tt.nota.forEach(function (p) { html("p", null, p, nota); });
+    pintarLeyenda();
+  }
+
+  function pintarLeyenda() {
+    var tt = t(), ul = $("leyenda");
+    ul.innerHTML = "";
+    function item(muestra, texto) {
+      var li = html("li", null, null, ul);
+      var m = html("span", "muestras", null, li);
+      if (typeof muestra === "string") html("b", "muestra-texto", muestra, m); else muestra(m);
+      html("span", null, texto, li);
+    }
+    item("12", tt.leyenda.numero);
+    item("3", tt.leyenda.cuenta);
+    item("}", tt.leyenda.llave);
+    item(function (m) { [215, 230, 200].forEach(function (h) { var i = html("i", "muestra", null, m); i.style.background = "hsl(" + h + ",72%,56%)"; i.style.borderColor = "hsl(" + h + ",72%,56%)"; }); }, tt.leyenda.color);
+    item(function (m) { html("i", "muestra muestra-neutra", null, m); }, tt.leyenda.neutro);
+    item("1/2", tt.leyenda.pedazo);
+    var li = html("li", "leyenda-tipos", null, ul);
+    html("span", "muestras", null, li);
+    var lista = html("span", null, tt.leyenda.tipo + " ", li);
+    ORDEN_TIPO.forEach(function (tp) {
+      if (!COLOR_TIPO[tp]) return;
+      var s = html("span", "tipo-chip", tt.tipos[tp], lista);
+      s.style.borderLeftColor = COLOR_TIPO[tp];
+    });
+    item("~ *", tt.leyenda.marcas);
+    item(function (m) { var i = html("i", "muestra-barra", null, m); }, tt.leyenda.barra);
   }
 
   // ---------- tema e idioma ----------
@@ -773,158 +1080,111 @@
   function aplicarTema(tema, guardar) {
     estado.tema = tema;
     document.documentElement.setAttribute("data-tema", tema);
-    if (guardar) {
-      try { localStorage.setItem(LS_TEMA, tema); } catch (e) { /* sin almacenamiento */ }
-      actualizarUrl();
-    }
+    if (guardar) { try { localStorage.setItem(LS_TEMA, tema); } catch (e) { /* nada */ } actualizarUrl(); }
   }
-
   function aplicarIdioma(idioma, guardar) {
     estado.idioma = idioma;
-    if (guardar) {
-      try { localStorage.setItem(LS_IDIOMA, idioma); } catch (e) { /* sin almacenamiento */ }
-      actualizarUrl();
-    }
-    pintarTextos();
+    if (guardar) { try { localStorage.setItem(LS_IDIOMA, idioma); } catch (e) { /* nada */ } actualizarUrl(); }
+    pintarTextos(ERRORES);
+    cerrarMenus(); ocultarDetalle(); fijado = null;
     dibujar();
   }
-
   function leerPreferencias() {
     var sp = new URLSearchParams(location.search);
-    var tema = sp.get("tema");
-    var idioma = sp.get("l");
+    var tema = sp.get("tema"), idioma = sp.get("l");
     try {
       if (tema !== "claro" && tema !== "oscuro") tema = localStorage.getItem(LS_TEMA);
       if (idioma !== "es" && idioma !== "en") idioma = localStorage.getItem(LS_IDIOMA);
-    } catch (e) { /* sin almacenamiento */ }
+    } catch (e) { /* nada */ }
     estado.tema = tema === "claro" ? "claro" : "oscuro";
     estado.idioma = idioma === "en" ? "en" : "es";
   }
-
   function actualizarUrl() {
     var sp = new URLSearchParams(location.search);
     if (estado.tema === "claro") sp.set("tema", "claro"); else sp.delete("tema");
     if (estado.idioma === "en") sp.set("l", "en"); else sp.delete("l");
     var q = sp.toString();
-    try { history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + location.hash); }
-    catch (e) { /* file:// en algunos navegadores */ }
+    try { history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + location.hash); } catch (e) { /* file:// */ }
   }
 
   // ---------- exportación ----------
 
-  var VARIABLES_SVG = [
-    "--texto", "--texto-medio", "--texto-tenue", "--fondo", "--linea",
-    "--neutro-relleno", "--neutro-borde", "--op-caja", "--op-borde", "--op-sombra",
-    "--fuente"
-  ];
-
+  var VARIABLES_SVG = ["--texto", "--texto-medio", "--texto-tenue", "--fondo", "--linea", "--neutro-relleno", "--neutro-borde", "--op-caja", "--op-borde", "--op-sombra", "--fuente", "--acento", "--superficie-2", "--borde"];
   function svgIndependiente() {
-    var original = $("grafica");
-    var copia = original.cloneNode(true);
+    var copia = $("grafica").cloneNode(true);
     copia.classList.remove("enfocando");
     Array.prototype.forEach.call(copia.querySelectorAll(".activo"), function (e) { e.classList.remove("activo"); });
-    var vb = { x: 0, y: 0, width: contenido.ancho, height: contenido.alto };
-    copia.setAttribute("viewBox", "0 0 " + vb.width + " " + vb.height);
+    Array.prototype.forEach.call(copia.querySelectorAll(".accion"), function (e) { e.parentNode.removeChild(e); });
+    var w = contenido.ancho, h = contenido.alto;
+    copia.setAttribute("viewBox", "0 0 " + w + " " + h);
     copia.setAttribute("xmlns", SVG_NS);
-    copia.setAttribute("width", vb.width);
-    copia.setAttribute("height", vb.height);
-    copia.removeAttribute("style");
-
+    copia.setAttribute("width", w); copia.setAttribute("height", h);
     var calc = getComputedStyle(document.documentElement);
-    var vars = VARIABLES_SVG.map(function (v) { return v + ":" + calc.getPropertyValue(v).trim(); }).join(";");
-    copia.setAttribute("style", vars);
-
+    copia.setAttribute("style", VARIABLES_SVG.map(function (v) { return v + ":" + calc.getPropertyValue(v).trim(); }).join(";"));
     var estilo = document.createElementNS(SVG_NS, "style");
     estilo.textContent = $("estilos-svg").textContent;
     copia.insertBefore(estilo, copia.firstChild);
-
     var fondo = document.createElementNS(SVG_NS, "rect");
-    fondo.setAttribute("x", vb.x); fondo.setAttribute("y", vb.y);
-    fondo.setAttribute("width", vb.width); fondo.setAttribute("height", vb.height);
+    fondo.setAttribute("width", w); fondo.setAttribute("height", h);
     fondo.setAttribute("fill", calc.getPropertyValue("--fondo").trim());
     copia.insertBefore(fondo, estilo.nextSibling);
-
-    return { texto: new XMLSerializer().serializeToString(copia), ancho: vb.width, alto: vb.height };
+    return { texto: new XMLSerializer().serializeToString(copia), ancho: w, alto: h };
   }
-
   function descargar(blob, nombre) {
     var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = nombre;
-    document.body.appendChild(a);
-    a.click();
+    a.href = URL.createObjectURL(blob); a.download = nombre;
+    document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
-
-  function nombreArchivo(ext) {
-    return T[estado.idioma].nombreArchivo + "-" + estado.tema + "." + ext;
-  }
-
-  function exportarSvg() {
-    var s = svgIndependiente();
-    descargar(new Blob([s.texto], { type: "image/svg+xml;charset=utf-8" }), nombreArchivo("svg"));
-  }
-
+  function nombreArchivo(ext) { return t().nombreArchivo + "-" + estado.tema + "." + ext; }
+  function exportarSvg() { var s = svgIndependiente(); descargar(new Blob([s.texto], { type: "image/svg+xml;charset=utf-8" }), nombreArchivo("svg")); }
   function exportarPng() {
-    var s = svgIndependiente();
-    var escala = 2;
-    var img = new Image();
+    var s = svgIndependiente(), escala = 2, img = new Image();
     img.onload = function () {
-      var lienzo = document.createElement("canvas");
-      lienzo.width = Math.round(s.ancho * escala);
-      lienzo.height = Math.round(s.alto * escala);
-      var ctx = lienzo.getContext("2d");
-      ctx.scale(escala, escala);
-      ctx.drawImage(img, 0, 0, s.ancho, s.alto);
-      lienzo.toBlob(function (b) { if (b) descargar(b, nombreArchivo("png")); }, "image/png");
+      var c = document.createElement("canvas");
+      c.width = Math.round(s.ancho * escala); c.height = Math.round(s.alto * escala);
+      var ctx = c.getContext("2d"); ctx.scale(escala, escala); ctx.drawImage(img, 0, 0, s.ancho, s.alto);
+      c.toBlob(function (b) { if (b) descargar(b, nombreArchivo("png")); }, "image/png");
     };
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s.texto);
   }
 
   // ---------- arranque ----------
 
+  var ERRORES = [];
   function iniciar() {
     leerPreferencias();
     aplicarTema(estado.tema, false);
-
-    modelo = construirModelo();
-    var errores = comprobar(modelo);
-    if (errores.length) {
+    leerVista();
+    ERRORES = comprobar();
+    if (ERRORES.length) {
       var aviso = $("aviso-error");
-      aviso.textContent = T[estado.idioma].errorTotales + errores.join("; ");
+      aviso.textContent = T[estado.idioma].errorDatos + ERRORES.join("; ");
       aviso.hidden = false;
-      console.error("[libros-biblia] " + errores.join("; "));
+      console.error("[libros-biblia] " + ERRORES.join("; "));
     }
     window.LIBROS_BIBLIA_COMPROBACION = {
-      porCapa: modelo.capas.map(function (c) { return c.length; }),
-      errores: errores
+      ordenes: ORD.map(function (o) { return [o.id, o.cajasN.length]; }),
+      renglones: RENG.length,
+      errores: ERRORES
     };
-
-    pintarTextos();
-    pintarMuestras();
+    pintarTextos(ERRORES);
     dibujar();
-    // La leyenda empieza abierta solo si cabe al lado de la gráfica sin taparla;
-    // se recalcula al cambiar el tamaño mientras nadie la haya abierto o cerrado.
+    vistaInicial(); aplicarVista();
+
     var pieTocado = false;
-    function ajustarPie() {
-      if (pieTocado) return;
-      var libre = (medidas().w - contenido.ancho * vista.s) / 2;
-      $("pie").open = libre >= 390;
-    }
+    function ajustarPie() { if (!pieTocado) $("pie").open = medidas().w >= 2200; }
     ajustarPie();
     $("pie-resumen").addEventListener("click", function () { pieTocado = true; });
     window.addEventListener("resize", function () { requestAnimationFrame(ajustarPie); });
-    conectarInteraccion();
 
-    $("btn-tema").addEventListener("click", function () {
-      aplicarTema(estado.tema === "oscuro" ? "claro" : "oscuro", true);
-    });
-    $("btn-idioma").addEventListener("click", function () {
-      aplicarIdioma(estado.idioma === "es" ? "en" : "es", true);
-    });
+    conectarInteraccion();
+    conectarVista();
+    $("btn-tema").addEventListener("click", function () { aplicarTema(estado.tema === "oscuro" ? "claro" : "oscuro", true); });
+    $("btn-idioma").addEventListener("click", function () { aplicarIdioma(estado.idioma === "es" ? "en" : "es", true); });
     $("btn-svg").addEventListener("click", exportarSvg);
     $("btn-png").addEventListener("click", exportarPng);
-    conectarVista();
+    $("btn-columnas").addEventListener("click", function (e) { e.stopPropagation(); abrirSelector(); });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
