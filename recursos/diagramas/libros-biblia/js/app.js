@@ -1290,11 +1290,62 @@
   }
   function guardarVista() {
     try { localStorage.setItem(LS_VISTA, JSON.stringify({ orden: estado.orden, agruparPor: estado.agruparPor, ausentes: estado.ausentes, ocultarPor: estado.ocultarPor, visibles: estado.visibles, agrup: estado.agrup })); } catch (e) { /* sin almacenamiento */ }
+    actualizarUrl();
   }
+
+  // ---------- estado en el enlace ----------
+  // v: columnas visibles en su orden · o: columnas que ordenan (~ = de abajo hacia arriba)
+  // g: dato agrupado · h: tradición que oculta lo que no tiene · a: tradiciones que marcan
+  // sus escritos donde faltan · m: tradiciones con agrupaciones mayores. "_x" es el dato x.
+  function idCorto(id) { return esDato(id) ? "_" + id.slice(2) : id; }
+  function idLargo(c) { return c.charAt(0) === "_" ? "d:" + c.slice(1) : c; }
+  function claves_(obj) { return Object.keys(obj || {}).filter(function (k) { return obj[k]; }); }
+  function estadoEnParametros(sp) {
+    sp.set("v", estado.visibles.map(idCorto).join("."));
+    sp.set("o", estado.orden.map(function (k) { return idCorto(k.c) + (k.dir < 0 ? "~" : ""); }).join("."));
+    ["g", "h", "a", "m"].forEach(function (k) { sp.delete(k); });
+    if (estado.agruparPor) sp.set("g", estado.agruparPor);
+    if (estado.ocultarPor) sp.set("h", estado.ocultarPor);
+    if (claves_(estado.ausentes).length) sp.set("a", claves_(estado.ausentes).join("."));
+    if (claves_(estado.agrup).length) sp.set("m", claves_(estado.agrup).join("."));
+  }
+  function leerEstadoUrl() {
+    var sp = new URLSearchParams(location.search);
+    if (!sp.has("v")) return false;
+    function lista(k) { var x = sp.get(k); return x ? x.split(".").filter(Boolean) : []; }
+    var obj = {};
+    lista("a").forEach(function (k) { obj[k] = true; });
+    var m = {};
+    lista("m").forEach(function (k) { m[k] = true; });
+    aplicarGuardada({
+      visibles: lista("v").map(idLargo),
+      orden: lista("o").map(function (c) { var desc = /~$/.test(c); return { c: idLargo(c.replace(/~$/, "")), dir: desc ? -1 : 1 }; }),
+      agruparPor: sp.get("g"), ocultarPor: sp.get("h"), ausentes: obj, agrup: m
+    });
+    return true;
+  }
+  function parametrosVista() {
+    var sp = new URLSearchParams();
+    estadoEnParametros(sp);
+    if (estado.tema === "claro") sp.set("tema", "claro");
+    if (estado.idioma === "en") sp.set("l", "en");
+    return sp.toString();
+  }
+  // Enlace público de la vista: si la página se sirve desde el sitio, su propia dirección;
+  // si se abrió desde el disco, el sitio publicado.
+  var SITIO = "https://doctrinal.whiteweb.mx/recursos/diagramas/libros-biblia/";
+  function enlaceVista() {
+    var base = /^https?:$/.test(location.protocol) && !/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname)
+      ? location.origin + location.pathname.replace(/index\.html$/, "") : SITIO;
+    return base + "?" + parametrosVista();
+  }
+
   function leerVista() {
     restablecer();
-    try {
-      var v = JSON.parse(localStorage.getItem(LS_VISTA) || "null");
+    try { aplicarGuardada(JSON.parse(localStorage.getItem(LS_VISTA) || "null")); } catch (e) { /* datos viejos */ }
+  }
+  function aplicarGuardada(v) {
+    {
       if (v && Array.isArray(v.visibles)) {
         var validos = v.visibles.filter(function (id) { return id === "base" || O[id] || (esDato(id) && DATOS.indexOf(id.slice(2)) >= 0); });
         estado.visibles = validos;
@@ -1304,7 +1355,7 @@
         estado.ocultarPor = v.ocultarPor && O[v.ocultarPor] ? v.ocultarPor : null;
         estado.agrup = v.agrup || {};
       }
-    } catch (e) { /* datos viejos */ }
+    }
   }
 
   // ---------- comprobación ----------
@@ -1423,6 +1474,7 @@
   }
   function actualizarUrl() {
     var sp = new URLSearchParams(location.search);
+    estadoEnParametros(sp);
     if (estado.tema === "claro") sp.set("tema", "claro"); else sp.delete("tema");
     if (estado.idioma === "en") sp.set("l", "en"); else sp.delete("l");
     var q = sp.toString();
@@ -1446,12 +1498,42 @@
     var estilo = document.createElementNS(SVG_NS, "style");
     estilo.textContent = $("estilos-svg").textContent;
     copia.insertBefore(estilo, copia.firstChild);
+    // Franja inferior con el QR que abre esta misma vista en la página interactiva.
+    var franja = 150, hTotal = h + franja;
+    copia.setAttribute("viewBox", "0 0 " + w + " " + hTotal);
+    copia.setAttribute("height", hTotal);
     var fondo = document.createElementNS(SVG_NS, "rect");
-    fondo.setAttribute("width", w); fondo.setAttribute("height", h);
+    fondo.setAttribute("width", w); fondo.setAttribute("height", hTotal);
     fondo.setAttribute("fill", calc.getPropertyValue("--fondo").trim());
     copia.insertBefore(fondo, estilo.nextSibling);
-    return { texto: new XMLSerializer().serializeToString(copia), ancho: w, alto: h };
+    agregarQr(copia, w, h, franja);
+    return { texto: new XMLSerializer().serializeToString(copia), ancho: w, alto: hTotal };
   }
+  function agregarQr(svg, w, y0, franja) {
+    var tt = t(), url = enlaceVista();
+    var g = el("g", { "class": "pie-qr" }, svg);
+    el("line", { x1: G.margenX, x2: w - G.margenX, y1: y0 + 10, y2: y0 + 10, stroke: "var(--borde)", "stroke-width": 1 }, g);
+    var lado = franja - 34, x0 = w - G.margenX - lado, yq = y0 + 22;
+    el("rect", { x: x0, y: yq, width: lado, height: lado, rx: 8, fill: "#ffffff" }, g);
+    if (window.qrcode) {
+      var qr = window.qrcode(0, "M");
+      qr.addData(url);
+      qr.make();
+      var n = qr.getModuleCount(), margen = 6, paso = (lado - margen * 2) / n, d = "";
+      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+        if (qr.isDark(r, c)) d += "M" + (x0 + margen + c * paso).toFixed(2) + "," + (yq + margen + r * paso).toFixed(2) + "h" + paso.toFixed(2) + "v" + paso.toFixed(2) + "h-" + paso.toFixed(2) + "z";
+      }
+      el("path", { d: d, fill: "#000000", "shape-rendering": "crispEdges" }, g);
+    }
+    var tx = x0 - 18;
+    var t1 = el("text", { x: tx, y: yq + lado / 2 - 8, "text-anchor": "end", "font-size": 15, "font-weight": 650, fill: "var(--texto)" }, g);
+    t1.textContent = tt.qr.titulo;
+    var t2 = el("text", { x: tx, y: yq + lado / 2 + 14, "text-anchor": "end", "font-size": 11.5, fill: "var(--texto-medio)" }, g);
+    t2.textContent = url.replace(/^https?:\/\//, "").replace(/\?.*$/, "");
+    var t3 = el("text", { x: G.margenX, y: yq + lado / 2 + 3, "font-size": 13, "font-weight": 600, fill: "var(--texto-medio)" }, g);
+    t3.textContent = tt.tituloPagina;
+  }
+
   function descargar(blob, nombre) {
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = nombre;
@@ -1478,6 +1560,8 @@
     leerPreferencias();
     aplicarTema(estado.tema, false);
     leerVista();
+    if (leerEstadoUrl()) guardarVista(); else actualizarUrl();
+    window.LIBROS_BIBLIA_SVG = function () { return svgIndependiente().texto; };
     ERRORES = comprobar();
     if (ERRORES.length) {
       var aviso = $("aviso-error");
