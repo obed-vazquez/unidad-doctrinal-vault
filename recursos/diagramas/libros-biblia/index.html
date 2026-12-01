@@ -56,9 +56,23 @@
 #grafica .accion-mas .icono-trazo { stroke: var(--acento); stroke-width: 2; }
 #grafica .accion-mas:hover circle, #grafica .accion-mas:focus circle { fill: var(--acento); }
 #grafica .accion-mas:hover .icono-trazo, #grafica .accion-mas:focus .icono-trazo { stroke: var(--fondo); }
-#grafica .encabezado-titulo.movible { cursor: grab; }
+#grafica .zona-agarre { fill: transparent; cursor: grab; }
+#grafica .encabezado-titulo.movible, #grafica .agarre { cursor: grab; }
+#grafica .agarre circle { fill: var(--texto-tenue); }
+#grafica .agarre { opacity: 0; transition: opacity 120ms ease; }
+#grafica .encabezado:hover .agarre, #grafica .encabezado:focus-within .agarre { opacity: 1; }
+@media (hover: none) { #grafica .agarre { opacity: 0.55; } }
 #grafica.moviendo-columna, #grafica.moviendo-columna * { cursor: grabbing !important; }
-#grafica .encabezado.en-movimiento { opacity: 0.75; }
+#grafica .origen-movido { opacity: 0.22; }
+#grafica.moviendo-columna .capa-conectores { opacity: 0.15; }
+#grafica.moviendo-tradicion .marco-datos { opacity: 0.35; }
+#grafica .fantasma-columna { opacity: 0.94; pointer-events: none; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.35)); }
+#grafica .fantasma-columna .agarre { opacity: 1; }
+#grafica .fantasma-fondo { fill: var(--superficie-2); stroke: var(--acento); stroke-opacity: 0.6; stroke-width: 1.2; }
+#grafica .linea-insercion line { stroke: var(--acento); stroke-width: 3; stroke-linecap: round; }
+#grafica .linea-insercion path { fill: var(--acento); }
+#grafica .recien-movida { animation: recien-movida 260ms ease-out; }
+@keyframes recien-movida { from { opacity: 0.25; } to { opacity: 1; } }
 #grafica .hueco rect { fill: none; stroke: var(--neutro-borde); stroke-dasharray: 3 3; }
 #grafica .hueco .hueco-nombre { font-size: 11px; fill: var(--texto-tenue); }
 #grafica .hueco .hueco-etiqueta-fondo { fill: var(--neutro-relleno); stroke: var(--neutro-borde); stroke-width: 0.8; }

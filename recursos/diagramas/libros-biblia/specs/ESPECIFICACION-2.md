@@ -49,7 +49,12 @@ Complementa a `ESPECIFICACION.md`. Si algo choca, gana este archivo.
 
 **R2-21. Llave lejana.** Si una caja de varios renglones está lejos de la columna que tiene esos renglones, la llave queda pegada a esa columna de origen y una línea punteada sale de la punta de la llave hasta la caja.
 
-**R2-22. Mover columnas.** Se puede arrastrar el título de una tradición o de una columna de dato para cambiarla de lugar. Las tradiciones se mueven entre tradiciones y los datos entre datos. La columna Escritos siempre va primero.
+**R2-22. Mover columnas.** Las tradiciones se mueven entre tradiciones (con sus agrupaciones) y los datos entre datos (la fecha con su línea del tiempo). La columna Escritos siempre va primero.
+- Señal: al pasar el mouse por el encabezado aparece el ícono ⠿ a la izquierda del nombre y el cursor es una mano abierta. Sin el mouse encima, el ícono está oculto (en pantallas táctiles se ve tenue). Se agarra todo el encabezado menos los botones ⇅ y ⋯.
+- Al arrastrar: el cursor es una mano cerrada; una copia de toda la columna (encabezado y cajas), sobre un fondo con borde de acento y sombra, sigue al puntero de lado a lado; la original queda tenue y las líneas de liga se atenúan. Una línea vertical de acento con una flecha arriba marca dónde caerá, solo en lugares válidos. Al arrastrar una tradición, el marco de datos se atenúa.
+- Al soltar, la columna queda en su lugar con una animación corta de aparición. Esc cancela.
+- Sin arrastrar: el menú ⋯ tiene "Mover a la izquierda" y "Mover a la derecha" (deshabilitados en los extremos).
+- En pantalla táctil, arrastrar mueve la gráfica; una pulsación larga (unos 0.4 s) sobre el encabezado agarra la columna.
 
 **R2-23. Juntar los escritos de una caja.** Aunque no haya ningún orden elegido, los escritos que una tradición visible junta en una caja (por ejemplo las Odas con la Oración de Manasés en el ortodoxo griego) se ponen juntos, para que la caja no se parta sin motivo. Prioridad: primero manda el orden elegido; después, las tradiciones de izquierda a derecha. Una tradición solo puede acercar escritos que ninguna columna más a su izquierda ya acomodó; si no puede juntar su caja, la caja se parte.
 

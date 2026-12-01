@@ -40,6 +40,8 @@
   var piezasPorId = {};
   var contenido = { ancho: 1, alto: 1 };
   var ultimasCols = [];
+  var moverCancelable = null;
+  var recienMovida = null;
 
   function $(id) { return document.getElementById(id); }
   function t() { return T[estado.idioma]; }
@@ -503,7 +505,7 @@
     }
     botonMas(svg, G.margenX + 13, G.margenY + 12.5, "ordenes");
     cols.forEach(function (c) {
-      if (c.anchoEnc) el("rect", { "class": "marco-columna", x: c.x - 6, y: G.margenY - 2, width: c.anchoEnc + 12, height: alto - G.margenY - 4, rx: 10 }, svg);
+      if (c.anchoEnc) el("rect", { "data-c": "d:fecha", "class": "marco-columna", x: c.x - 6, y: G.margenY - 2, width: c.anchoEnc + 12, height: alto - G.margenY - 4, rx: 10 }, svg);
     });
     var capaSombras = el("g", { "class": "capa-sombras" }, svg);
     var capaConectores = el("g", { "class": "capa-conectores" }, svg);
@@ -525,7 +527,7 @@
         filas.forEach(function (r, i) {
           if (col.orden.de[r.id] || !marcadoPor(r, col.id)) return;
           cubre[ci][i] = true;   // el hueco cuenta como presencia: no hace falta línea que lo cruce
-          var gh = el("g", { "class": "hueco", "data-r": r.id }, capaCajas);
+          var gh = el("g", { "class": "hueco", "data-r": r.id, "data-c": col.id }, capaCajas);
           el("rect", { x: col.x, y: ys[i] + 1, width: col.ancho, height: G.fila - 2, rx: 6 }, gh);
           // El nombre a la izquierda; "no está aquí" como etiqueta aparte a la derecha.
           var etq = t().noEsta;
@@ -579,6 +581,9 @@
       });
     });
     aplicarVista();
+    if (recienMovida) {
+      Array.prototype.forEach.call(svg.querySelectorAll('[data-c="' + recienMovida + '"]'), function (n) { n.classList.add("recien-movida"); });
+    }
   }
 
   function botonMas(padre, cx, cy, que) {
@@ -610,7 +615,7 @@
   }
 
   function dibujarCaja(capa, col, p, y0, h, color, rs) {
-    var g = el("g", { "class": "caja " + (color ? "tono-color" : "tono-neutro") + (col.tipo === "base" ? " es-base" : ""), "data-p": p.id, "data-r": rs, tabindex: 0 }, capa);
+    var g = el("g", { "class": "caja " + (color ? "tono-color" : "tono-neutro") + (col.tipo === "base" ? " es-base" : ""), "data-p": p.id, "data-r": rs, "data-c": grupoCol(col), tabindex: 0 }, capa);
     var w = col.ancho;
     el("rect", { "class": "caja-fondo", x: col.x, y: y0 + 1, width: w, height: h - 2, rx: 6, fill: color || undefined, stroke: color || undefined }, g);
 
@@ -656,9 +661,21 @@
     }
   }
 
+  // Columna movible a la que pertenece un elemento: las agrupaciones van con su
+  // tradición y la línea del tiempo con la fecha.
+  function grupoCol(col) { return col.tipo === "agrup" ? col.orden.id : col.tipo === "barra" ? "d:fecha" : col.id; }
+
   function dibujarEncabezado(capa, col, nFilas) {
     var tt = t();
-    var g = el("g", { "class": "encabezado", "data-col": col.id }, capa);
+    var g = el("g", { "class": "encabezado", "data-col": col.id, "data-c": grupoCol(col) }, capa);
+    var movible = col.tipo === "orden" || col.tipo === "dato";
+    var W0 = col.anchoEnc || col.ancho;
+    if (movible) {
+      // Zona de agarre: todo el encabezado menos los botones. El ícono ⠿ aparece al pasar el mouse.
+      el("rect", { "class": "zona-agarre", x: col.x - 16, y: G.margenY - 2, width: W0 - 34, height: G.encabezado - 10, "data-mover": col.id }, g);
+      var ga = el("g", { "class": "agarre", "data-mover": col.id }, g);
+      [0, 1, 2].forEach(function (f) { [0, 1].forEach(function (c2) { el("circle", { cx: col.x - 10 + c2 * 4.5, cy: G.margenY + 7 + f * 5, r: 1.3 }, ga); }); });
+    }
     var titulo, sub, acciones = col.tipo !== "agrup" && col.tipo !== "barra";
     if (col.tipo === "base") { titulo = tt.libros; sub = tt.librosSub(nFilas); }
     else if (col.tipo === "orden") {
@@ -743,7 +760,7 @@
     var x0 = xAnio(col, 0), x100 = xAnio(col, 100);
     filas.forEach(function (r, i) {
       var y = ys[i] + G.fila / 2;
-      var g = el("g", { "class": "barra", "data-r": r.id }, capa);
+      var g = el("g", { "class": "barra", "data-r": r.id, "data-c": "d:fecha" }, capa);
       el("line", { "class": "barra-guia", x1: col.x, x2: col.x + col.ancho, y1: y, y2: y }, g);
       el("line", { "class": "barra-cero", x1: x0, x2: x0, y1: ys[i] + 3, y2: ys[i] + G.fila - 3 }, g);
       el("line", { "class": "barra-cero tenue", x1: x100, x2: x100, y1: ys[i] + 3, y2: ys[i] + G.fila - 3 }, g);
@@ -840,13 +857,57 @@
     }, { passive: false });
     var mover = null;
     function xSvg(clientX) { return vista.x + (clientX - medidas().izq) / vista.s; }
+    function empezarMover(m) {
+      m.movido = true;
+      try { svg.setPointerCapture(m.pid); } catch (err) { /* sin captura */ }
+      svg.classList.add("moviendo-columna");
+      if (!esDato(m.id)) svg.classList.add("moviendo-tradicion");
+      ocultarDetalle(); quitarResaltado(); cerrarMenus();
+      // Fantasma: copia de toda la columna (encabezado y cajas) que sigue al puntero.
+      m.fantasma = el("g", { "class": "fantasma-columna" }, svg);
+      Array.prototype.forEach.call(svg.querySelectorAll('[data-c="' + m.id + '"]'), function (n) {
+        m.fantasma.appendChild(n.cloneNode(true));
+        n.classList.add("origen-movido");
+      });
+      try {
+        var bb = m.fantasma.getBBox();
+        var fondo = el("rect", { "class": "fantasma-fondo", x: bb.x - 8, y: bb.y - 6, width: bb.width + 16, height: bb.height + 12, rx: 12 });
+        m.fantasma.insertBefore(fondo, m.fantasma.firstChild);
+      } catch (err) { /* sin medidas */ }
+      m.linea = el("g", { "class": "linea-insercion" }, svg);
+    }
+    function cancelarMover() {
+      if (!mover) return;
+      if (mover.fantasma) mover.fantasma.remove();
+      if (mover.linea) mover.linea.remove();
+      Array.prototype.forEach.call(svg.querySelectorAll(".origen-movido"), function (n) { n.classList.remove("origen-movido"); });
+      svg.classList.remove("moviendo-columna", "moviendo-tradicion");
+      clearTimeout(mover.reloj);
+      mover = null;
+    }
+    moverCancelable = cancelarMover;
+    function pintarInsercion(m, x) {
+      var dest = destinoColumna(m.id, x);
+      while (m.linea.firstChild) m.linea.removeChild(m.linea.firstChild);
+      el("line", { x1: dest.x, x2: dest.x, y1: G.margenY - 4, y2: contenido.alto - G.margenY }, m.linea);
+      el("path", { d: "M" + (dest.x - 6) + "," + (G.margenY - 10) + " l6,7 l6,-7 z" }, m.linea);
+    }
     svg.addEventListener("pointerdown", function (e) {
       if (e.pointerType === "mouse" && e.button !== 0) return;
       svg.ignorarClic = false;
       var tit = e.target.closest && e.target.closest("[data-mover]");
       if (tit && !Object.keys(punteros).length) {
-        mover = { id: tit.getAttribute("data-mover"), x0: e.clientX, g: tit.closest(".encabezado"), movido: false, pid: e.pointerId };
-        return;
+        var m = { id: tit.getAttribute("data-mover"), x0: e.clientX, y0: e.clientY, movido: false, pid: e.pointerId };
+        if (e.pointerType === "mouse" || e.pointerType === "pen") { mover = m; return; }
+        // En pantalla táctil, arrastrar mueve la gráfica; una pulsación larga agarra la columna.
+        m.espera = true;
+        m.reloj = setTimeout(function () {
+          if (mover !== m || (arrastre && arrastre.movido)) return;
+          m.espera = false; arrastre = null; delete punteros[m.pid];
+          empezarMover(m); pintarInsercion(m, xSvg(m.x0));
+          if (navigator.vibrate) navigator.vibrate(15);
+        }, 380);
+        mover = m;
       }
       punteros[e.pointerId] = { id: e.pointerId, x: e.clientX, y: e.clientY };
       if (cuantos() === 1) iniciarArrastre(punteros[e.pointerId]);
@@ -854,15 +915,17 @@
     });
     svg.addEventListener("pointermove", function (e) {
       if (mover && e.pointerId === mover.pid) {
-        var dx = (e.clientX - mover.x0) / vista.s;
-        if (!mover.movido && Math.abs(e.clientX - mover.x0) > 5) {
-          mover.movido = true;
-          try { svg.setPointerCapture(e.pointerId); } catch (err) { /* sin captura */ }
-          svg.classList.add("moviendo-columna"); mover.g.classList.add("en-movimiento");
-          ocultarDetalle(); quitarResaltado(); cerrarMenus();
+        if (mover.espera) {
+          if (Math.hypot(e.clientX - mover.x0, e.clientY - mover.y0) > 8) { clearTimeout(mover.reloj); mover = null; }
+        } else {
+          var dx = (e.clientX - mover.x0) / vista.s;
+          if (!mover.movido && Math.abs(e.clientX - mover.x0) > 5) empezarMover(mover);
+          if (mover.movido) {
+            mover.fantasma.setAttribute("transform", "translate(" + dx + ",0)");
+            pintarInsercion(mover, xSvg(e.clientX));
+          }
+          return;
         }
-        if (mover.movido) mover.g.setAttribute("transform", "translate(" + dx + ",0)");
-        return;
       }
       var p = punteros[e.pointerId];
       if (!p) return;
@@ -892,12 +955,13 @@
       }
     });
     function soltar(e) {
-      if (mover && e.pointerId === mover.pid) {
-        var m = mover; mover = null;
-        svg.classList.remove("moviendo-columna");
-        if (m.movido) { svg.ignorarClic = true; moverColumna(m.id, xSvg(e.clientX)); }
+      if (mover && e.pointerId === mover.pid && !mover.espera) {
+        var m = mover, x = xSvg(e.clientX);
+        cancelarMover();
+        if (m.movido) { svg.ignorarClic = true; moverColumna(m.id, x); }
         return;
       }
+      if (mover && e.pointerId === mover.pid) { clearTimeout(mover.reloj); mover = null; }
       if (!punteros[e.pointerId]) return;
       delete punteros[e.pointerId];
       if (cuantos() < 2) pellizco = null;
@@ -1091,6 +1155,7 @@
     });
     svg.addEventListener("focusout", function () { if (!fijado) { quitarResaltado(); ocultarDetalle(); } });
     document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && moverCancelable) moverCancelable();
       if (e.key === "Escape") { fijado = null; quitarResaltado(); ocultarDetalle(); cerrarMenus(); }
     });
     document.addEventListener("click", function (e) {
@@ -1141,17 +1206,47 @@
 
 
   // Suelta una columna en la posición x: queda entre las de su mismo tipo (tradición o dato).
-  function moverColumna(id, x) {
-    var dato = esDato(id);
-    var mismas = ultimasCols.filter(function (c) { return (dato ? c.tipo === "dato" : c.tipo === "orden") && c.id !== id; });
-    var antes = null;
-    for (var i = 0; i < mismas.length; i++) {
-      if (x < mismas[i].x + mismas[i].ancho / 2) { antes = mismas[i].id; break; }
+  // Bloques movibles (tradición con sus agrupaciones, o dato con su línea del tiempo)
+  // del mismo tipo que id, con su borde izquierdo y derecho.
+  function bloques(id) {
+    var dato = esDato(id), res = [], porId = {};
+    ultimasCols.forEach(function (c) {
+      var gid = grupoCol(c);
+      if (c.tipo === "base" || c.tipo === "stub" || esDato(gid) !== dato) return;
+      if (!porId[gid]) { porId[gid] = { id: gid, x0: c.x, x1: c.x + c.ancho }; res.push(porId[gid]); }
+      else porId[gid].x1 = c.x + c.ancho;
+    });
+    return res;
+  }
+  // Dónde cae una columna soltada en x: antes de qué bloque y en qué x se dibuja la línea.
+  function destinoColumna(id, x) {
+    var bs = bloques(id).filter(function (b) { return b.id !== id; });
+    for (var i = 0; i < bs.length; i++) {
+      if (x < (bs[i].x0 + bs[i].x1) / 2) return { antes: bs[i].id, x: bs[i].x0 - G.sep / 2 };
     }
+    var ult = bs[bs.length - 1];
+    return { antes: null, x: ult ? ult.x1 + G.sep / 2 : x };
+  }
+  function moverColumna(id, x) { colocarColumna(id, destinoColumna(id, x).antes); }
+  function colocarColumna(id, antes) {
+    var mismas = estado.visibles.filter(function (v) { return v !== id && esDato(v) === esDato(id) && v !== "base"; });
     estado.visibles = estado.visibles.filter(function (v) { return v !== id; });
     var k = antes ? estado.visibles.indexOf(antes) : -1;
-    if (k >= 0) estado.visibles.splice(k, 0, id); else estado.visibles.push(id);
+    if (k >= 0) estado.visibles.splice(k, 0, id);
+    else {
+      var ult = mismas.length ? estado.visibles.indexOf(mismas[mismas.length - 1]) : -1;
+      estado.visibles.splice(ult + 1, 0, id);
+    }
+    recienMovida = id;
     redibujar();
+    recienMovida = null;
+  }
+  // Mover con el menú: un lugar a la izquierda o a la derecha entre las de su tipo.
+  function moverUnLugar(id, paso) {
+    var bs = bloques(id).map(function (b) { return b.id; });
+    var i = bs.indexOf(id), j = i + paso;
+    if (i < 0 || j < 0 || j >= bs.length) return;
+    colocarColumna(id, paso < 0 ? bs[j] : (bs[j + 1] || null));
   }
 
   function redibujar() {
@@ -1232,6 +1327,11 @@
         estado.agrup[colId] = !estado.agrup[colId];
         guardarVista(); cerrarMenus(); dibujar();
       }, !O[colId].niveles.length);
+    }
+    if (O[colId] || esDato(colId)) {
+      var bs = bloques(colId).map(function (b) { return b.id; }), pos = bs.indexOf(colId);
+      opcion(menu, tt.menuMoverIzq, null, function () { cerrarMenus(); moverUnLugar(colId, -1); }, pos <= 0);
+      opcion(menu, tt.menuMoverDer, null, function () { cerrarMenus(); moverUnLugar(colId, 1); }, pos < 0 || pos >= bs.length - 1);
     }
     {
       opcion(menu, tt.menuOcultarColumna, null, function () {
@@ -1488,7 +1588,7 @@
     var copia = $("grafica").cloneNode(true);
     copia.classList.remove("enfocando");
     Array.prototype.forEach.call(copia.querySelectorAll(".activo"), function (e) { e.classList.remove("activo"); });
-    Array.prototype.forEach.call(copia.querySelectorAll(".accion"), function (e) { e.parentNode.removeChild(e); });
+    Array.prototype.forEach.call(copia.querySelectorAll(".accion, .agarre, .zona-agarre, .fantasma-columna, .linea-insercion"), function (e) { e.parentNode.removeChild(e); });
     var w = contenido.ancho, h = contenido.alto;
     copia.setAttribute("viewBox", "0 0 " + w + " " + h);
     copia.setAttribute("xmlns", SVG_NS);
