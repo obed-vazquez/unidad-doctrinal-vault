@@ -62,3 +62,5 @@ Complementa a `ESPECIFICACION.md`. Si algo choca, gana este archivo.
 **R2-26. Nombres masoréticos.** "Hebreo impreso" se llama "Masorético impreso" y "Hebreo tiberiano" se llama "Masorético tiberiano (códices)". Su descripción aclara que ambos son el texto masorético: uno en el orden de las Biblias hebreas impresas y el otro en el de los códices de los masoretas de Tiberíades.
 
 **R2-27. Las agrupaciones mandan cuando no hay orden.** Si no hay ninguna columna ordenando ni agrupando, la primera tradición (de izquierda a derecha) que tiene activadas sus agrupaciones mayores ordena los renglones en silencio, para que sus grupos (Torá, Profetas, Escritos…) queden enteros. Los escritos que esa tradición no tiene van al final. El botón ⇅ no se marca, porque el usuario no eligió ese orden.
+
+**R2-28. Solo los escritos de las tradiciones visibles.** Si la columna Escritos está oculta, solo hay renglones para los escritos que tiene al menos una tradición visible; los datos de cada escrito (autor, idioma, fecha) se listan solo para esos. Con la columna Escritos visible se ven todos los escritos.
