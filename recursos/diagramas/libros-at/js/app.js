@@ -22,7 +22,7 @@
     // más cercano: 1 = mismo grupo hebreo, 2 = mismo libro de Josefo,
     // 3 = misma categoría, 4 = categorías distintas.
     espacio: { 1: 2, 2: 6, 3: 10, 4: 24 },
-    anchos: [138, 150, 158, 156, 116],
+    anchos: [138, 168, 158, 156, 116],
     separacion: 42,
     relleno: 8,
     radio: 5,
@@ -142,6 +142,15 @@
           " ≠ " + e.josefo + "/" + e.libros);
       }
     });
+    // Cada caja hebrea debe tener su posición en el Tanaj, sin repetirse.
+    var vistas = {};
+    m.capas[1].forEach(function (n) {
+      var tj = tanajDe(n);
+      if (!tj) { errores.push("sin posición en el Tanaj: " + nombrePlanoEs(n)); return; }
+      var clave = tj[0] + tj[1];
+      if (vistas[clave]) errores.push("posición repetida en el Tanaj: " + clave);
+      vistas[clave] = true;
+    });
     // Cada caja debe sumar exactamente los libros de sus hijos.
     for (var c = 1; c < 5; c++) {
       m.capas[c].forEach(function (n) {
@@ -167,6 +176,12 @@
   }
 
   function nombrePlano(n) { return lineasDe(n).join(" "); }
+
+  function nombrePlanoEs(n) {
+    var actual = n;
+    while (!actual.datos.es && actual.capa > 0) actual = actual.hijos[0];
+    return actual.datos.es;
+  }
 
   // ---------- dibujo ----------
 
@@ -285,6 +300,26 @@
       "dominant-baseline": "central"
     }, g);
     cuenta.textContent = String(n.hojas.length);
+
+    var tj = tanajDe(n);
+    if (tj) {
+      var etiqueta = el("text", {
+        x: x + w - G.relleno - 22,
+        y: cy,
+        "class": "etiqueta-tanaj",
+        "text-anchor": "end",
+        "dominant-baseline": "central"
+      }, g);
+      etiqueta.textContent = T[estado.idioma].tanajSecciones[tj[0]][0] + tj[1];
+    }
+  }
+
+  // Sección y posición en el Tanaj; solo para las cajas de la capa hebrea.
+  function tanajDe(n) {
+    if (n.capa !== 1) return null;
+    var actual = n;
+    while (!actual.datos.es && actual.capa > 0) actual = actual.hijos[0];
+    return D.tanaj[actual.datos.es] || null;
   }
 
   function dibujarConector(padre, n) {
@@ -329,7 +364,10 @@
       var nombre = g.querySelector(".caja-nombre");
       var cuenta = g.querySelector(".caja-cuenta");
       if (!nombre.getBBox) return;
-      var disponible = G.anchos[n.capa] - 2 * G.relleno - cuenta.getBBox().width - 6;
+      var etiqueta = g.querySelector(".etiqueta-tanaj");
+      var disponible = etiqueta
+        ? etiqueta.getBBox().x - (colX(n.capa) + G.relleno) - 6
+        : G.anchos[n.capa] - 2 * G.relleno - cuenta.getBBox().width - 6;
       var actual = nombre.getBBox().width;
       if (actual > disponible && actual > 0) {
         var escala = disponible / actual;
@@ -572,6 +610,13 @@
       lista.textContent = n.hojas.map(function (h) { return h.datos[estado.idioma]; }).join(", ");
       det.appendChild(lista);
     }
+    var tj = tanajDe(n);
+    if (tj) {
+      var lt = document.createElement("span");
+      lt.className = "detalle-capa";
+      lt.textContent = t.tanajDetalle(t.tanajSecciones[tj[0]][1], tj[1]);
+      det.appendChild(lt);
+    }
     var nota = notaDe(n);
     if (nota) {
       var pn = document.createElement("span");
@@ -687,6 +732,7 @@
     $("ley-grupos").textContent = t.leyenda.grupos;
     $("ley-total").textContent = t.leyenda.total;
     $("ley-neutro").textContent = t.leyenda.neutro;
+    $("ley-tanaj").textContent = t.leyenda.tanaj;
     $("comprobacion-titulo").textContent = t.comprobacionTitulo;
     $("comprobacion").textContent = t.comprobacion;
     $("nota-titulo").textContent = t.notaTitulo;

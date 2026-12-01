@@ -104,6 +104,18 @@
 
     total: { color: "hsl(215, 9%, 56%)" },
 
+    // Sección y posición de cada libro hebreo en el Tanaj, según el orden de
+    // las Biblias hebreas impresas: Torá (1–5), Profetas (1–8), Escritos (1–11).
+    // Clave: nombre en español de la caja de la capa hebrea.
+    tanaj: {
+      "Génesis": ["T", 1], "Éxodo": ["T", 2], "Levítico": ["T", 3], "Números": ["T", 4], "Deuteronomio": ["T", 5],
+      "Josué": ["P", 1], "Jueces": ["P", 2], "Samuel": ["P", 3], "Reyes": ["P", 4],
+      "Isaías": ["P", 5], "Jeremías": ["P", 6], "Ezequiel": ["P", 7], "Los Doce": ["P", 8],
+      "Salmos": ["E", 1], "Proverbios": ["E", 2], "Job": ["E", 3], "Cantares": ["E", 4],
+      "Rut": ["E", 5], "Lamentaciones": ["E", 6], "Eclesiastés": ["E", 7], "Ester": ["E", 8],
+      "Daniel": ["E", 9], "Esdras + Nehemías": ["E", 10], "Crónicas": ["E", 11]
+    },
+
     // Cantidad de cajas que debe tener cada capa, de izquierda a derecha.
     esperadoPorCapa: [39, 24, 22, 3, 1]
   };

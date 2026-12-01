@@ -279,6 +279,7 @@ button { font-family: inherit; cursor: pointer; }
   border: 1px solid;
   opacity: 0.85;
 }
+.muestra-tanaj { font-size: 0.72rem; font-weight: 600; color: var(--texto-tenue); letter-spacing: 0.03em; }
 .muestra-neutra { background: var(--neutro-relleno); border-color: var(--neutro-borde); opacity: 1; }
 
 /* ---------- detalle al pasar el cursor ---------- */

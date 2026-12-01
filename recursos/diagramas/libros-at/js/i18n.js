@@ -20,6 +20,8 @@
       ],
 
       deJosefo: function (n) { return n + " de Josefo"; },
+      tanajSecciones: { T: ["T", "Torá"], P: ["P", "Profetas"], E: ["E", "Escritos"] },
+      tanajDetalle: function (seccion, pos) { return "Tanaj: " + seccion + ", n.º " + pos; },
       libros: function (n) { return n === 1 ? "1 libro" : n + " libros"; },
       total: "Total",
 
@@ -30,7 +32,8 @@
         josefo: "Rosas: se juntan en la capa de Josefo",
         grupos: "Verde, morado y coral: los 3 grupos",
         total: "Gris: total",
-        neutro: "Gris neutro: libro que pasa sin juntarse"
+        neutro: "Gris neutro: libro que pasa sin juntarse",
+        tanaj: "Posición en el Tanaj: T = Torá, P = Profetas, E = Escritos"
       },
 
       comprobacionTitulo: "Comprobación",
@@ -39,7 +42,7 @@
       notaTitulo: "Nota",
       nota: [
         "Josefo solo da los totales 5 / 13 / 4 (Contra Apión 1.8, §§ 38–41). Qué libro va en cada grupo es la reconstrucción más aceptada entre los estudiosos; existen variantes menores.",
-        "La columna «24 · hebrea» sigue el orden de Josefo, no el del Tanaj (Torá, Profetas, Escritos)."
+        "La columna «24 · hebrea» sigue el orden de Josefo, no el del Tanaj. La etiqueta de cada caja (por ejemplo, P3) indica su sección y posición en el Tanaj, según el orden de las Biblias hebreas impresas; el Talmud (Bava Batra 14b) da un orden algo distinto."
       ],
 
       descargarSvg: "SVG",
@@ -76,6 +79,8 @@
       ],
 
       deJosefo: function (n) { return n + " of Josephus"; },
+      tanajSecciones: { T: ["T", "Torah"], P: ["P", "Prophets"], E: ["W", "Writings"] },
+      tanajDetalle: function (seccion, pos) { return "Tanakh: " + seccion + ", no. " + pos; },
       libros: function (n) { return n === 1 ? "1 book" : n + " books"; },
       total: "Total",
 
@@ -86,7 +91,8 @@
         josefo: "Pinks: joined in the Josephus layer",
         grupos: "Green, purple and coral: the 3 groups",
         total: "Gray: total",
-        neutro: "Neutral gray: book that passes through unjoined"
+        neutro: "Neutral gray: book that passes through unjoined",
+        tanaj: "Position in the Tanakh: T = Torah, P = Prophets, W = Writings"
       },
 
       comprobacionTitulo: "Check",
@@ -95,7 +101,7 @@
       notaTitulo: "Note",
       nota: [
         "Josephus only gives the totals 5 / 13 / 4 (Against Apion 1.8, §§ 38–41). Which book goes in each group is the reconstruction most widely accepted among scholars; minor variants exist.",
-        "The “24 · Hebrew” column follows Josephus’s order, not that of the Tanakh (Torah, Prophets, Writings)."
+        "The “24 · Hebrew” column follows Josephus’s order, not that of the Tanakh. Each box’s tag (e.g. P3) gives its section and position in the Tanakh, following printed Hebrew Bibles; the Talmud (Bava Batra 14b) gives a slightly different order."
       ],
 
       descargarSvg: "SVG",
