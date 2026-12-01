@@ -12,7 +12,7 @@
   var SVG_NS = "http://www.w3.org/2000/svg";
   var LS_TEMA = "librosBiblia.tema.v1";
   var LS_IDIOMA = "librosBiblia.idioma.v1";
-  var LS_VISTA = "librosBiblia.columnas.v5";
+  var LS_VISTA = "librosBiblia.columnas.v6";
 
   var G = {
     margenX: 24, margenY: 34,
@@ -34,7 +34,7 @@
   var O = {}; ORD.forEach(function (o, i) { o.i = i; O[o.id] = o; o.hue = PALETA[i % PALETA.length]; prepararOrden(o); });
 
   // De inicio solo se ven los órdenes más usados; los demás se activan en "Columnas".
-  var DEFECTO = { orden: [{ c: "o66", dir: 1 }], agruparPor: null, ocultarPor: "o66", visibles: ["o66", "catolico", "ortGriego", "hebImp", "d:autor", "d:idioma", "d:fecha"], agrup: { o66: true } };
+  var DEFECTO = { orden: [{ c: "o66", dir: 1 }], agruparPor: null, ocultarPor: null, visibles: ["o66", "catolico", "hebImp", "d:autor", "d:idioma", "d:fecha"], agrup: { o66: true } };
   var estado = { tema: "oscuro", idioma: "es", orden: [], agruparPor: null, ocultarPor: "o66", visibles: [], agrup: {} };
   var fijado = null;
   var piezasPorId = {};
@@ -252,42 +252,46 @@
       }
       return a.i - b.i;
     });
-    lista = acomodarSueltos(lista, claves[0] ? claves[0].c : null);
+    lista = juntarCajas(lista, claves[0] ? claves[0].c : null);
     if (estado.ocultarPor && O[estado.ocultarPor]) {
       var h = O[estado.ocultarPor];
       lista = lista.filter(function (r) { return !!h.de[r.id]; });
     }
     return lista;
   }
-  // Si la primera columna de orden es una tradición, los escritos que ella no tiene
-  // pero que otra columna visible junta en la misma caja con uno que sí tiene
-  // (Susana con Daniel, las adiciones con Ester) se ponen justo después de ese libro,
-  // para que la caja no se parta. Los demás van al final.
+  // Junta los escritos de una misma caja para que no se parta. Un escrito es "fijo"
+  // si la primera columna de orden le da un lugar (por ejemplo, Daniel en las Biblias
+  // de 66 libros); los demás son "libres". Recorriendo las tradiciones visibles de
+  // izquierda a derecha, cada caja de varios escritos acerca sus escritos libres al
+  // último de sus escritos ya acomodados (Susana, Bel y Azarías tras Daniel; la
+  // Oración de Manasés junto a las Odas). Los libres que nada acerca quedan donde estaban.
   var colgados = {};
-  function acomodarSueltos(lista, primera) {
+  function juntarCajas(lista, primera) {
     colgados = {};
-    if (!primera || !O[primera]) return lista;
-    var o = O[primera];
-    var otras = estado.visibles.filter(function (id) { return O[id] && id !== primera; });
-    var res = lista.filter(function (r) { return o.pos[r.id] !== undefined; });
-    var resto = [];
-    lista.forEach(function (r) {
-      if (o.pos[r.id] !== undefined) return;
-      var ancla = -1;
-      for (var k = 0; k < otras.length && ancla < 0; k++) {
-        var c = O[otras[k]].de[r.id];
-        if (!c) continue;
-        c.r.forEach(function (id) {
-          var i = -1;
-          for (var q = 0; q < res.length; q++) if (res[q].id === id) { i = q; break; }
-          if (i >= 0 && (o.pos[id] !== undefined || colgados[id])) ancla = Math.max(ancla, i);
+    var puesto = {};
+    lista.forEach(function (r) { if (primera && clave(primera, r) !== null) puesto[r.id] = true; });
+    var res = lista.slice();
+    function lugar(id) { for (var q = 0; q < res.length; q++) if (res[q].id === id) return q; return -1; }
+    ordenesVisibles().forEach(function (oid) {
+      O[oid].cajasN.forEach(function (c) {
+        if (c.r.length < 2) return;
+        var miembros = c.r.filter(function (id) { return lugar(id) >= 0; });
+        if (miembros.length < 2) return;
+        var fijos = miembros.filter(function (id) { return puesto[id]; });
+        var ancla = fijos.length ? Math.max.apply(null, fijos.map(lugar)) : Math.min.apply(null, miembros.map(lugar));
+        puesto[res[ancla].id] = true;
+        miembros.forEach(function (id) {
+          if (puesto[id]) return;
+          var r = res.splice(lugar(id), 1)[0];
+          ancla = Math.max.apply(null, miembros.filter(function (m) { return puesto[m]; }).map(lugar));
+          res.splice(ancla + 1, 0, r);
+          puesto[id] = true; colgados[id] = true;
         });
-      }
-      if (ancla >= 0) { res.splice(ancla + 1, 0, r); colgados[r.id] = true; }
-      else resto.push(r);
+      });
     });
-    return res.concat(resto);
+    return res;
   }
+  function ordenesVisibles() { return estado.visibles.filter(function (id) { return O[id]; }); }
   function primeraClave() { var c = clavesOrden()[0]; return c ? c.c : null; }
 
   // Espacio antes de cada fila según la estructura de la primera columna de orden.
@@ -323,8 +327,13 @@
         cols.push({ id: id, tipo: "dato", dato: d, ancho: d === "fecha" ? G.ancho.fecha : G.ancho.dato });
         if (d === "fecha") cols.push({ id: "barra", tipo: "barra", ancho: G.ancho.barra });
       } else if (O[id]) {
+        var esPrimera = id === ids[0];
+        if (esPrimera && estado.agrup[id]) {
+          // La primera tradición lleva sus agrupaciones mayores a su izquierda: de la más gruesa a la más fina.
+          for (var m = 0; m < O[id].niveles.length; m++) cols.push({ id: id + "#" + m, tipo: "agrup", orden: O[id], nivel: m, ancho: G.ancho.agrup, izq: true });
+        }
         cols.push({ id: id, tipo: "orden", orden: O[id], ancho: G.ancho.orden });
-        if (estado.agrup[id]) {
+        if (!esPrimera && estado.agrup[id]) {
           for (var n = O[id].niveles.length - 1; n >= 0; n--) {
             cols.push({ id: id + "#" + n, tipo: "agrup", orden: O[id], nivel: n, ancho: G.ancho.agrup });
           }
@@ -363,7 +372,7 @@
       if (!idx.length) return;
       var tramos = [[idx[0], idx[0]]];
       for (var q = 1; q < idx.length; q++) {
-        if (idx[q] === tramos[tramos.length - 1][1] + 1) tramos[tramos.length - 1][1] = idx[q];
+        if (idx[q] === tramos[tramos.length - 1][1] + 1 || (col.tipo === "agrup" && soloAjenos(col.orden, tramos[tramos.length - 1][1] + 1, idx[q]))) tramos[tramos.length - 1][1] = idx[q];
         else tramos.push([idx[q], idx[q]]);
       }
       tramos.forEach(function (tr, ti) {
@@ -371,6 +380,14 @@
       });
     });
     return piezas;
+  }
+
+  // ¿Las filas entre a y b (sin incluir b) son todas escritos que esta tradición no tiene?
+  // Entonces una agrupación no se parte por ellas (por ejemplo, las adiciones a Daniel).
+  var filasActuales = [];
+  function soloAjenos(o, a, b) {
+    for (var i = a; i < b; i++) if (!filasActuales[i] || o.de[filasActuales[i].id]) return false;
+    return true;
   }
 
   // ---------- color ----------
@@ -420,6 +437,7 @@
     piezasPorId = {};
 
     var filas = filasVisibles();
+    filasActuales = filas;
     var filaDe = {};
     filas.forEach(function (r, i) { filaDe[r.id] = i; });
     var esp = espacios(filas);
@@ -470,6 +488,16 @@
       dibujarEncabezado(capaEnc, col, filas.length);
       if (col.tipo === "barra") { dibujarBarras(capaCajas, col, filas, ys); return; }
       var piezas = cajasDe(col, filaDe);
+      if (col.tipo === "orden" && col.id === primeraClave()) {
+        // Hueco: escrito que esta tradición no tiene, acomodado junto a su caja en otra columna.
+        filas.forEach(function (r, i) {
+          if (col.orden.de[r.id] || !colgados[r.id]) return;
+          var gh = el("g", { "class": "hueco", "data-r": r.id }, capaCajas);
+          el("rect", { x: col.x, y: ys[i] + 1, width: col.ancho, height: G.fila - 2, rx: 6 }, gh);
+          var th = el("text", { x: col.x + 10, y: ys[i] + G.fila / 2 + 4 }, gh);
+          th.textContent = recortar(t().noEsta(nombreR(r)), 11, 400, col.ancho - 16);
+        });
+      }
       var elegida = col.id === primeraClave() && col.tipo !== "agrup";
       piezas.forEach(function (p) {
         for (var q = p.f0; q <= p.f1; q++) cubre[ci][q] = true;
@@ -486,7 +514,12 @@
         // Conector: busca hacia la izquierda la columna más cercana que tenga este renglón.
         // Si es la de al lado, un renglón suelto no lleva línea (ya se ve la liga) y
         // una caja de varios lleva su llave. Si está lejos, una línea punteada la une.
-        if (ci > 0 && col.tipo !== "barra") {
+        if (col.izq && p.f1 > p.f0 && cols[ci + 1]) {
+          // Agrupación a la izquierda: la llave abre hacia la derecha, hacia lo que agrupa.
+          var gI = el("g", { "class": "conector", "data-r": rs }, capaConectores);
+          dibujarLlaveIzq(gI, col.x + col.ancho + 4, cols[ci + 1].x - 4, y0 + 2, y0 + h - 2, color || "var(--linea)");
+        }
+        if (ci > 0 && col.tipo !== "barra" && !cols[ci - 1].izq) {
           var j = ci - 1;
           while (j > 0 && (cols[j].tipo === "barra" || cols[j].tipo === "stub" || !cubre[j][p.f0])) j--;
           var src = cols[j], junto = j === ci - 1 || (j === ci - 2 && cols[ci - 1].tipo === "barra");
@@ -525,6 +558,16 @@
       " L" + xm + "," + (y1 - r) + " Q" + xm + "," + y1 + " " + xa + "," + y1;
     el("path", { "class": "llave", d: d, stroke: color }, g);
     el("line", { "class": "linea-paso", x1: xm + 6, x2: xb, y1: ym, y2: ym }, g);
+  }
+
+  function dibujarLlaveIzq(g, xa, xb, y0, y1, color) {
+    var xm = (xa + xb) / 2 + 2, r = Math.min(6, (y1 - y0) / 4), ym = (y0 + y1) / 2;
+    var d = "M" + xb + "," + y0 + " Q" + xm + "," + y0 + " " + xm + "," + (y0 + r) +
+      " L" + xm + "," + (ym - r) + " Q" + xm + "," + ym + " " + (xm - 6) + "," + ym +
+      " Q" + xm + "," + ym + " " + xm + "," + (ym + r) +
+      " L" + xm + "," + (y1 - r) + " Q" + xm + "," + y1 + " " + xb + "," + y1;
+    el("path", { "class": "llave", d: d, stroke: color }, g);
+    el("line", { "class": "linea-paso", x1: xa, x2: xm - 6, y1: ym, y2: ym }, g);
   }
 
   function dibujarCaja(capa, col, p, y0, h, color, rs) {

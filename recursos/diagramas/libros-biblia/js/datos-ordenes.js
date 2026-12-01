@@ -52,9 +52,9 @@
     // ---------------------------------------------------------------
     {
       id: "hebImp", tipo: "AT",
-      nombre: ["Hebreo impreso", "Printed Hebrew"],
-      desc: ["Torá, Profetas y Escritos; los Escritos abren con Salmos. Samuel, Reyes, Crónicas, Esdras y Nehemías y Los Doce cuentan como un libro cada uno.",
-             "Torah, Prophets and Writings; the Writings open with Psalms. Samuel, Kings, Chronicles, Ezra–Nehemiah and the Twelve count as one book each."],
+      nombre: ["Masorético impreso", "Printed Masoretic"],
+      desc: ["Texto masorético en el orden de las Biblias hebreas impresas. Torá, Profetas y Escritos; los Escritos abren con Salmos. Samuel, Reyes, Crónicas, Esdras y Nehemías y Los Doce cuentan como un libro cada uno.",
+             "Masoretic text in the order of printed Hebrew Bibles. Torah, Prophets and Writings; the Writings open with Psalms. Samuel, Kings, Chronicles, Ezra–Nehemiah and the Twelve count as one book each."],
       grupos: [["Biblias hebreas impresas desde la Biblia rabínica de Bomberg (1524–25)", "Printed Hebrew Bibles since the Bomberg Rabbinic Bible (1524–25)"], ["Casi todos los Tanaj judíos actuales", "Almost every Jewish Tanakh today"]],
       cajas: TORA.concat(["jos", "jue", samuel, reyes, "isa", "jer", "eze", doceCaja, "sal", "pro", "job", "can", "rut", "lam", "ecl", "est", "dan", esdNeh, cronicas]),
       agrup: [
@@ -65,8 +65,8 @@
     },
     {
       id: "hebTib", tipo: "AT",
-      nombre: ["Hebreo tiberiano", "Tiberian Hebrew"],
-      desc: ["Como el impreso, pero los Escritos abren con Crónicas.", "Like the printed order, but the Writings open with Chronicles."],
+      nombre: ["Masorético tiberiano (códices)", "Tiberian Masoretic (codices)"],
+      desc: ["Texto masorético en el orden de los códices de los masoretas de Tiberíades: como el impreso, pero los Escritos abren con Crónicas.", "Masoretic text in the order of the codices of the Tiberian Masoretes: like the printed order, but the Writings open with Chronicles."],
       grupos: [["Códice de Alepo", "Aleppo Codex"], ["Códice de Leningrado", "Leningrad Codex"], ["Ediciones críticas basadas en ellos (BHS)", "Critical editions based on them (BHS)"]],
       cajas: TORA.concat(["jos", "jue", samuel, reyes, "isa", "jer", "eze", doceCaja, cronicas, "sal", "job", "pro", "rut", "can", "ecl", "lam", "est", "dan", esdNeh]),
       agrup: [{ nivel: ["Sección", "Section"], grupos: [g("Torá", "Torah", 5), g("Profetas", "Prophets", 8), g("Escritos", "Writings", 11)] }],

@@ -23,7 +23,7 @@ Complementa a `ESPECIFICACION.md`. Si algo choca, gana este archivo.
 
 **R2-8. Las columnas de dato van hasta la derecha.** Autor, idioma y fecha (y cualquier otra de dato) se dibujan después de todos los órdenes. La barra de la línea del tiempo va junto a la fecha.
 
-**R2-9. Columnas visibles de inicio.** De inicio solo se ven los órdenes más usados: Biblias de 66 libros, católico moderno, ortodoxo griego y hebreo impreso, más autor, idioma y fecha. Los demás órdenes existen y se activan desde el botón "Columnas".
+**R2-9. Columnas visibles de inicio.** De inicio solo se ven los órdenes más usados: Biblias de 66 libros, católico moderno, ortodoxo griego y hebreo impreso, más autor, idioma y fecha. La columna "Escritos" (todos los escritos) existe y se puede ocultar, pero de inicio está oculta para no confundir. Los demás órdenes existen y se activan desde el botón "Columnas".
 
 **R2-10. Número de libros por caja.** El número a la derecha de una caja solo aparece si la caja junta dos o más libros.
 
@@ -31,7 +31,7 @@ Complementa a `ESPECIFICACION.md`. Si algo choca, gana este archivo.
 
 **R2-12. Arrastre libre.** Se puede arrastrar la gráfica en cualquier dirección (izquierda, derecha, arriba y abajo) aunque ya no haya contenido de ese lado. Solo se evita perderla del todo: siempre queda a la vista al menos un décimo de pantalla de contenido.
 
-**R2-13. Lista de columnas ocultas.** El botón "Columnas" de la barra dice cuántas columnas están ocultas ("Columnas · 22 ocultas"). Al abrirlo muestra una lista vertical con dos secciones: primero las ocultas (clic para mostrar) y luego las visibles (clic para ocultar). Cada orden muestra cuántas cajas tiene. Las columnas de dato se distinguen por su color. Así se puede dejar una sola tradición, varias o todas.
+**R2-13. Botones + para agregar columnas.** A la izquierda de la tabla hay un botón + que abre una lista vertical: primero "Todos los escritos" (la columna Escritos) y después las tradiciones ocultas, cada una con su número de cajas. Un clic la agrega; las tradiciones nuevas aparecen a la derecha de las demás tradiciones, antes del marco de datos. En el marco "Datos de cada escrito" hay otro + con las columnas de dato ocultas. Si no hay ninguna columna de dato visible, el marco queda chico, solo con su +. Para ocultar una columna se usa su menú ⋯. No hay botón de columnas en la barra superior.
 
 **R2-14. La fecha y su línea del tiempo son una sola columna.** Comparten un solo encabezado (con ⇅ y ⋯ al final de la línea del tiempo) y un marco que las abarca a las dos.
 
@@ -44,3 +44,9 @@ Complementa a `ESPECIFICACION.md`. Si algo choca, gana este archivo.
 **R2-18. Las columnas de dato se distinguen de las tradiciones.** Autor, idioma, fecha y las demás columnas de dato van dentro de un marco punteado con un fondo tenue del color de acento y la etiqueta "Datos de cada escrito". Así se entiende que son datos del escrito y no órdenes de una tradición.
 
 **R2-19. Líneas de liga.** Un renglón suelto no lleva línea hacia la columna de al lado, porque ya está a la par. Una caja de varios renglones lleva su llave. Cuando la columna anterior no tiene ese renglón (por ejemplo, del NT después de un orden que solo tiene el AT), una línea punteada lo une con la columna más cercana a la izquierda que sí lo tiene.
+
+**R2-20. Las cajas no se parten por las adiciones.** Cuando se ordena por una tradición, un escrito que esa tradición no tiene, pero que otra columna visible junta en la misma caja con uno que sí tiene (por ejemplo Susana, Bel y la Oración de Azarías con Daniel, o las Adiciones a Ester con Ester), se pone justo después de ese libro y no al final. Solo se van al final los escritos que no tienen esa relación. Así la caja de Daniel del católico moderno queda en un solo pedazo.
+
+**R2-21. Llave lejana.** Si una caja de varios renglones está lejos de la columna que tiene esos renglones, la llave queda pegada a esa columna de origen y una línea punteada sale de la punta de la llave hasta la caja.
+
+**R2-22. Mover columnas.** Se puede arrastrar el título de una tradición o de una columna de dato para cambiarla de lugar. Las tradiciones se mueven entre tradiciones y los datos entre datos. La columna Escritos siempre va primero.
