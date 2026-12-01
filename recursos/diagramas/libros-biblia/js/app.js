@@ -222,6 +222,12 @@
   // Si hay una columna agrupada, va primero para que sus grupos queden juntos.
   function clavesOrden() {
     var claves = estado.orden.slice();
+    // Sin ningún orden elegido, la primera tradición (de izquierda a derecha) que muestra
+    // sus agrupaciones mayores ordena en silencio, para que sus grupos queden enteros.
+    if (!claves.length && !estado.agruparPor) {
+      var conAgrup = estado.visibles.filter(function (id) { return O[id] && estado.agrup[id] && O[id].niveles.length; })[0];
+      if (conAgrup) claves.push({ c: conAgrup, dir: 1 });
+    }
     if (estado.agruparPor) {
       var c = "d:" + estado.agruparPor;
       if (!claves.some(function (k) { return k.c === c; })) claves.unshift({ c: c, dir: 1 });
@@ -509,6 +515,7 @@
         // Hueco: escrito que esta tradición no tiene, acomodado junto a su caja en otra columna.
         filas.forEach(function (r, i) {
           if (col.orden.de[r.id] || !colgados[r.id]) return;
+          cubre[ci][i] = true;   // el hueco cuenta como presencia: no hace falta línea que lo cruce
           var gh = el("g", { "class": "hueco", "data-r": r.id }, capaCajas);
           el("rect", { x: col.x, y: ys[i] + 1, width: col.ancho, height: G.fila - 2, rx: 6 }, gh);
           // El nombre a la izquierda; "no está aquí" como etiqueta aparte a la derecha.
