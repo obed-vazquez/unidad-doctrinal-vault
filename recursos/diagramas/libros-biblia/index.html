@@ -52,6 +52,13 @@
 #grafica .marco-datos-fondo { fill: var(--acento); fill-opacity: 0.05; stroke: var(--acento); stroke-opacity: 0.45; stroke-width: 1.2; stroke-dasharray: 6 4; }
 #grafica .marco-datos-etiqueta { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; fill: var(--acento); }
 #grafica .linea-lejos { stroke: var(--linea); stroke-width: 1.1; stroke-dasharray: 2 4; stroke-linecap: round; stroke-opacity: 0.8; }
+#grafica .accion-mas circle { fill: var(--superficie-2); stroke: var(--acento); stroke-width: 1.3; }
+#grafica .accion-mas .icono-trazo { stroke: var(--acento); stroke-width: 2; }
+#grafica .accion-mas:hover circle, #grafica .accion-mas:focus circle { fill: var(--acento); }
+#grafica .accion-mas:hover .icono-trazo, #grafica .accion-mas:focus .icono-trazo { stroke: var(--fondo); }
+#grafica .encabezado-titulo.movible { cursor: grab; }
+#grafica.moviendo-columna, #grafica.moviendo-columna * { cursor: grabbing !important; }
+#grafica .encabezado.en-movimiento { opacity: 0.75; }
 #grafica .marco-columna { fill: var(--superficie-2); fill-opacity: 0.35; stroke: var(--borde); stroke-width: 1; }
 #grafica .eje-corte { fill: none; stroke: var(--texto-tenue); stroke-width: 1.2; }
 #grafica .barra-cero.tenue { stroke-opacity: 0.25; stroke-dasharray: 2 2; }
@@ -94,10 +101,6 @@
         <span class="rotulo" id="lbl-agrupar"></span>
         <select id="sel-agrupar"></select>
       </label>
-      <button type="button" class="boton" id="btn-columnas" aria-haspopup="true">
-        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4h5v16H3zm6.5 0h5v16h-5zM16 4h5v16h-5z" opacity=".9"/></svg>
-        <span class="rotulo" id="lbl-columnas"></span>
-      </button>
       <button type="button" class="boton" id="btn-svg">
         <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v9.17l3.59-3.58L18 10l-6 6-6-6 1.41-1.41L11 12.17zM5 18h14v2H5z"/></svg>
         <span class="rotulo" id="lbl-svg"></span>

@@ -383,3 +383,5 @@ button { font-family: inherit; cursor: pointer; }
 
 .menu-cuenta { margin-left: auto; font-size: 0.72rem; color: var(--texto-tenue); font-variant-numeric: tabular-nums; }
 .menu-opcion.es-dato span:nth-child(2) { color: var(--acento); }
+.menu-vacio { padding: 6px 10px; font-size: 0.8rem; color: var(--texto-tenue); }
+.menu-nota { font-size: 0.72rem; color: var(--texto-tenue); margin-bottom: 8px; line-height: 1.4; }

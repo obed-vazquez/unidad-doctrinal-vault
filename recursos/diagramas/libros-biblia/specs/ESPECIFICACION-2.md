@@ -29,12 +29,18 @@ Complementa a `ESPECIFICACION.md`. Si algo choca, gana este archivo.
 
 **R2-11. Nombre de la primera columna.** La primera columna se llama "Escritos" (no "Libros"), porque incluye cartas y otros textos.
 
-**R2-12. Arrastre libre a los lados.** Se puede arrastrar la gráfica hacia la izquierda o la derecha aunque ya no haya contenido de ese lado, hasta dejar visible un tercio de la pantalla.
+**R2-12. Arrastre libre.** Se puede arrastrar la gráfica en cualquier dirección (izquierda, derecha, arriba y abajo) aunque ya no haya contenido de ese lado. Solo se evita perderla del todo: siempre queda a la vista al menos un décimo de pantalla de contenido.
 
-**R2-13. Campo de columnas.** Debajo de la barra superior hay una franja con todas las columnas que se pueden mostrar: los 26 órdenes y las columnas de dato. Las visibles se ven llenas y las ocultas apagadas, con borde punteado. Al principio dice cuántas están ocultas. Un clic en una ficha la muestra o la oculta, para dejar una sola tradición, varias o todas.
+**R2-13. Lista de columnas ocultas.** El botón "Columnas" de la barra dice cuántas columnas están ocultas ("Columnas · 22 ocultas"). Al abrirlo muestra una lista vertical con dos secciones: primero las ocultas (clic para mostrar) y luego las visibles (clic para ocultar). Cada orden muestra cuántas cajas tiene. Las columnas de dato se distinguen por su color. Así se puede dejar una sola tradición, varias o todas.
 
 **R2-14. La fecha y su línea del tiempo son una sola columna.** Comparten un solo encabezado (con ⇅ y ⋯ al final de la línea del tiempo) y un marco que las abarca a las dos.
 
 **R2-15. Escala de la línea del tiempo por tramos.** De −1500 a 0 ocupa la mitad del ancho; de 0 a 100 d. C., un tercio, para que los libros del NT se distingan entre sí; de 100 a 1600, el resto. Hay una marca de corte en el 100.
 
 **R2-16. Espacios entre renglones.** Los renglones van pegados. Solo hay espacio donde cambia el grupo mayor de la primera columna de orden (por ejemplo entre AT y NT), donde empiezan los libros que ese orden no tiene, y entre los grupos de la columna agrupada.
+
+**R2-17. Vista inicial centrada.** Al abrir la página, si la gráfica cabe a lo ancho se muestra centrada; si no cabe, empieza desde la izquierda y desde arriba.
+
+**R2-18. Las columnas de dato se distinguen de las tradiciones.** Autor, idioma, fecha y las demás columnas de dato van dentro de un marco punteado con un fondo tenue del color de acento y la etiqueta "Datos de cada escrito". Así se entiende que son datos del escrito y no órdenes de una tradición.
+
+**R2-19. Líneas de liga.** Un renglón suelto no lleva línea hacia la columna de al lado, porque ya está a la par. Una caja de varios renglones lleva su llave. Cuando la columna anterior no tiene ese renglón (por ejemplo, del NT después de un orden que solo tiene el AT), una línea punteada lo une con la columna más cercana a la izquierda que sí lo tiene.
