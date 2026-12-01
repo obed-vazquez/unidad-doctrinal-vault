@@ -34,7 +34,7 @@
   var O = {}; ORD.forEach(function (o, i) { o.i = i; O[o.id] = o; o.hue = PALETA[i % PALETA.length]; prepararOrden(o); });
 
   // De inicio solo se ven los órdenes más usados; los demás se activan en "Columnas".
-  var DEFECTO = { orden: [{ c: "o66", dir: 1 }], agruparPor: null, ocultarPor: null, mostrarAusentes: false, visibles: ["o66", "catolico", "hebImp", "d:autor", "d:idioma", "d:fecha"], agrup: { o66: true } };
+  var DEFECTO = { orden: [{ c: "o66", dir: 1 }], agruparPor: null, ocultarPor: null, ausentes: {}, visibles: ["o66", "catolico", "hebImp", "d:autor", "d:idioma", "d:fecha"], agrup: { o66: true } };
   var estado = { tema: "oscuro", idioma: "es", orden: [], agruparPor: null, ocultarPor: "o66", visibles: [], agrup: {} };
   var fijado = null;
   var piezasPorId = {};
@@ -263,12 +263,12 @@
     // de la caja de otro (Susana dentro de Daniel) no ocupa renglón propio: la caja
     // muestra cuántos escritos junta, pero mide un renglón. Si en alguna tradición
     // visible ese escrito va solo, sí conserva su renglón.
-    if (!estado.mostrarAusentes && estado.visibles.indexOf("base") < 0) {
+    if (estado.visibles.indexOf("base") < 0) {
       var presentes = {};
       lista.forEach(function (r) { presentes[r.id] = true; });
       var ovs = ordenesVisibles();
       lista = lista.filter(function (r) {
-        if (!colgados[r.id]) return true;
+        if (!colgados[r.id] || marcadoPor(r, null)) return true;
         var dentro = ovs.filter(function (oid) { return O[oid].de[r.id]; });
         if (!dentro.length) return true;
         return !dentro.every(function (oid) {
@@ -313,6 +313,11 @@
       });
     });
     return res;
+  }
+  // ¿Alguna tradición visible (distinta de "excepto") tiene activada la opción de
+  // marcar sus escritos en las demás, y tiene este escrito?
+  function marcadoPor(r, excepto) {
+    return ordenesVisibles().some(function (id) { return id !== excepto && estado.ausentes[id] && O[id].de[r.id]; });
   }
   function ordenesVisibles() { return estado.visibles.filter(function (id) { return O[id]; }); }
   function primeraClave() { var c = clavesOrden()[0]; return c ? c.c : null; }
@@ -511,10 +516,10 @@
       dibujarEncabezado(capaEnc, col, filas.length);
       if (col.tipo === "barra") { dibujarBarras(capaCajas, col, filas, ys); return; }
       var piezas = cajasDe(col, filaDe);
-      if (col.tipo === "orden" && estado.mostrarAusentes) {
-        // Hueco: escrito que esta tradición no tiene, acomodado junto a su caja en otra columna.
+      if (col.tipo === "orden") {
+        // Hueco: escrito que esta tradición no tiene y que otra tradición pidió marcar.
         filas.forEach(function (r, i) {
-          if (col.orden.de[r.id] || !colgados[r.id]) return;
+          if (col.orden.de[r.id] || !marcadoPor(r, col.id)) return;
           cubre[ci][i] = true;   // el hueco cuenta como presencia: no hace falta línea que lo cruce
           var gh = el("g", { "class": "hueco", "data-r": r.id }, capaCajas);
           el("rect", { x: col.x, y: ys[i] + 1, width: col.ancho, height: G.fila - 2, rx: 6 }, gh);
@@ -1215,8 +1220,8 @@
         estado.ocultarPor = estado.ocultarPor === colId ? null : colId;
         guardarVista(); cerrarMenus(); dibujar();
       });
-      opcion(menu, tt.menuAusentes, !!estado.mostrarAusentes, function () {
-        estado.mostrarAusentes = !estado.mostrarAusentes;
+      opcion(menu, tt.menuAusentes, !!estado.ausentes[colId], function () {
+        estado.ausentes[colId] = !estado.ausentes[colId];
         redibujar();
       });
       opcion(menu, tt.menuAgrupaciones, !!estado.agrup[colId], function () {
@@ -1275,12 +1280,12 @@
   // ---------- estado guardado ----------
 
   function restablecer() {
-    estado.orden = JSON.parse(JSON.stringify(DEFECTO.orden)); estado.agruparPor = DEFECTO.agruparPor; estado.ocultarPor = DEFECTO.ocultarPor; estado.mostrarAusentes = DEFECTO.mostrarAusentes;
+    estado.orden = JSON.parse(JSON.stringify(DEFECTO.orden)); estado.agruparPor = DEFECTO.agruparPor; estado.ocultarPor = DEFECTO.ocultarPor; estado.ausentes = {};
     estado.visibles = DEFECTO.visibles.slice();
     estado.agrup = JSON.parse(JSON.stringify(DEFECTO.agrup));
   }
   function guardarVista() {
-    try { localStorage.setItem(LS_VISTA, JSON.stringify({ orden: estado.orden, agruparPor: estado.agruparPor, mostrarAusentes: estado.mostrarAusentes, ocultarPor: estado.ocultarPor, visibles: estado.visibles, agrup: estado.agrup })); } catch (e) { /* sin almacenamiento */ }
+    try { localStorage.setItem(LS_VISTA, JSON.stringify({ orden: estado.orden, agruparPor: estado.agruparPor, ausentes: estado.ausentes, ocultarPor: estado.ocultarPor, visibles: estado.visibles, agrup: estado.agrup })); } catch (e) { /* sin almacenamiento */ }
   }
   function leerVista() {
     restablecer();
@@ -1290,7 +1295,7 @@
         var validos = v.visibles.filter(function (id) { return id === "base" || O[id] || (esDato(id) && DATOS.indexOf(id.slice(2)) >= 0); });
         estado.visibles = validos;
         estado.orden = Array.isArray(v.orden) ? v.orden.filter(function (k) { return k && (k.c === "base" || validos.indexOf(k.c) >= 0) && (k.dir === 1 || k.dir === -1); }) : [];
-        estado.mostrarAusentes = !!v.mostrarAusentes;
+        estado.ausentes = v.ausentes && typeof v.ausentes === "object" ? v.ausentes : {};
         estado.agruparPor = v.agruparPor && validos.indexOf("d:" + v.agruparPor) >= 0 ? v.agruparPor : null;
         estado.ocultarPor = v.ocultarPor && O[v.ocultarPor] ? v.ocultarPor : null;
         estado.agrup = v.agrup || {};
