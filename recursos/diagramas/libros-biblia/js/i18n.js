@@ -5,7 +5,7 @@
 
   global.I18N = {
     es: {
-      tituloPagina: "Agrupación de los libros del Antiguo Testamento",
+      tituloPagina: "Libros de la Biblia",
       subtitulo: "39 → 24 → 22 → 3 → 1",
       volver: "Unidad Doctrinal",
       volverTitulo: "Volver a la página principal",
@@ -60,11 +60,11 @@
       detalleCapa: "Capa",
       detalleContiene: function (n) { return n === 1 ? "Contiene 1 libro" : "Contiene " + n + " libros:"; },
       errorTotales: "Los totales de los datos no cuadran: ",
-      nombreArchivo: "agrupacion-libros-at"
+      nombreArchivo: "libros-biblia"
     },
 
     en: {
-      tituloPagina: "How the Old Testament books are grouped",
+      tituloPagina: "Books of the Bible",
       subtitulo: "39 → 24 → 22 → 3 → 1",
       volver: "Unidad Doctrinal",
       volverTitulo: "Back to the main page",
@@ -119,7 +119,7 @@
       detalleCapa: "Layer",
       detalleContiene: function (n) { return n === 1 ? "Contains 1 book" : "Contains " + n + " books:"; },
       errorTotales: "The data totals do not add up: ",
-      nombreArchivo: "old-testament-book-grouping"
+      nombreArchivo: "books-of-the-bible"
     }
   };
 })(window);

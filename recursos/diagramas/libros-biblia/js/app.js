@@ -1,4 +1,4 @@
-/* Dibuja la gráfica de árbol en SVG a partir de LIBROS_AT: calcula posiciones,
+/* Dibuja la gráfica de árbol en SVG a partir de LIBROS_BIBLIA: calcula posiciones,
    colores, sombreados y llaves, comprueba los totales y maneja tema, idioma,
    detalle al pasar el cursor y exportación. */
 
@@ -6,11 +6,11 @@
   "use strict";
 
   var T = window.I18N;
-  var D = window.LIBROS_AT;
+  var D = window.LIBROS_BIBLIA;
   var SVG_NS = "http://www.w3.org/2000/svg";
 
-  var LS_TEMA = "librosAT.tema.v1";
-  var LS_IDIOMA = "librosAT.idioma.v1";
+  var LS_TEMA = "librosBiblia.tema.v1";
+  var LS_IDIOMA = "librosBiblia.idioma.v1";
 
   // ---------- geometría ----------
 
@@ -893,9 +893,9 @@
       var aviso = $("aviso-error");
       aviso.textContent = T[estado.idioma].errorTotales + errores.join("; ");
       aviso.hidden = false;
-      console.error("[libros-at] " + errores.join("; "));
+      console.error("[libros-biblia] " + errores.join("; "));
     }
-    window.LIBROS_AT_COMPROBACION = {
+    window.LIBROS_BIBLIA_COMPROBACION = {
       porCapa: modelo.capas.map(function (c) { return c.length; }),
       errores: errores
     };

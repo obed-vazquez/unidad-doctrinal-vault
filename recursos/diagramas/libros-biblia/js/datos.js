@@ -20,7 +20,7 @@
   // Libro de Josefo que es un único libro hebreo.
   function solo(hebreo) { return { hebreos: [hebreo] }; }
 
-  global.LIBROS_AT = {
+  global.LIBROS_BIBLIA = {
     categorias: [
       {
         id: "moises",

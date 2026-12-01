@@ -8,7 +8,7 @@ on:
       - 'index.html'
       - 'recursos/diagramas/arbol-web/**'
       - 'recursos/diagramas/tabla-inspiracion/**'
-      - 'recursos/diagramas/libros-at/**'
+      - 'recursos/diagramas/libros-biblia/**'
       - 'recursos/definiciones/**'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
@@ -39,7 +39,7 @@ jobs:
         run: |
           mkdir -p _site/recursos/diagramas/arbol-web
           mkdir -p _site/recursos/diagramas/tabla-inspiracion
-          mkdir -p _site/recursos/diagramas/libros-at
+          mkdir -p _site/recursos/diagramas/libros-biblia
           mkdir -p _site/recursos/definiciones
           cp index.html _site/
           touch _site/.nojekyll
@@ -50,9 +50,9 @@ jobs:
           cp -R recursos/diagramas/tabla-inspiracion/css _site/recursos/diagramas/tabla-inspiracion/
           cp -R recursos/diagramas/tabla-inspiracion/js _site/recursos/diagramas/tabla-inspiracion/
           cp -R recursos/diagramas/tabla-inspiracion/datos _site/recursos/diagramas/tabla-inspiracion/
-          cp recursos/diagramas/libros-at/index.html _site/recursos/diagramas/libros-at/
-          cp -R recursos/diagramas/libros-at/css _site/recursos/diagramas/libros-at/
-          cp -R recursos/diagramas/libros-at/js _site/recursos/diagramas/libros-at/
+          cp recursos/diagramas/libros-biblia/index.html _site/recursos/diagramas/libros-biblia/
+          cp -R recursos/diagramas/libros-biblia/css _site/recursos/diagramas/libros-biblia/
+          cp -R recursos/diagramas/libros-biblia/js _site/recursos/diagramas/libros-biblia/
 
       - name: Subir artefacto
         uses: actions/upload-pages-artifact@v3

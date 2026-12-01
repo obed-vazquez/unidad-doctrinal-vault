@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Agrupación de los libros del Antiguo Testamento</title>
+<title>Libros de la Biblia</title>
 <script>
   // Aplica el tema antes de pintar para evitar el destello del tema oscuro.
   (function () {
     var t = new URLSearchParams(location.search).get("tema");
-    try { if (t !== "claro" && t !== "oscuro") t = localStorage.getItem("librosAT.tema.v1"); } catch (e) {}
+    try { if (t !== "claro" && t !== "oscuro") t = localStorage.getItem("librosBiblia.tema.v1"); } catch (e) {}
     if (t === "claro") document.documentElement.setAttribute("data-tema", "claro");
   })();
 </script>
