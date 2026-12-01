@@ -12,7 +12,7 @@
   var SVG_NS = "http://www.w3.org/2000/svg";
   var LS_TEMA = "librosBiblia.tema.v1";
   var LS_IDIOMA = "librosBiblia.idioma.v1";
-  var LS_VISTA = "librosBiblia.columnas.v2";
+  var LS_VISTA = "librosBiblia.columnas.v3";
 
   var G = {
     margenX: 18, margenY: 14,
@@ -33,7 +33,7 @@
   var R = {}; RENG.forEach(function (r, i) { r.i = i; R[r.id] = r; });
   var O = {}; ORD.forEach(function (o, i) { o.i = i; O[o.id] = o; o.hue = PALETA[i % PALETA.length]; prepararOrden(o); });
 
-  var DEFECTO = { orden: "o66", ocultarPor: "o66", visibles: ["o66", "hebImp", "josefo"], agrup: { o66: true } };
+  var DEFECTO = { orden: "o66", ocultarPor: "o66", visibles: ["d:autor", "d:idioma", "d:fecha"].concat(ORD.map(function (o) { return o.id; })), agrup: { o66: true } };
   var estado = { tema: "oscuro", idioma: "es", orden: "o66", ocultarPor: "o66", visibles: [], agrup: {} };
   var fijado = null;
   var piezasPorId = {};
@@ -392,7 +392,7 @@
       dibujarEncabezado(capaEnc, col, filas.length);
       if (col.tipo === "barra") { dibujarBarras(capaCajas, col, filas, ys); return; }
       var piezas = cajasDe(col, filaDe);
-      var elegida = col.id === estado.orden || (col.tipo === "agrup" && col.orden.id === estado.orden);
+      var elegida = col.id === estado.orden && col.tipo !== "agrup";
       piezas.forEach(function (p) {
         p.id = "p" + (idPieza++);
         piezasPorId[p.id] = p;
@@ -451,8 +451,8 @@
     var tn = el("text", { "class": "caja-numero", x: xNum, y: y0 + h / 2 + 4 }, g);
     tn.textContent = numTxt;
     var anchoNum = Math.max(18, medir(numTxt, 10.5, 650) + 6);
-    var cuenta = String(p.g.total);
-    var anchoCuenta = medir(cuenta, 11.5, 650) + 10;
+    var cuenta = p.g.total > 1 ? String(p.g.total) : "";
+    var anchoCuenta = cuenta ? medir(cuenta, 11.5, 650) + 10 : 2;
     var parteTxt = p.partes > 1 ? p.parte + "/" + p.partes : "";
     var anchoParte = parteTxt ? medir(parteTxt, 10, 600) + 8 : 0;
     var disponible = w - anchoNum - anchoCuenta - anchoParte - 12;
@@ -467,8 +467,10 @@
       var tp = el("text", { "class": "caja-parte", x: col.x + w - anchoCuenta - 4, y: y0 + h / 2 + 4, "text-anchor": "end" }, g);
       tp.textContent = parteTxt;
     }
-    var tc = el("text", { "class": "caja-cuenta", x: col.x + w - 8, y: y0 + h / 2 + 4.2, "text-anchor": "end" }, g);
-    tc.textContent = cuenta;
+    if (cuenta) {
+      var tc = el("text", { "class": "caja-cuenta", x: col.x + w - 8, y: y0 + h / 2 + 4.2, "text-anchor": "end" }, g);
+      tc.textContent = cuenta;
+    }
   }
 
   function dibujarEncabezado(capa, col, nFilas) {
@@ -587,7 +589,8 @@
     var lim = limitesEscala(m);
     vista.s = Math.min(Math.max(vista.s, lim.min), lim.max);
     var vw = m.w / vista.s, vh = m.h / vista.s;
-    vista.x = acotarEje(vista.x, vw, contenido.ancho);
+    // A los lados se puede arrastrar más allá del contenido, hasta dejar visible un tercio de la pantalla.
+    vista.x = Math.min(Math.max(vista.x, -vw * 0.67), contenido.ancho - vw * 0.33);
     vista.y = acotarEje(vista.y, vh, contenido.alto);
     $("grafica").setAttribute("viewBox", [vista.x, vista.y, vw, vh].map(function (v) { return v.toFixed(2); }).join(" "));
   }
@@ -865,12 +868,28 @@
     if (tipo === "menu") abrirMenuColumna(colId, ancla);
   }
 
+  function pintarSelectorOrden() {
+    var tt = t(), sel = $("sel-orden");
+    sel.innerHTML = "";
+    sel.title = tt.ordenarPor;
+    function grupo(titulo, ids, nombre) {
+      var og = html("optgroup", null, null, sel); og.label = titulo;
+      ids.forEach(function (id) { var op = html("option", null, nombre(id), og); op.value = id; });
+    }
+    grupo(tt.selector.datos, ["base"].concat(DATOS.map(function (d) { return "d:" + d; })), function (id) { return id === "base" ? tt.libros : tt.datos[id.slice(2)]; });
+    grupo(tt.selector.ambos + " / " + tt.selector.at + " / " + tt.selector.nt, ORD.map(function (o) { return o.id; }), function (id) { return L(O[id].nombre); });
+    sel.value = estado.orden;
+    $("lbl-orden").textContent = tt.ordenarPor;
+  }
+
   function ordenarPor(colId) {
+    if (colId !== "base" && estado.visibles.indexOf(colId) < 0) estado.visibles.unshift(colId);
     estado.orden = colId;
     if (O[colId] && estado.agrup[colId] === undefined) estado.agrup[colId] = true;
     guardarVista();
     fijado = null; ocultarDetalle(); cerrarMenus();
     dibujar();
+    pintarSelectorOrden();
   }
 
   function cerrarMenus() {
@@ -1046,6 +1065,7 @@
     var nota = $("nota"); nota.innerHTML = "";
     tt.nota.forEach(function (p) { html("p", null, p, nota); });
     pintarLeyenda();
+    pintarSelectorOrden();
   }
 
   function pintarLeyenda() {
@@ -1184,6 +1204,7 @@
     $("btn-idioma").addEventListener("click", function () { aplicarIdioma(estado.idioma === "es" ? "en" : "es", true); });
     $("btn-svg").addEventListener("click", exportarSvg);
     $("btn-png").addEventListener("click", exportarPng);
+    $("sel-orden").addEventListener("change", function () { ordenarPor(this.value); });
     $("btn-columnas").addEventListener("click", function (e) { e.stopPropagation(); abrirSelector(); });
   }
 

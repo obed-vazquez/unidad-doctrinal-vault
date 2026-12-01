@@ -370,3 +370,13 @@ button { font-family: inherit; cursor: pointer; }
   .boton .rotulo { display: none; }
   #btn-svg .rotulo, #btn-png .rotulo { display: inline; }
 }
+
+/* ---------- selector "Ordenar por" ---------- */
+.selector-orden { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--texto-medio); }
+.selector-orden select {
+  font: inherit; font-size: 0.84rem; color: var(--texto); max-width: 230px;
+  padding: 7px 10px; border-radius: var(--r-sm);
+  background: var(--superficie-2); border: 1px solid var(--borde); cursor: pointer;
+}
+.selector-orden select:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+@media (max-width: 860px) { .selector-orden .rotulo { display: none; } .selector-orden select { max-width: 150px; } }
