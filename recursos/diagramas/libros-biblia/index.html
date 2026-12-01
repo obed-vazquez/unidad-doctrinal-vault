@@ -39,6 +39,8 @@
 #grafica .caja-nombre.perdido { fill: var(--texto-tenue); font-style: italic; }
 #grafica .caja-numero { font-size: 10.5px; font-weight: 650; fill: var(--texto-tenue); font-variant-numeric: tabular-nums; }
 #grafica .caja-cuenta { font-size: 11.5px; font-weight: 650; fill: var(--texto-medio); font-variant-numeric: tabular-nums; }
+#grafica .caja-nombre.suelto { font-size: 11.5px; fill: var(--texto-medio); }
+#grafica .orden-prioridad { font-size: 10px; font-weight: 700; fill: var(--acento); }
 #grafica .caja-parte { font-size: 10px; font-weight: 600; fill: var(--texto-tenue); }
 #grafica .sombra { fill-opacity: var(--op-sombra); }
 #grafica .llave { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -80,6 +82,10 @@
       <label class="selector-orden">
         <span class="rotulo" id="lbl-orden"></span>
         <select id="sel-orden"></select>
+      </label>
+      <label class="selector-orden">
+        <span class="rotulo" id="lbl-agrupar"></span>
+        <select id="sel-agrupar"></select>
       </label>
       <button type="button" class="boton" id="btn-columnas" aria-haspopup="true">
         <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4h5v16H3zm6.5 0h5v16h-5zM16 4h5v16h-5z" opacity=".9"/></svg>

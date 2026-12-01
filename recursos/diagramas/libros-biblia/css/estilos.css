@@ -374,7 +374,7 @@ button { font-family: inherit; cursor: pointer; }
 /* ---------- selector "Ordenar por" ---------- */
 .selector-orden { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--texto-medio); }
 .selector-orden select {
-  font: inherit; font-size: 0.84rem; color: var(--texto); max-width: 230px;
+  font: inherit; font-size: 0.84rem; color: var(--texto); max-width: 190px;
   padding: 7px 10px; border-radius: var(--r-sm);
   background: var(--superficie-2); border: 1px solid var(--borde); cursor: pointer;
 }
