@@ -75,3 +75,7 @@ Complementa a `ESPECIFICACION.md`. Si algo choca, gana este archivo.
 **R2-30. QR en la imagen descargada.** El SVG y el PNG descargados llevan abajo una franja con el título de la gráfica, el texto "Escanea para abrir esta vista interactiva", la dirección del sitio y un QR con el enlace completo de esa vista. El QR va en negro sobre un cuadro blanco para que se pueda escanear en cualquier tema. Apunta al sitio publicado (doctrinal.whiteweb.mx) cuando la página se abre desde el disco, y a la propia dirección cuando se abre desde el sitio. El QR se genera en la página con una librería de licencia MIT incluida en el repo (`js/qrcode.js`).
 
 **R2-31. Lo que no entra en la imagen.** El SVG y el PNG descargados no llevan controles: ni los botones +, ⇅ y ⋯, ni el ícono ⠿, ni la línea punteada de datos vacía (y la imagen se recorta para no dejar su espacio).
+
+**R2-32. Quitar una columna.** Ya no está en el menú ⋯. Al pasar el mouse por el encabezado de una columna aparece en su esquina superior derecha una ✕ blanca en un círculo rojo; al hacer clic, la columna se quita. En pantallas táctiles la ✕ se ve siempre. No sale en la imagen descargada.
+
+**R2-33. AT y NT de las Biblias de 66 libros.** Hay dos tradiciones más, ocultas por defecto: "Biblias de 66 libros · AT" (los mismos 39 libros, separados y en el mismo orden) y "Biblias de 66 libros · NT" (los mismos 27 libros en el mismo orden).

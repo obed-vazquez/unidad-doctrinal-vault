@@ -53,6 +53,12 @@
 #grafica .marco-datos-linea { stroke: var(--acento); stroke-opacity: 0.45; stroke-width: 1.2; stroke-dasharray: 6 4; }
 #grafica .marco-datos-etiqueta { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; fill: var(--acento); }
 #grafica .linea-lejos { stroke: var(--linea); stroke-width: 1.1; stroke-dasharray: 2 4; stroke-linecap: round; stroke-opacity: 0.8; }
+#grafica .accion-quitar { opacity: 0; transition: opacity .15s; }
+#grafica .encabezado:hover .accion-quitar, #grafica .accion-quitar:focus { opacity: 1; }
+@media (hover: none) { #grafica .accion-quitar { opacity: 1; } }
+#grafica .accion-quitar circle { fill: #dc2626; stroke: var(--fondo); stroke-width: 1.5; }
+#grafica .accion-quitar .icono-trazo { stroke: #fff; stroke-width: 1.8; }
+#grafica .accion-quitar:hover circle, #grafica .accion-quitar:focus circle { fill: #b91c1c; }
 #grafica .accion-mas circle { fill: var(--superficie-2); stroke: var(--acento); stroke-width: 1.3; }
 #grafica .accion-mas .icono-trazo { stroke: var(--acento); stroke-width: 2; }
 #grafica .accion-mas:hover circle, #grafica .accion-mas:focus circle { fill: var(--acento); }

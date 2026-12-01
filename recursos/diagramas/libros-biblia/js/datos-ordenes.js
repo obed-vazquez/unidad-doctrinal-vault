@@ -49,6 +49,31 @@
       ],
       esperado: 66
     },
+    {
+      id: "o66AT", tipo: "AT",
+      nombre: ["Biblias de 66 libros · AT", "66-book Bibles · OT"],
+      desc: ["Solo la parte del Antiguo Testamento de las Biblias de 66 libros: los mismos 39 libros, separados y en el mismo orden.",
+             "Only the Old Testament part of the 66-book Bibles: the same 39 books, counted separately and in the same order."],
+      grupos: [["Protestantes, evangélicos y casi todas las Biblias de 66 libros", "Protestants, Evangelicals and almost every 66-book Bible"]],
+      cajas: AT39,
+      agrup: [
+        { nivel: ["Sección", "Section"], grupos: [g("Historia", "History", 17), g("Poesía", "Poetry", 5), g("Profecía", "Prophecy", 17)] },
+        { nivel: ["Subsección", "Subsection"], grupos: [g("Torá / Ley / Pentateuco", "Torah / Law / Pentateuch", 5), g("Libros históricos", "Historical books", 12), g("Libros poéticos", "Poetic books", 5), g("Profetas mayores", "Major prophets", 5), g("Profetas menores", "Minor prophets", 12)] }
+      ],
+      esperado: 39
+    },
+    {
+      id: "o66NT", tipo: "NT",
+      nombre: ["Biblias de 66 libros · NT", "66-book Bibles · NT"],
+      desc: ["Solo la parte del Nuevo Testamento de las Biblias de 66 libros: los mismos 27 libros y en el mismo orden.",
+             "Only the New Testament part of the 66-book Bibles: the same 27 books in the same order."],
+      grupos: [["Protestantes, evangélicos y casi todas las Biblias de 66 libros", "Protestants, Evangelicals and almost every 66-book Bible"]],
+      cajas: NT27,
+      agrup: [
+        { nivel: ["Subsección", "Subsection"], grupos: [g("Evangelios", "Gospels", 4), g("Historia", "History", 1), g("Epístolas paulinas", "Pauline epistles", 13), g("Epístolas generales", "General epistles", 8), g("Profecía", "Prophecy", 1)] }
+      ],
+      esperado: 27
+    },
     // ---------------------------------------------------------------
     {
       id: "hebImp", tipo: "AT",

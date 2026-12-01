@@ -681,11 +681,12 @@
     var W0 = col.anchoEnc || col.ancho;
     if (movible) {
       // Zona de agarre: todo el encabezado menos los botones. El ícono ⠿ aparece al pasar el mouse.
-      el("rect", { "class": "zona-agarre", x: col.x - 16, y: G.margenY - 2, width: W0 - 34, height: G.encabezado - 10, "data-mover": col.id }, g);
+      el("rect", { "class": "zona-agarre", x: col.x - 16, y: G.margenY - 2, width: W0 - 34, height: G.encabezado - 10, "data-mover": col.id, fill: "transparent" }, g);
       var ga = el("g", { "class": "agarre", "data-mover": col.id }, g);
       [0, 1, 2].forEach(function (f) { [0, 1].forEach(function (c2) { el("circle", { cx: col.x - 10 + c2 * 4.5, cy: G.margenY + 7 + f * 5, r: 1.3 }, ga); }); });
     }
     var titulo, sub, acciones = col.tipo !== "agrup" && col.tipo !== "barra";
+    if (!movible && acciones) el("rect", { "class": "zona-encabezado", x: col.x - 4, y: G.margenY - 2, width: W0 + 8, height: G.encabezado - 10, fill: "transparent" }, g);
     if (col.tipo === "base") { titulo = tt.libros; sub = tt.librosSub(nFilas); }
     else if (col.tipo === "orden") {
       titulo = L(col.orden.nombre);
@@ -721,6 +722,12 @@
       var tit2 = el("title", {}, bm); tit2.textContent = tt.menu;
       el("rect", { x: col.x + W - 22, y: G.margenY + 2, width: 21, height: 21, rx: 6 }, bm);
       [-5, 0, 5].forEach(function (dx) { el("circle", { cx: col.x + W - 11.5 + dx, cy: G.margenY + 12.5, r: 1.5 }, bm); });
+      // Quitar la columna: ✕ en un círculo rojo, en la esquina del encabezado; aparece al pasar el mouse.
+      var bq = el("g", { "class": "accion accion-quitar", "data-accion": "quitar", "data-col": col.id, tabindex: 0, role: "button" }, g);
+      var tit3 = el("title", {}, bq); tit3.textContent = tt.menuOcultarColumna;
+      var qx = col.x + W + 3, qy = G.margenY - 8;
+      el("circle", { cx: qx, cy: qy, r: 8 }, bq);
+      el("path", { "class": "icono-trazo", d: "M" + (qx - 3) + "," + (qy - 3) + " L" + (qx + 3) + "," + (qy + 3) + " M" + (qx + 3) + "," + (qy - 3) + " L" + (qx - 3) + "," + (qy + 3) }, bq);
     }
   }
 
@@ -1179,6 +1186,7 @@
     if (tipo === "ordenar") { cicloOrden(colId); return; }
     if (tipo === "menu") abrirMenuColumna(colId, ancla);
     if (tipo === "agregar") abrirSelector(colId, ancla);
+    if (tipo === "quitar") { cerrarMenus(); quitarColumna(colId); redibujar(); }
   }
 
   function indiceOrden(colId) {
@@ -1341,12 +1349,6 @@
       var bs = bloques(colId).map(function (b) { return b.id; }), pos = bs.indexOf(colId);
       opcion(menu, tt.menuMoverIzq, null, function () { cerrarMenus(); moverUnLugar(colId, -1); }, pos <= 0);
       opcion(menu, tt.menuMoverDer, null, function () { cerrarMenus(); moverUnLugar(colId, 1); }, pos < 0 || pos >= bs.length - 1);
-    }
-    {
-      opcion(menu, tt.menuOcultarColumna, null, function () {
-        quitarColumna(colId);
-        redibujar();
-      });
     }
     menu.hidden = false;
     var b = ancla.getBoundingClientRect();
