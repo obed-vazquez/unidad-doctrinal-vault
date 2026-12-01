@@ -375,7 +375,7 @@
       }
     });
     // Sin columnas de dato queda un marco chico con su botón + para agregarlas.
-    if (!cols.some(function (c) { return c.tipo === "dato"; })) cols.push({ id: "stub", tipo: "stub", ancho: 150 });
+    if (!cols.some(function (c) { return c.tipo === "dato"; })) cols.push({ id: "stub", tipo: "stub", ancho: 10 });
     return cols;
   }
 
@@ -495,7 +495,16 @@
     // son datos de cada escrito, no tradiciones.
     ultimasCols = cols;
     var datosCols = cols.filter(function (c) { return c.tipo === "dato" || c.tipo === "barra" || c.tipo === "stub"; });
-    if (datosCols.length) {
+    var soloStub = datosCols.length === 1 && datosCols[0].tipo === "stub";
+    // Al exportar no entran ni el marco vacío ni el espacio que ocupa.
+    contenido.anchoExportar = soloStub ? datosCols[0].x - G.sep + G.margenX : contenido.ancho;
+    if (soloStub) {
+      // Sin columnas de dato: solo una línea punteada con su botón + para agregarlas.
+      var gv = el("g", { "class": "marco-datos vacio" }, svg);
+      var xv = datosCols[0].x;
+      el("line", { "class": "marco-datos-linea", x1: xv, x2: xv, y1: G.margenY + 28, y2: alto - G.margenY }, gv);
+      botonMas(gv, xv, G.margenY + 12.5, "datos");
+    } else if (datosCols.length) {
       var dx0 = datosCols[0].x - 14, dx1 = datosCols[datosCols.length - 1].x + datosCols[datosCols.length - 1].ancho + 14;
       var gm = el("g", { "class": "marco-datos" }, svg);
       el("rect", { "class": "marco-datos-fondo", x: dx0, y: G.margenY - 26, width: dx1 - dx0, height: alto - G.margenY + 20, rx: 14 }, gm);
@@ -1589,7 +1598,8 @@
     copia.classList.remove("enfocando");
     Array.prototype.forEach.call(copia.querySelectorAll(".activo"), function (e) { e.classList.remove("activo"); });
     Array.prototype.forEach.call(copia.querySelectorAll(".accion, .agarre, .zona-agarre, .fantasma-columna, .linea-insercion"), function (e) { e.parentNode.removeChild(e); });
-    var w = contenido.ancho, h = contenido.alto;
+    Array.prototype.forEach.call(copia.querySelectorAll(".marco-datos.vacio"), function (e) { e.parentNode.removeChild(e); });
+    var w = contenido.anchoExportar || contenido.ancho, h = contenido.alto;
     copia.setAttribute("viewBox", "0 0 " + w + " " + h);
     copia.setAttribute("xmlns", SVG_NS);
     copia.setAttribute("width", w); copia.setAttribute("height", h);
@@ -1630,8 +1640,11 @@
     t1.textContent = tt.qr.titulo;
     var t2 = el("text", { x: tx, y: yq + lado / 2 + 14, "text-anchor": "end", "font-size": 11.5, fill: "var(--texto-medio)" }, g);
     t2.textContent = url.replace(/^https?:\/\//, "").replace(/\?.*$/, "");
-    var t3 = el("text", { x: G.margenX, y: yq + lado / 2 + 3, "font-size": 13, "font-weight": 600, fill: "var(--texto-medio)" }, g);
-    t3.textContent = tt.tituloPagina;
+    // El título solo cabe a la izquierda si la imagen es ancha.
+    if (x0 - 18 - medir(tt.qr.titulo, 15, 650) - medir(tt.tituloPagina, 13, 600) - 40 > G.margenX) {
+      var t3 = el("text", { x: G.margenX, y: yq + lado / 2 + 3, "font-size": 13, "font-weight": 600, fill: "var(--texto-medio)" }, g);
+      t3.textContent = tt.tituloPagina;
+    }
   }
 
   function descargar(blob, nombre) {
