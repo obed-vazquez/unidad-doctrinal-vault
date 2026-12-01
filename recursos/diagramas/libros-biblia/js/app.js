@@ -263,6 +263,10 @@
     // de la caja de otro (Susana dentro de Daniel) no ocupa renglón propio: la caja
     // muestra cuántos escritos junta, pero mide un renglón. Si en alguna tradición
     // visible ese escrito va solo, sí conserva su renglón.
+    // Sin la columna Escritos, solo se ven los escritos que tiene al menos una tradición visible.
+    if (estado.visibles.indexOf("base") < 0 && ordenesVisibles().length) {
+      lista = lista.filter(function (r) { return ordenesVisibles().some(function (id) { return O[id].de[r.id]; }); });
+    }
     if (estado.visibles.indexOf("base") < 0) {
       var presentes = {};
       lista.forEach(function (r) { presentes[r.id] = true; });
