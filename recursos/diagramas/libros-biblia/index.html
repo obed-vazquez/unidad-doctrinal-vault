@@ -49,6 +49,9 @@
 #grafica .eje-texto { font-size: 9.5px; fill: var(--texto-tenue); }
 #grafica .barra-guia { stroke: var(--linea); stroke-width: 0.6; stroke-opacity: 0.25; }
 #grafica .barra-cero { stroke: var(--linea); stroke-width: 1; stroke-opacity: 0.5; }
+#grafica .marco-datos-fondo { fill: var(--acento); fill-opacity: 0.05; stroke: var(--acento); stroke-opacity: 0.45; stroke-width: 1.2; stroke-dasharray: 6 4; }
+#grafica .marco-datos-etiqueta { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; fill: var(--acento); }
+#grafica .linea-lejos { stroke: var(--linea); stroke-width: 1.1; stroke-dasharray: 2 4; stroke-linecap: round; stroke-opacity: 0.8; }
 #grafica .marco-columna { fill: var(--superficie-2); fill-opacity: 0.35; stroke: var(--borde); stroke-width: 1; }
 #grafica .eje-corte { fill: none; stroke: var(--texto-tenue); stroke-width: 1.2; }
 #grafica .barra-cero.tenue { stroke-opacity: 0.25; stroke-dasharray: 2 2; }
@@ -58,6 +61,7 @@
 #grafica.enfocando .conector:not(.activo),
 #grafica.enfocando .barra:not(.activo),
 #grafica.enfocando .sombra:not(.activo) { opacity: 0.18; }
+#grafica .conector.activo .linea-lejos { stroke: var(--acento); stroke-opacity: 1; }
 #grafica .caja.activo .caja-fondo { stroke-width: 1.9; }
 #grafica .caja { cursor: pointer; outline: none; }
 #grafica .caja:focus-visible .caja-fondo { stroke: var(--acento); stroke-width: 2; }
@@ -108,8 +112,6 @@
       </button>
     </div>
   </header>
-
-  <nav id="tira-columnas" aria-label="Columnas"></nav>
 
   <main id="zona-principal">
     <p id="aviso-error" role="alert" hidden></p>

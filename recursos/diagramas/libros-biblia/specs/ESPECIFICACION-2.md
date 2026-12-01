@@ -30,3 +30,11 @@ Complementa a `ESPECIFICACION.md`. Si algo choca, gana este archivo.
 **R2-11. Nombre de la primera columna.** La primera columna se llama "Escritos" (no "Libros"), porque incluye cartas y otros textos.
 
 **R2-12. Arrastre libre a los lados.** Se puede arrastrar la gráfica hacia la izquierda o la derecha aunque ya no haya contenido de ese lado, hasta dejar visible un tercio de la pantalla.
+
+**R2-13. Campo de columnas.** Debajo de la barra superior hay una franja con todas las columnas que se pueden mostrar: los 26 órdenes y las columnas de dato. Las visibles se ven llenas y las ocultas apagadas, con borde punteado. Al principio dice cuántas están ocultas. Un clic en una ficha la muestra o la oculta, para dejar una sola tradición, varias o todas.
+
+**R2-14. La fecha y su línea del tiempo son una sola columna.** Comparten un solo encabezado (con ⇅ y ⋯ al final de la línea del tiempo) y un marco que las abarca a las dos.
+
+**R2-15. Escala de la línea del tiempo por tramos.** De −1500 a 0 ocupa la mitad del ancho; de 0 a 100 d. C., un tercio, para que los libros del NT se distingan entre sí; de 100 a 1600, el resto. Hay una marca de corte en el 100.
+
+**R2-16. Espacios entre renglones.** Los renglones van pegados. Solo hay espacio donde cambia el grupo mayor de la primera columna de orden (por ejemplo entre AT y NT), donde empiezan los libros que ese orden no tiene, y entre los grupos de la columna agrupada.

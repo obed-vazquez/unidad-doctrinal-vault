@@ -381,23 +381,5 @@ button { font-family: inherit; cursor: pointer; }
 .selector-orden select:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
 @media (max-width: 860px) { .selector-orden .rotulo { display: none; } .selector-orden select { max-width: 150px; } }
 
-/* ---------- campo de columnas (visibles y ocultas) ---------- */
-#tira-columnas {
-  display: flex; align-items: center; gap: 6px;
-  padding: 7px 16px; overflow-x: auto; white-space: nowrap;
-  border-bottom: 1px solid var(--borde-suave); background: var(--superficie-1);
-  scrollbar-width: thin;
-}
-.tira-titulo { font-size: 0.74rem; font-weight: 600; color: var(--texto-tenue); margin-right: 4px; flex: 0 0 auto; }
-.tira-sep { width: 1px; height: 18px; background: var(--borde); margin: 0 4px; flex: 0 0 auto; }
-.ficha {
-  --tono: var(--acento);
-  display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto;
-  padding: 3px 10px 3px 8px; font: inherit; font-size: 0.76rem; cursor: pointer;
-  color: var(--texto-tenue); background: transparent;
-  border: 1px dashed var(--borde-fuerte); border-radius: 999px;
-}
-.ficha:hover { color: var(--texto); border-color: var(--tono); }
-.ficha.visible { color: var(--texto); background: var(--superficie-2); border-style: solid; border-color: var(--tono); }
-.ficha-ojo { font-size: 0.6rem; color: var(--tono); }
-.ficha:not(.visible) .ficha-ojo { color: var(--texto-tenue); }
+.menu-cuenta { margin-left: auto; font-size: 0.72rem; color: var(--texto-tenue); font-variant-numeric: tabular-nums; }
+.menu-opcion.es-dato span:nth-child(2) { color: var(--acento); }
