@@ -34,7 +34,7 @@
   var O = {}; ORD.forEach(function (o, i) { o.i = i; O[o.id] = o; o.hue = PALETA[i % PALETA.length]; prepararOrden(o); });
 
   // De inicio solo se ven los órdenes más usados; los demás se activan en "Columnas".
-  var DEFECTO = { orden: [{ c: "o66", dir: 1 }], agruparPor: null, ocultarPor: null, visibles: ["o66", "catolico", "hebImp", "d:autor", "d:idioma", "d:fecha"], agrup: { o66: true } };
+  var DEFECTO = { orden: [{ c: "o66", dir: 1 }], agruparPor: null, ocultarPor: null, mostrarAusentes: false, visibles: ["o66", "catolico", "hebImp", "d:autor", "d:idioma", "d:fecha"], agrup: { o66: true } };
   var estado = { tema: "oscuro", idioma: "es", orden: [], agruparPor: null, ocultarPor: "o66", visibles: [], agrup: {} };
   var fijado = null;
   var piezasPorId = {};
@@ -253,6 +253,23 @@
       return a.i - b.i;
     });
     lista = juntarCajas(lista, claves[0] ? claves[0].c : null);
+    // Sin la opción "mostrar los escritos que faltan", un escrito que se acomodó dentro
+    // de la caja de otro (Susana dentro de Daniel) no ocupa renglón propio: la caja
+    // muestra cuántos escritos junta, pero mide un renglón. Si en alguna tradición
+    // visible ese escrito va solo, sí conserva su renglón.
+    if (!estado.mostrarAusentes && estado.visibles.indexOf("base") < 0) {
+      var presentes = {};
+      lista.forEach(function (r) { presentes[r.id] = true; });
+      var ovs = ordenesVisibles();
+      lista = lista.filter(function (r) {
+        if (!colgados[r.id]) return true;
+        var dentro = ovs.filter(function (oid) { return O[oid].de[r.id]; });
+        if (!dentro.length) return true;
+        return !dentro.every(function (oid) {
+          return O[oid].de[r.id].r.some(function (id) { return id !== r.id && presentes[id] && !colgados[id]; });
+        });
+      });
+    }
     if (estado.ocultarPor && O[estado.ocultarPor]) {
       var h = O[estado.ocultarPor];
       lista = lista.filter(function (r) { return !!h.de[r.id]; });
@@ -488,14 +505,20 @@
       dibujarEncabezado(capaEnc, col, filas.length);
       if (col.tipo === "barra") { dibujarBarras(capaCajas, col, filas, ys); return; }
       var piezas = cajasDe(col, filaDe);
-      if (col.tipo === "orden" && col.id === primeraClave()) {
+      if (col.tipo === "orden" && estado.mostrarAusentes) {
         // Hueco: escrito que esta tradición no tiene, acomodado junto a su caja en otra columna.
         filas.forEach(function (r, i) {
           if (col.orden.de[r.id] || !colgados[r.id]) return;
           var gh = el("g", { "class": "hueco", "data-r": r.id }, capaCajas);
           el("rect", { x: col.x, y: ys[i] + 1, width: col.ancho, height: G.fila - 2, rx: 6 }, gh);
-          var th = el("text", { x: col.x + 10, y: ys[i] + G.fila / 2 + 4 }, gh);
-          th.textContent = recortar(t().noEsta(nombreR(r)), 11, 400, col.ancho - 16);
+          // El nombre a la izquierda; "no está aquí" como etiqueta aparte a la derecha.
+          var etq = t().noEsta;
+          var anchoEtq = medir(etq, 9, 600) + 12;
+          var th = el("text", { "class": "hueco-nombre", x: col.x + 10, y: ys[i] + G.fila / 2 + 4 }, gh);
+          th.textContent = recortar(nombreR(r), 11, 400, col.ancho - anchoEtq - 20);
+          el("rect", { "class": "hueco-etiqueta-fondo", x: col.x + col.ancho - anchoEtq - 5, y: ys[i] + 5, width: anchoEtq, height: G.fila - 10, rx: 6 }, gh);
+          var te = el("text", { "class": "hueco-etiqueta", x: col.x + col.ancho - anchoEtq / 2 - 5, y: ys[i] + G.fila / 2 + 3.2, "text-anchor": "middle" }, gh);
+          te.textContent = etq;
         });
       }
       var elegida = col.id === primeraClave() && col.tipo !== "agrup";
@@ -1185,6 +1208,10 @@
         estado.ocultarPor = estado.ocultarPor === colId ? null : colId;
         guardarVista(); cerrarMenus(); dibujar();
       });
+      opcion(menu, tt.menuAusentes, !!estado.mostrarAusentes, function () {
+        estado.mostrarAusentes = !estado.mostrarAusentes;
+        redibujar();
+      });
       opcion(menu, tt.menuAgrupaciones, !!estado.agrup[colId], function () {
         estado.agrup[colId] = !estado.agrup[colId];
         guardarVista(); cerrarMenus(); dibujar();
@@ -1241,12 +1268,12 @@
   // ---------- estado guardado ----------
 
   function restablecer() {
-    estado.orden = JSON.parse(JSON.stringify(DEFECTO.orden)); estado.agruparPor = DEFECTO.agruparPor; estado.ocultarPor = DEFECTO.ocultarPor;
+    estado.orden = JSON.parse(JSON.stringify(DEFECTO.orden)); estado.agruparPor = DEFECTO.agruparPor; estado.ocultarPor = DEFECTO.ocultarPor; estado.mostrarAusentes = DEFECTO.mostrarAusentes;
     estado.visibles = DEFECTO.visibles.slice();
     estado.agrup = JSON.parse(JSON.stringify(DEFECTO.agrup));
   }
   function guardarVista() {
-    try { localStorage.setItem(LS_VISTA, JSON.stringify({ orden: estado.orden, agruparPor: estado.agruparPor, ocultarPor: estado.ocultarPor, visibles: estado.visibles, agrup: estado.agrup })); } catch (e) { /* sin almacenamiento */ }
+    try { localStorage.setItem(LS_VISTA, JSON.stringify({ orden: estado.orden, agruparPor: estado.agruparPor, mostrarAusentes: estado.mostrarAusentes, ocultarPor: estado.ocultarPor, visibles: estado.visibles, agrup: estado.agrup })); } catch (e) { /* sin almacenamiento */ }
   }
   function leerVista() {
     restablecer();
@@ -1256,6 +1283,7 @@
         var validos = v.visibles.filter(function (id) { return id === "base" || O[id] || (esDato(id) && DATOS.indexOf(id.slice(2)) >= 0); });
         estado.visibles = validos;
         estado.orden = Array.isArray(v.orden) ? v.orden.filter(function (k) { return k && (k.c === "base" || validos.indexOf(k.c) >= 0) && (k.dir === 1 || k.dir === -1); }) : [];
+        estado.mostrarAusentes = !!v.mostrarAusentes;
         estado.agruparPor = v.agruparPor && validos.indexOf("d:" + v.agruparPor) >= 0 ? v.agruparPor : null;
         estado.ocultarPor = v.ocultarPor && O[v.ocultarPor] ? v.ocultarPor : null;
         estado.agrup = v.agrup || {};

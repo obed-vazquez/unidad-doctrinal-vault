@@ -23,7 +23,7 @@ Complementa a `ESPECIFICACION.md`. Si algo choca, gana este archivo.
 
 **R2-8. Las columnas de dato van hasta la derecha.** Autor, idioma y fecha (y cualquier otra de dato) se dibujan después de todos los órdenes. La barra de la línea del tiempo va junto a la fecha.
 
-**R2-9. Columnas visibles de inicio.** De inicio solo se ven los órdenes más usados: Biblias de 66 libros, católico moderno, ortodoxo griego y hebreo impreso, más autor, idioma y fecha. La columna "Escritos" (todos los escritos) existe y se puede ocultar, pero de inicio está oculta para no confundir. Los demás órdenes existen y se activan desde el botón "Columnas".
+**R2-9. Columnas visibles de inicio.** De inicio solo se ven los órdenes más usados: Biblias de 66 libros (con sus agrupaciones mayores), católico moderno y masorético impreso, más autor, idioma y fecha. De inicio no está activado "ocultar los libros que no están en este orden" en ninguna columna. La columna "Escritos" (todos los escritos) existe y se puede ocultar, pero de inicio está oculta para no confundir. Los demás órdenes existen y se activan desde el botón "Columnas".
 
 **R2-10. Número de libros por caja.** El número a la derecha de una caja solo aparece si la caja junta dos o más libros.
 
@@ -45,8 +45,16 @@ Complementa a `ESPECIFICACION.md`. Si algo choca, gana este archivo.
 
 **R2-19. Líneas de liga.** Un renglón suelto no lleva línea hacia la columna de al lado, porque ya está a la par. Una caja de varios renglones lleva su llave. Cuando la columna anterior no tiene ese renglón (por ejemplo, del NT después de un orden que solo tiene el AT), una línea punteada lo une con la columna más cercana a la izquierda que sí lo tiene.
 
-**R2-20. Las cajas no se parten por las adiciones.** Cuando se ordena por una tradición, un escrito que esa tradición no tiene, pero que otra columna visible junta en la misma caja con uno que sí tiene (por ejemplo Susana, Bel y la Oración de Azarías con Daniel, o las Adiciones a Ester con Ester), se pone justo después de ese libro y no al final. Solo se van al final los escritos que no tienen esa relación. Así la caja de Daniel del católico moderno queda en un solo pedazo.
+**R2-20. Las cajas no se parten.** Cuando se ordena por una tradición, un escrito que esa tradición no tiene, pero que otra columna visible junta en la misma caja con uno que sí tiene (por ejemplo Susana, Bel y la Oración de Azarías con Daniel, o las Adiciones a Ester con Ester), se pone justo después de ese libro y no al final. Solo se van al final los escritos que no tienen esa relación. Así la caja de Daniel del católico moderno queda en un solo pedazo.
 
 **R2-21. Llave lejana.** Si una caja de varios renglones está lejos de la columna que tiene esos renglones, la llave queda pegada a esa columna de origen y una línea punteada sale de la punta de la llave hasta la caja.
 
 **R2-22. Mover columnas.** Se puede arrastrar el título de una tradición o de una columna de dato para cambiarla de lugar. Las tradiciones se mueven entre tradiciones y los datos entre datos. La columna Escritos siempre va primero.
+
+**R2-23. Juntar los escritos de una caja.** Aunque no haya ningún orden elegido, los escritos que una tradición visible junta en una caja (por ejemplo las Odas con la Oración de Manasés en el ortodoxo griego) se ponen juntos, para que la caja no se parta sin motivo. Solo se parte una caja cuando la columna por la que se ordena obliga a separar sus escritos.
+
+**R2-24. Huecos visibles.** En la columna por la que se ordena, el renglón de un escrito que esa tradición no tiene, pero que quedó junto a su caja en otra columna, se dibuja como un hueco punteado con el nombre del escrito y "no está aquí" (por ejemplo "Susana · no está aquí" bajo Daniel). Así se entiende por qué hay ese espacio. Las agrupaciones mayores no se parten por esos huecos.
+
+**R2-25. Agrupaciones de la primera tradición a su izquierda.** Las agrupaciones mayores de la tradición que está más a la izquierda se dibujan a su izquierda, de la más gruesa a la más fina (Testamento, Sección, Subsección, y luego la tradición), con llaves que abren hacia lo que agrupan. Las de las demás tradiciones siguen a su derecha.
+
+**R2-26. Nombres masoréticos.** "Hebreo impreso" se llama "Masorético impreso" y "Hebreo tiberiano" se llama "Masorético tiberiano (códices)". Su descripción aclara que ambos son el texto masorético: uno en el orden de las Biblias hebreas impresas y el otro en el de los códices de los masoretas de Tiberíades.
