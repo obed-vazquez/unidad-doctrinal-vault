@@ -49,6 +49,9 @@
 #grafica .eje-texto { font-size: 9.5px; fill: var(--texto-tenue); }
 #grafica .barra-guia { stroke: var(--linea); stroke-width: 0.6; stroke-opacity: 0.25; }
 #grafica .barra-cero { stroke: var(--linea); stroke-width: 1; stroke-opacity: 0.5; }
+#grafica .marco-columna { fill: var(--superficie-2); fill-opacity: 0.35; stroke: var(--borde); stroke-width: 1; }
+#grafica .eje-corte { fill: none; stroke: var(--texto-tenue); stroke-width: 1.2; }
+#grafica .barra-cero.tenue { stroke-opacity: 0.25; stroke-dasharray: 2 2; }
 #grafica .barra-desconocida { font-size: 11px; fill: var(--texto-tenue); }
 #grafica .caja, #grafica .conector, #grafica .sombra, #grafica .barra { transition: opacity 140ms ease; }
 #grafica.enfocando .caja:not(.activo),
@@ -105,6 +108,8 @@
       </button>
     </div>
   </header>
+
+  <nav id="tira-columnas" aria-label="Columnas"></nav>
 
   <main id="zona-principal">
     <p id="aviso-error" role="alert" hidden></p>

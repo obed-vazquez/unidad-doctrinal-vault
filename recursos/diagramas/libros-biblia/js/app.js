@@ -20,7 +20,7 @@
     fila: 22,
     espacio: { caja: 2, grupo: 6, mayor: 12, fuera: 26 },
     sep: 34,
-    ancho: { base: 210, orden: 206, agrup: 150, dato: 170, fecha: 178, barra: 190 },
+    ancho: { base: 210, orden: 206, agrup: 150, dato: 170, fecha: 178, barra: 270 },
     paso: 4
   };
 
@@ -265,22 +265,17 @@
     var pc = primeraClave();
     var o = pc && O[pc] ? O[pc] : null;
     var d = pc && esDato(pc) ? pc.slice(2) : null;
+    // Solo hay espacio donde cambia el grupo mayor de la primera columna de orden
+    // (por ejemplo, AT y NT), donde empiezan los libros que ese orden no tiene,
+    // y entre los grupos de la columna agrupada. Lo demás va pegado.
+    var agrupada = d && estado.agruparPor === d;
     for (var i = 1; i < filas.length; i++) {
-      var a = filas[i - 1], b = filas[i], e;
+      var a = filas[i - 1], b = filas[i], e = G.espacio.caja;
       if (o) {
         var ca = o.de[a.id], cb = o.de[b.id];
-        if (!ca || !cb) e = (!ca && !cb) ? G.espacio.caja : G.espacio.fuera;
-        else if (ca === cb) e = G.espacio.caja;
-        else {
-          e = G.espacio.grupo;
-          for (var n = o.niveles.length - 1; n >= 1; n--) if (o.niveles[n].de[a.id] !== o.niveles[n].de[b.id]) e = G.espacio.mayor;
-          if (o.niveles.length && o.niveles[0].de[a.id] !== o.niveles[0].de[b.id]) e = 24;
-        }
-      } else if (d) {
-        e = valorDato(d, a) === valorDato(d, b) ? G.espacio.caja : G.espacio.mayor;
-      } else {
-        e = G.espacio.caja;
-      }
+        if (!!ca !== !!cb) e = G.espacio.fuera;
+        else if (ca && cb && o.niveles.length && o.niveles[0].de[a.id] !== o.niveles[0].de[b.id]) e = 24;
+      } else if (agrupada && valorDato(d, a) !== valorDato(d, b)) e = G.espacio.mayor;
       res.push(e);
     }
     return res;
@@ -406,9 +401,14 @@
       x += c.ancho + (cols[i + 1] && cols[i + 1].tipo === "barra" ? 10 : G.sep);
     });
     var ancho = x - G.sep + G.margenX;
+    // La fecha y su línea del tiempo son una sola columna: comparten encabezado y marco.
+    cols.forEach(function (c, i) { if (c.tipo === "dato" && c.dato === "fecha" && cols[i + 1] && cols[i + 1].tipo === "barra") c.anchoEnc = cols[i + 1].x + cols[i + 1].ancho - c.x; });
     contenido.ancho = ancho; contenido.alto = alto;
 
     el("rect", { "class": "base", x: 0, y: 0, width: ancho, height: alto }, svg);
+    cols.forEach(function (c) {
+      if (c.anchoEnc) el("rect", { "class": "marco-columna", x: c.x - 6, y: G.margenY - 4, width: c.anchoEnc + 12, height: alto - G.margenY, rx: 10 }, svg);
+    });
     var capaSombras = el("g", { "class": "capa-sombras" }, svg);
     var capaConectores = el("g", { "class": "capa-conectores" }, svg);
     var capaCajas = el("g", { "class": "capa-cajas" }, svg);
@@ -518,7 +518,8 @@
     else if (col.tipo === "dato") { titulo = tt.datos[col.dato]; sub = ""; }
     else if (col.tipo === "barra") { titulo = ""; sub = ""; }
 
-    var anchoTexto = col.ancho - (acciones ? 50 : 4);
+    var W = col.anchoEnc || col.ancho;
+    var anchoTexto = W - (acciones ? 50 : 4);
     var lineas = partirEnDos(titulo, 13.5, 650, anchoTexto);
     var y0 = G.margenY + 16;
     var tx = el("text", { "class": "encabezado-titulo" + (col.tipo === "orden" ? " con-ayuda" : ""), x: col.x + 2, y: y0, "data-col": col.id }, g);
@@ -527,23 +528,23 @@
       var ts = el("text", { "class": "encabezado-sub", x: col.x + 2, y: y0 + 16 * lineas.length + 1 }, g);
       ts.textContent = recortar(sub, 10.5, 400, col.ancho - 4);
     }
-    if (col.tipo === "barra") dibujarEje(g, col);
-    el("line", { "class": "encabezado-linea", x1: col.x, x2: col.x + col.ancho, y1: G.margenY + G.encabezado - 10, y2: G.margenY + G.encabezado - 10 }, g);
+    if (col.tipo === "barra") { dibujarEje(g, col); return; }
+    el("line", { "class": "encabezado-linea", x1: col.x, x2: col.x + W, y1: G.margenY + G.encabezado - 10, y2: G.margenY + G.encabezado - 10 }, g);
 
     if (acciones) {
       var k = indiceOrden(col.id), dir = k >= 0 ? estado.orden[k].dir : 0;
       var bo = el("g", { "class": "accion accion-ordenar" + (dir ? " activa" : ""), "data-accion": "ordenar", "data-col": col.id, tabindex: 0, role: "button" }, g);
       var tit = el("title", {}, bo); tit.textContent = dir === 1 ? tt.ordenAsc : dir === -1 ? tt.ordenDesc : tt.ordenNo;
-      el("rect", { x: col.x + col.ancho - 46, y: G.margenY + 2, width: 21, height: 21, rx: 6 }, bo);
-      dibujarIconoOrdenar(bo, col.x + col.ancho - 35.5, G.margenY + 12.5, dir);
+      el("rect", { x: col.x + W - 46, y: G.margenY + 2, width: 21, height: 21, rx: 6 }, bo);
+      dibujarIconoOrdenar(bo, col.x + W - 35.5, G.margenY + 12.5, dir);
       if (dir && estado.orden.length > 1) {
-        var tp = el("text", { "class": "orden-prioridad", x: col.x + col.ancho - 50, y: G.margenY + 17, "text-anchor": "end" }, g);
+        var tp = el("text", { "class": "orden-prioridad", x: col.x + W - 50, y: G.margenY + 17, "text-anchor": "end" }, g);
         tp.textContent = String(k + 1);
       }
       var bm = el("g", { "class": "accion accion-menu", "data-accion": "menu", "data-col": col.id, tabindex: 0, role: "button" }, g);
       var tit2 = el("title", {}, bm); tit2.textContent = tt.menu;
-      el("rect", { x: col.x + col.ancho - 22, y: G.margenY + 2, width: 21, height: 21, rx: 6 }, bm);
-      [-5, 0, 5].forEach(function (dx) { el("circle", { cx: col.x + col.ancho - 11.5 + dx, cy: G.margenY + 12.5, r: 1.5 }, bm); });
+      el("rect", { x: col.x + W - 22, y: G.margenY + 2, width: 21, height: 21, rx: 6 }, bm);
+      [-5, 0, 5].forEach(function (dx) { el("circle", { cx: col.x + W - 11.5 + dx, cy: G.margenY + 12.5, r: 1.5 }, bm); });
     }
   }
 
@@ -560,26 +561,42 @@
 
   // ---------- barras de fecha ----------
 
-  var EJE = { min: -1500, max: 1600 };
-  function xAnio(col, y) { return col.x + 6 + (Math.min(Math.max(y, EJE.min), EJE.max) - EJE.min) / (EJE.max - EJE.min) * (col.ancho - 12); }
+  // Eje por tramos: de −1500 a 0 ocupa la mitad; de 0 a 100 (el NT), un tercio;
+  // de 100 a 1600, lo que sobra. Así los libros del NT no caen en el mismo punto.
+  var TRAMOS = [[-1500, 0, 0, 0.5], [0, 100, 0.5, 0.84], [100, 1600, 0.84, 1]];
+  function xAnio(col, y) {
+    y = Math.min(Math.max(y, -1500), 1600);
+    var f = 1;
+    for (var i = 0; i < TRAMOS.length; i++) {
+      var t0 = TRAMOS[i];
+      if (y <= t0[1]) { f = t0[2] + (y - t0[0]) / (t0[1] - t0[0]) * (t0[3] - t0[2]); break; }
+    }
+    return col.x + 6 + f * (col.ancho - 12);
+  }
   function dibujarEje(g, col) {
     var yEje = G.margenY + G.encabezado - 16;
-    [-1500, -1000, -500, 0, 500, 1000, 1500].forEach(function (a) {
-      var x = xAnio(col, a);
-      el("line", { "class": "eje-marca", x1: x, x2: x, y1: yEje - 3, y2: yEje + 3 }, g);
-      var tx = el("text", { "class": "eje-texto", x: x, y: yEje - 6, "text-anchor": "middle" }, g);
-      tx.textContent = a === 0 ? "0" : (Math.abs(a) + (a < 0 ? "−" : "+")).replace(/(\d+)([−+])/, function (m, n, s) { return (s === "−" ? "−" : "") + n; });
+    [[-1500, "−1500"], [-1000, "−1000"], [-500, "−500"], [0, "0"], [25, ""], [50, "50"], [75, ""], [100, "100"], [1600, "1600"]].forEach(function (m) {
+      var x = xAnio(col, m[0]);
+      el("line", { "class": "eje-marca", x1: x, x2: x, y1: yEje - (m[1] ? 3 : 2), y2: yEje + (m[1] ? 3 : 2) }, g);
+      if (m[1]) {
+        var tx = el("text", { "class": "eje-texto", x: x, y: yEje - 6, "text-anchor": m[0] === 1600 ? "end" : m[0] === -1500 ? "start" : "middle" }, g);
+        tx.textContent = m[1];
+      }
     });
+    el("line", { "class": "eje-marca", x1: xAnio(col, -1500), x2: xAnio(col, 1600), y1: yEje, y2: yEje }, g);
+    var xc = xAnio(col, 100);
+    el("path", { "class": "eje-corte", d: "M" + (xc - 2) + "," + (yEje + 5) + " l4,-10" }, g);
   }
   var idGrad = 0;
   function dibujarBarras(capa, col, filas, ys) {
     var defs = el("defs", {}, capa);
-    var x0 = xAnio(col, 0);
+    var x0 = xAnio(col, 0), x100 = xAnio(col, 100);
     filas.forEach(function (r, i) {
       var y = ys[i] + G.fila / 2;
       var g = el("g", { "class": "barra", "data-r": r.id }, capa);
       el("line", { "class": "barra-guia", x1: col.x, x2: col.x + col.ancho, y1: y, y2: y }, g);
       el("line", { "class": "barra-cero", x1: x0, x2: x0, y1: ys[i] + 3, y2: ys[i] + G.fila - 3 }, g);
+      el("line", { "class": "barra-cero tenue", x1: x100, x2: x100, y1: ys[i] + 3, y2: ys[i] + G.fila - 3 }, g);
       if (!r.fp) {
         var q = el("text", { "class": "barra-desconocida", x: col.x + col.ancho - 4, y: y + 4, "text-anchor": "end" }, g);
         q.textContent = "?";
@@ -939,11 +956,39 @@
     $("lbl-agrupar").textContent = tt.agruparPor;
   }
 
+  // Campo de columnas: todas las columnas como fichas; las ocultas se ven apagadas.
+  function pintarTira() {
+    var tt = t(), tira = $("tira-columnas");
+    tira.innerHTML = "";
+    var ocultas = ORD.filter(function (o) { return estado.visibles.indexOf(o.id) < 0; }).length +
+      DATOS.filter(function (d) { return estado.visibles.indexOf("d:" + d) < 0; }).length;
+    html("span", "tira-titulo", tt.tira.titulo(ocultas), tira);
+    function ficha(id, texto) {
+      var vis = estado.visibles.indexOf(id) >= 0;
+      var b = html("button", "ficha" + (vis ? " visible" : ""), null, tira);
+      b.type = "button";
+      b.setAttribute("aria-pressed", vis ? "true" : "false");
+      b.title = vis ? tt.tira.ocultar : tt.tira.mostrar;
+      html("span", "ficha-ojo", vis ? "●" : "○", b);
+      html("span", null, texto, b);
+      if (O[id]) b.style.setProperty("--tono", "hsl(" + O[id].hue + ",70%,58%)");
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (vis) quitarColumna(id); else estado.visibles.push(id);
+        redibujar();
+      });
+    }
+    ORD.forEach(function (o) { ficha(o.id, L(o.nombre)); });
+    html("span", "tira-sep", null, tira);
+    DATOS.forEach(function (d) { ficha("d:" + d, tt.datos[d]); });
+  }
+
   function redibujar() {
     guardarVista();
     fijado = null; ocultarDetalle(); cerrarMenus();
     dibujar();
     pintarSelectores();
+    pintarTira();
   }
   function mostrarColumna(colId) {
     if (colId !== "base" && estado.visibles.indexOf(colId) < 0) estado.visibles.push(colId);
@@ -1149,6 +1194,7 @@
     tt.nota.forEach(function (p) { html("p", null, p, nota); });
     pintarLeyenda();
     pintarSelectores();
+    pintarTira();
   }
 
   function pintarLeyenda() {
