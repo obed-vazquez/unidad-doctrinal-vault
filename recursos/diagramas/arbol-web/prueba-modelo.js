@@ -1314,17 +1314,26 @@ console.log('\n== Tradiciones en posturas repetidas y convergencias ==');
   comprobar('en una postura repetida, cada tradición solo recorre la rama donde está escrita',
     mezcladas.length === 0, mezcladas.slice(0, 3).join(' | '));
 
+  // La pregunta que lleva a Encarnacionismo se busca en los datos: su número
+  // cambia cada vez que se inserta una pregunta antes que ella en el documento.
+  const encarnacionismo = Object.values(datos.postures).find((p) => p.label === 'Encarnacionismo');
+  const qEnc = Object.keys(datos.questions).find((id) =>
+    datos.questions[id].answers.some((a) => a.target_posture_id === encarnacionismo.id));
+  const claveEnc = datos.questions[qEnc].answers
+    .find((a) => a.target_posture_id === encarnacionismo.id).key;
+
   const cat = resolverT('Catolicismo');
   const usuario = {};
   cat.alternativas.forEach((caminos) => {
-    Object.assign(usuario, caminos.find((resp) => resp.Q17 === 'B') || caminos[0]);
+    Object.assign(usuario, caminos.find((resp) => resp[qEnc] === claveEnc) || caminos[0]);
   });
   const rc = Arbol.Busqueda.coincidencia(cat, usuario);
   comprobar('convergencia «Encarnacionismo & Subordinacionismo»: quien sigue la rama de Encarnacionismo coincide al 100 % con Catolicismo',
-    usuario.Q17 === 'B' && rc.total > 0 && rc.coinciden === rc.total,
-    'Q17=' + usuario.Q17 + ' ' + rc.coinciden + '/' + rc.total);
-  // Q2 no tiene alternativas: cambiarla debe aparecer como diferencia. (Q17
-  // no sirve: con «A» se elige con razón la rama de Subordinacionismo.)
+    usuario[qEnc] === claveEnc && rc.total > 0 && rc.coinciden === rc.total,
+    qEnc + '=' + usuario[qEnc] + ' ' + rc.coinciden + '/' + rc.total);
+  // Q2 no tiene alternativas: cambiarla debe aparecer como diferencia. (La de
+  // Encarnacionismo no sirve: con la otra respuesta se elige con razón la rama
+  // de Subordinacionismo.)
   const otro = Object.assign({}, usuario, { Q2: usuario.Q2 === 'A' ? 'B' : 'A' });
   const ro = Arbol.Busqueda.coincidencia(cat, otro);
   comprobar('coincidencia reporta la pregunta en que difieren',

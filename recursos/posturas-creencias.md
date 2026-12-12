@@ -63,8 +63,8 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
       - Sí: Historicidad de Jesús*
         - Historicidad de Jesús* -> ¿Jesús de alguna manera, en algún momento afirmó ser igual al *Fundamento Último*? (¿Jesús afirmó ser Dios?)
           - No: ?
-            - ? -> ¿La evidencia de los milagros de Jesús es suficiente para concluir que realmente ocurrieron?
-              - No: ? {Judaísmo moderno/liberal (académico), Deísmo}
+            - ? -> ¿La evidencia de los hechos sobrenaturales atribuidos a Jesús es suficiente para concluir que realmente ocurrieron? (¿Jesús hizo cosas sobrenaturales?)
+              - No: ? {Judaísmo moderno/liberal (académico), Deísmo, Protestantismo liberal clásico, Racionalismo teológico}
               - Sí: ?
                 - ? -> ¿Jesucristo existió antes de su concepción humana? (¿Jesús ya existía antes de nacer?)
                   - Sí: Preexistencialismo*
@@ -88,13 +88,13 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                               - Sí -- sobrevivió a la crucifixión: Teoría del desmayo {Islam Ahmadí}
                               - No: Teoría de la sustitución {Islam Suní/Chiita}
           - Sí: ?
-            - ? -> ¿La evidencia de los milagros de Jesús es suficiente para concluir que realmente ocurrieron?
+            - ? -> ¿La evidencia de los hechos sobrenaturales atribuidos a Jesús es suficiente para concluir que realmente ocurrieron? (¿Jesús hizo cosas sobrenaturales?)
               - No: Naturalismo cristológico*
                 - Naturalismo cristológico* -> ¿Jesús fue un profeta?
                   - Sí: Profetismo naturalista*
                   - No: Reduccionismo histórico*
                     - Reduccionismo histórico* -> ¿Jesús fue un engañador?
-                      - Sí: Postura del Impostor {Judaísmo rabínico/talmúdico}
+                      - Sí: Postura del Impostor
                       - No: ?
                         - ? -> ¿Jesús fue solo un sabio?
                           - Sí: Postura del Maestro moral*
@@ -103,6 +103,9 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                               - Sí: Postura del Lunático
                               - No: Postura de la Leyenda
               - Sí: ?
+                - ? -> ¿Esos hechos sobrenaturales fueron milagros, es decir, obra del poder de Dios, y no hechicería? (¿Jesús hizo milagros y no hechicería?)
+                  - Sí: ?
+                  - No: Postura de la hechicería* {Judaísmo rabínico/talmúdico}
                 - ? -> ¿Los milagros (especialmente su resurrección) y demás evidencias funcionan como signos acreditativos de la identidad divina declarada de Jesús? (¿Jesús es Dios?)
                   - No: ?
                     - ? -> ¿Es Jesucristo un ser creado?
@@ -125,7 +128,7 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                                       - No: ?
                   - Sí: Encarnacionismo
                     - Encarnacionismo & Subordinacionismo -> ¿El uso normativo y litúrgico que Jesucristo hace de las Escrituras hebreas es evidencia suficiente para reconocer al menos las referencias como texto con inspiración u origen divino autoritativo? (¿Parte del Antiguo Testamento proviene de Dios?)
-                      - No: Teología Liberal / Racionalismo Teológico?
+                      - No: Rechazo veterotestamentario*
                       - Sí: ?
                         - ? -> ¿El reconocimiento de inspiración u origen divino se extiende al conjunto del Tanaj/TaNaKh (antiguo Testamento), y no solo a los libros expresamente citados? (¿Todo el Antiguo Testamento proviene de Dios?) { [[Is the Bible God’s Revelation_]] }
                           - No: Canon veterotestamentario restringido*
@@ -176,7 +179,7 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                                                           - No: ?
                                                       - No: ?
                                               - No: ?
-                                          - Sí: Pecado original {Bautistas}
+                                          - Sí: Pecado original
                                             - Pecado original -> ¿**Antes del Discernimiento** el humano sigue estando condenado debido a su estado de muerte (estado de “pecador”) aun sin haber cometido pecado? (¿Al morir un niño, va a un lugar diferente al cielo?)
                                               - Sí: Culpa original {Anglicanismo}
                                                 - Culpa original -> ¿Es posible infundirle “gracia” (un Don divino que es posible perder) salvadora con sacramentos como el bautismo regenerador? (¿El niño debe ser bautizado para ir al cielo, pero no le asegura la entrada?)
@@ -208,8 +211,8 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                                                           - Sí: Salvación Bautismal
                                                           - No: ? {Metodismo/Arminianismo, Movimiento de Santidad (Nazarenos), Pentecostalismo, Bautistas no calvinistas (incl. Bautistas Libres), Adventismo, Anabaptismo}
                                                     - Conversionismo -> ¿El volver a pecar después de esa conversión remueve del humano el derecho a entrar al cielo? (¿La Salvación se puede perder?) { [[La Perdida de la Salvación]] }
-                                                      - No: [[Conclusión de la Pérdida de la Salvación|Perseverancia de los Santos]] {Reformados/Presbiterianos, Bautistas (Bautistas del Sur, Bautistas reformados)}
-                                                      - Sí: Preservación Condicional de los Santos {Catolicismo, Ortodoxia (calcedonense), Luteranismo, Anglicanismo, Metodismo/Arminianismo, Pentecostalismo, Bautistas Libres, Adventismo, Anabaptismo}
+                                                      - No: [[Conclusión de la Pérdida de la Salvación|Perseverancia de los Santos]] {Reformados/Presbiterianos, Bautistas del Sur, Bautistas reformados}
+                                                      - Sí: Preservación Condicional de los Santos {Catolicismo, Ortodoxia (calcedonense), Luteranismo, Anglicanismo, Metodismo/Arminianismo, Movimiento de Santidad (Nazarenos), Pentecostalismo, Bautistas Libres, Adventismo, Anabaptismo}
                                                     - Conversionismo -> ¿Esa conversión es obra exclusiva de Dios, sin que el humano coopere en ella? (¿Dios produce la conversión sin ayuda del humano?)  { [[Monergismo.md]] }
                                                       - Sí: Monergismo {Reformados/Presbiterianos, Bautistas reformados, Luteranismo}
                                                       - No -- el humano aporta algo: Sinergismo {Catolicismo, Ortodoxia (calcedonense), Metodismo/Arminianismo, Movimiento de Santidad (Nazarenos), Pentecostalismo, Bautistas no calvinistas (incl. Bautistas Libres), Adventismo, Anabaptismo}
@@ -239,7 +242,7 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                         - Consustancialismo -> ¿Esa igualdad en sustancia con Dios es eterna —sin principio— y no adquirida a partir de algún momento (como su concepción, bautismo, resurrección o exaltación)? (¿Jesús siempre fue Dios?)
                           - Sí: Consustancialismo eterno*
                             - Consustancialismo eterno* -> ¿El Padre y el Hijo no son sujetos personalmente distintos, ni coexisten simultánea y eternamente, ni pueden relacionarse entre sí como un yo y un tú, pues son un único sujeto que se manifiesta sucesivamente bajo distintos modos o papeles? (¿Dios se transformó en Jesucristo y cuando habla con el Padre no habla con otra persona de la Trinidad, sino consigo mismo?) { [[Modalismo]], [[La Naturaleza de Dios — Posiciones sobre la Trinidad]] }
-                              - Sí: Modalismo / Unicitarismo / Unicitarianismo {Pentecostalismo unicitario (Iglesia Pentecostal Unida), Sabelianismo (histórico)}
+                              - Sí: Modalismo / Sabelianismo / Unicitarismo / Unicitarianismo {Pentecostalismo unicitario (Iglesia Pentecostal Unida)}
                               - No -- Aunque sean 2 personas distintas, ambos comparten una misma e idéntica sustancia divina: Trinitarianismo/Trinitarismo
                                 - Trinitarianismo/Trinitarismo -> ¿Jesús tuvo un cuerpo y naturaleza humana real?
                                   - No (solo apariencia): Docetismo
@@ -248,12 +251,12 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                                       - No: Apolinarismo
                                       - Sí: ?
                                         - ? -> ¿Las actividades atribuidas a la naturaleza divina (existir eternamente, hacer milagros, perdonar pecados) y aquellas atribuidas a la naturaleza humana (descansar, aprender, sufrir, morir) son atribuidas a una sola *hipóstasis* (sujeto personal), Jesucristo, sin que existan en él dos *hipóstasis* (sujetos personales) distintas que impliquen que lo que hace o padece la naturaleza humana no pueda atribuirse propiamente al sujeto divino, es decir, la misma *hipóstasis* (sujeto personal), Jesucristo, es quien perdona pecados y quien muere, aunque lo primero corresponda a su naturaleza divina y lo segundo a su naturaleza humana, y no a dos *hipóstasis* (sujetos personales) distintas? (¿Es la misma persona quien perdonó pecados y quien murió en la cruz?)
-                                          - No: Dualidad hipostática de Cristo* {Nestorianismo, Iglesia Asiria del Oriente (históricamente; hoy rechaza la etiqueta)}
+                                          - No: Dualidad hipostática de Cristo* / Nestorianismo {Iglesia Asiria del Oriente (históricamente; hoy rechaza la etiqueta)}
                                           - Sí: Monoprosopismo
                                             - Monoprosopismo -> ¿La naturaleza humana, al unirse con la divina, dejó de subsistir con sus propias propiedades —no por haber faltado, sino por haber sido transformada, absorbida o mezclada en el acto mismo de la unión—, de modo que el Cristo encarnado subsiste en una sola naturaleza, aun cuando provenga de dos? (¿la divinidad de Cristo anuló su humanidad?) { [[naturalezas-de-cristo]] }
                                               - Sí -- subsiste en una sola naturaleza, en la que lo humano queda absorbido por lo divino: Monofisismo / Eutiquianismo
-                                              - No -- Cristo conserva su naturaleza humana, Cristo es plenamente Dios y plenamente hombre: Diofisismo / Calcedonianismo / Miafisismo {Bautistas, Pentecostalismo trinitario, Adventismo, Anabaptismo}
-                                                - Diofisismo / Calcedonianismo / Miafisismo -> En el Getsemaní Cristo pedía al Padre pasará la copa, tenía la voluntad de morir mientras no quería hacerlo, ¿Tenía Jesucristo dos voluntades? (¿Jesús podía querer como hombre algo distinto de lo que quería como Dios, y aun así obedecer?) { [[naturalezas-de-cristo]] }
+                                              - No -- Cristo conserva su naturaleza humana, Cristo es plenamente Dios y plenamente hombre: Diofisismo / Calcedonianismo {Bautistas, Pentecostalismo trinitario, Adventismo, Anabaptismo}
+                                                - Diofisismo / Calcedonianismo -> En el Getsemaní Cristo pedía al Padre pasará la copa, tenía la voluntad de morir mientras no quería hacerlo, ¿Tenía Jesucristo dos voluntades? (¿Jesús podía querer como hombre algo distinto de lo que quería como Dios, y aun así obedecer?) { [[naturalezas-de-cristo]] }
                                                   - No -- el "querer" es acto de la persona— siendo Cristo una sola persona, quiere con un solo querer, y su humanidad no añade otro: Monotelitismo / monotelismo {Ortodoxia oriental (no calcedonense; una voluntad unida), Maronitas (históricamente)}
                                                   - Sí -- el "querer" es facultad de la naturaleza— una humanidad íntegra incluye su propio querer, que libremente se conforma al divino: [[diotelitismo#3-c-mo-operan-las-dos-voluntades-sin-entrar-en-conflicto|Diotelitismo]] {Ortodoxia (calcedonense), Catolicismo, Luteranismo, Anglicanismo, Reformados/Presbiterianos}
                           - No -- la adquirió en algún momento: Consustancialismo adquirido*
