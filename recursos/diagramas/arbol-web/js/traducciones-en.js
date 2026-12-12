@@ -45,8 +45,8 @@
       }
     },
     "Q4": {
-      "formal": "Is the evidence for the supernatural events attributed to Jesus sufficient to conclude that they actually occurred?",
-      "colloquial": "Did Jesus do supernatural things?",
+      "formal": "Is the evidence sufficient to conclude that Jesus performed supernatural deeds?",
+      "colloquial": "Did Jesus perform wonders?",
       "answers": {
         "A": {
           "label": "No"
@@ -137,8 +137,8 @@
       }
     },
     "Q12": {
-      "formal": "Is the evidence for the supernatural events attributed to Jesus sufficient to conclude that they actually occurred?",
-      "colloquial": "Did Jesus do supernatural things?",
+      "formal": "Is the evidence sufficient to conclude that Jesus performed supernatural deeds?",
+      "colloquial": "Did Jesus perform wonders?",
       "answers": {
         "A": {
           "label": "No"
@@ -193,14 +193,15 @@
       }
     },
     "Q17": {
-      "formal": "Were those supernatural events miracles, that is, the work of God's power, and not sorcery?",
-      "colloquial": "Did Jesus perform miracles and not sorcery?",
+      "formal": "Did those supernatural events come from God, and not from another source, such as witchcraft or occult powers?",
+      "colloquial": "Did Jesus' wonders come from God?",
       "answers": {
         "A": {
           "label": "Yes"
         },
         "B": {
-          "label": "No"
+          "label": "No",
+          "gloss": "came from witchcraft or another power outside of God"
         }
       }
     },
@@ -726,6 +727,18 @@
       }
     },
     "Q62": {
+      "formal": "Is the Son of a substance similar (homoiousios), though not identical, to that of the Father?",
+      "colloquial": "Is Jesus almost of the same substance as God?",
+      "answers": {
+        "A": {
+          "label": "Yes"
+        },
+        "B": {
+          "label": "No"
+        }
+      }
+    },
+    "Q63": {
       "formal": "Is that equality in substance with God eternal — without beginning — and not acquired at some point (such as His conception, baptism, resurrection, or exaltation)?",
       "colloquial": "Was Jesus always God?",
       "answers": {
@@ -738,7 +751,7 @@
         }
       }
     },
-    "Q63": {
+    "Q64": {
       "formal": "Is it the case that the Father and the Son are not personally distinct subjects, do not coexist simultaneously and eternally, and cannot relate to each other as an I and a Thou, since they are a single subject manifested successively under different modes or roles?",
       "colloquial": "Did God transform Himself into Jesus Christ, so that when He speaks to the Father He is speaking not to another person of the Trinity but to Himself?",
       "answers": {
@@ -751,7 +764,7 @@
         }
       }
     },
-    "Q64": {
+    "Q65": {
       "formal": "Did Jesus have a real human body and nature?",
       "answers": {
         "A": {
@@ -763,7 +776,7 @@
         }
       }
     },
-    "Q65": {
+    "Q66": {
       "formal": "Did Jesus have a complete rational human mind/soul?",
       "answers": {
         "A": {
@@ -774,7 +787,7 @@
         }
       }
     },
-    "Q66": {
+    "Q67": {
       "formal": "Are the activities attributed to the divine nature (eternally existing, performing miracles, forgiving sins) and those attributed to the human nature (resting, learning, suffering, dying) attributed to a single hypostasis (personal subject), Jesus Christ, without there being in him two distinct hypostases (personal subjects) that imply that what human nature does or suffers cannot be properly attributed to the divine subject, that is, the same hypostasis (personal subject), Jesus Christ, is the one who forgives sins and the one who dies, although the first corresponds to his divine nature and the second to his human nature, and not to two distinct hypostases (personal subjects)?",
       "colloquial": "Is it the same person who forgave sins and who died on the cross?",
       "answers": {
@@ -786,7 +799,7 @@
         }
       }
     },
-    "Q67": {
+    "Q68": {
       "formal": "Did human nature, by uniting with the divine, cease to subsist with its own properties - not because it had been lacking, but because it had been transformed, absorbed or mixed in the very act of union - so that the incarnate Christ subsists in one nature, even though it comes from two?",
       "colloquial": "Did Christ's divinity nullify his humanity?",
       "answers": {
@@ -800,7 +813,7 @@
         }
       }
     },
-    "Q68": {
+    "Q69": {
       "formal": "In Gethsemane, Christ asked the Father to take the cup away. He was willing to die, yet he did not want to do so. Did Jesus Christ have two wills?",
       "colloquial": "Could Jesus want as a man something other than what he wanted as God, and still obey?",
       "answers": {
@@ -814,7 +827,7 @@
         }
       }
     },
-    "Q69": {
+    "Q70": {
       "formal": "Has the cosmos (its matter, the elements that compose it, or the chain of events of which it is made) always existed, even though its order changes, so that it never had a first moment?",
       "colloquial": "Is the universe eternal?",
       "answers": {
@@ -827,7 +840,7 @@
         }
       }
     },
-    "Q70": {
+    "Q71": {
       "formal": "Did that first moment arise from nothing, without anything causing it?",
       "colloquial": "Did the universe appear out of nothing, without a cause?",
       "answers": {
@@ -840,7 +853,7 @@
         }
       }
     },
-    "Q71": {
+    "Q72": {
       "formal": "Does the universe go through phases that repeat over and over again (it becomes ordered and dissolves back into what composes it, or it rises and declines)?",
       "colloquial": "Does the universe repeat itself in cycles?",
       "answers": {
@@ -852,7 +865,7 @@
         }
       }
     },
-    "Q72": {
+    "Q73": {
       "formal": "Is the cosmos a beginningless chain of passing events, in which each event is caused by the previous one and comes to an end, with nothing permanent that composes the cosmos or from which it proceeds?",
       "colloquial": "Is the universe a beginningless chain of events with nothing permanent in them?",
       "answers": {
@@ -866,7 +879,7 @@
         }
       }
     },
-    "Q73": {
+    "Q74": {
       "formal": "Is the multiplicity of the cosmos an illusion superimposed on the Ultimate Ground, so that the Ultimate Ground alone is real?",
       "colloquial": "Is the universe just an illusion, and is the Ultimate Ground the only thing that is real?",
       "answers": {
@@ -878,7 +891,7 @@
         }
       }
     },
-    "Q74": {
+    "Q75": {
       "formal": "Is the matter of the cosmos (that in it which does not think) itself uncaused and eternal, and not something produced by the Ultimate Ground?",
       "colloquial": "Has the matter of the universe always existed without anything causing it to come into being?",
       "answers": {
@@ -891,7 +904,7 @@
         }
       }
     },
-    "Q75": {
+    "Q76": {
       "formal": "Among what is uncaused and eternal, is there, besides matter, any mind (something that thinks or is conscious)?",
       "colloquial": "Besides matter, is there any eternal mind?",
       "answers": {
@@ -903,7 +916,7 @@
         }
       }
     },
-    "Q76": {
+    "Q77": {
       "formal": "Is the order of the cosmos due to a mind, whether it shapes it, directs it, or draws it toward itself?",
       "colloquial": "Does a mind order the universe?",
       "answers": {
@@ -915,7 +928,7 @@
         }
       }
     },
-    "Q77": {
+    "Q78": {
       "formal": "Is everything uncaused and eternal a single substance, of which mind and matter are aspects, and not several independent realities?",
       "colloquial": "Is all that is eternal one single thing?",
       "answers": {
@@ -927,7 +940,7 @@
         }
       }
     },
-    "Q78": {
+    "Q79": {
       "formal": "Is that mind the soul of the cosmos, so that the cosmos is its own body, inseparable from it?",
       "colloquial": "Is the universe the body of that mind?",
       "answers": {
@@ -939,7 +952,7 @@
         }
       }
     },
-    "Q79": {
+    "Q80": {
       "formal": "Is that mind greater than the cosmos, so that the cosmos exists within it without exhausting it?",
       "colloquial": "Is that mind bigger than the universe?",
       "answers": {
@@ -951,7 +964,7 @@
         }
       }
     },
-    "Q80": {
+    "Q81": {
       "formal": "Did that mind shape matter, bringing it from disorder to order, and not only attract it as the end toward which it moves?",
       "colloquial": "Did that mind shape the universe?",
       "answers": {
@@ -964,7 +977,7 @@
         }
       }
     },
-    "Q81": {
+    "Q82": {
       "formal": "Is there, among what is uncaused and eternal, a principle of evil independent of that mind and opposed to it, evil by nature from all eternity, and not a being that became evil by its own choice?",
       "colloquial": "Is there a principle of evil that is as eternal as good?",
       "answers": {
@@ -976,7 +989,7 @@
         }
       }
     },
-    "Q82": {
+    "Q83": {
       "formal": "Are human minds uncaused and eternal, of the same species as the mind that formed the cosmos, and can they become like it?",
       "colloquial": "Is the human being of the same species as the one who formed the universe, and can he become like him?",
       "answers": {
@@ -1009,13 +1022,13 @@
     "P27": "Moral Teacher View*",
     "P29": "Lunatic View",
     "P30": "Legend View",
-    "P33": "Sorcery View*",
-    "P35": "Subordinationism",
+    "P32": "Miracles*",
+    "P33": "Sorcerer View*",
     "P36": "Christ-creaturism*",
     "P40": "Unitarianism",
     "P41": "Classical Unitarianism",
     "P46": "Incarnationism",
-    "P47": "Old Testament Rejection*",
+    "P47": "Old Testament Rejection* / Marcionism",
     "P49": "Restricted Old Testament Canon*",
     "P50": "Full Old Testament Canon*",
     "P52": "Red-Letter Christianity*",
@@ -1058,43 +1071,44 @@
     "P111": "Dynamic Inspiration / Thought Inspiration",
     "P112": "Mechanical Inspiration / Verbal Dictation",
     "P113": "Organic Inspiration / Concursive Inspiration / Confluent Inspiration",
-    "P118": "Homoiousianism / Semi-Arianism",
-    "P119": "Consubstantialism",
-    "P120": "Eternal Consubstantialism*",
-    "P121": "Modalism / Sabellianism / Oneness Theology",
-    "P122": "Trinitarianism",
-    "P123": "Docetism",
-    "P125": "Apollinarianism",
-    "P127": "Hypostatic Duality of Christ* / Nestorianism",
-    "P128": "Monoprosopism",
-    "P129": "Monophysitism / Eutychianism",
-    "P130": "Dyophysitism / Chalcedonianism",
-    "P131": "Monothelitism",
-    "P132": "Dyothelitism",
-    "P133": "Acquired consubstantialism*",
-    "P134": "Non-creationist cosmology*",
-    "P135": "Cosmos with a beginning*",
-    "P136": "Uncaused emergence* / Brute fact",
-    "P137": "Emanation with a beginning*",
-    "P138": "Eternity of the universe*",
-    "P139": "Cyclic cosmology",
-    "P140": "Non-cyclic cosmology*",
-    "P141": "Infinite regress",
-    "P142": "Permanent Ultimate Ground*",
-    "P143": "Acosmism / Vivartavada",
-    "P145": "Emanationism",
-    "P146": "Eternity of matter*",
-    "P147": "Materialism",
-    "P148": "Eternal mind and matter*",
-    "P150": "Impersonal pantheism*",
-    "P151": "Non-theistic dualism*",
-    "P152": "Ordering mind*",
-    "P154": "Providential pantheism*",
-    "P155": "Panentheism",
-    "P157": "Unmoved mover",
-    "P158": "Creatio ex materia",
-    "P159": "Absolute dualism",
-    "P161": "Eternal progression*",
+    "P118": "Subordinationism",
+    "P119": "Homoiousianism / Semi-Arianism",
+    "P121": "Consubstantialism",
+    "P122": "Eternal Consubstantialism*",
+    "P123": "Modalism / Sabellianism / Oneness Theology",
+    "P124": "Trinitarianism",
+    "P125": "Docetism",
+    "P127": "Apollinarianism",
+    "P129": "Hypostatic Duality of Christ* / Nestorianism",
+    "P130": "Monoprosopism",
+    "P131": "Monophysitism / Eutychianism",
+    "P132": "Dyophysitism / Chalcedonianism",
+    "P133": "Monothelitism",
+    "P134": "Dyothelitism",
+    "P135": "Acquired consubstantialism*",
+    "P136": "Non-creationist cosmology*",
+    "P137": "Cosmos with a beginning*",
+    "P138": "Uncaused emergence* / Brute fact",
+    "P139": "Emanation with a beginning*",
+    "P140": "Eternity of the universe*",
+    "P141": "Cyclic cosmology",
+    "P142": "Non-cyclic cosmology*",
+    "P143": "Infinite regress",
+    "P144": "Permanent Ultimate Ground*",
+    "P145": "Acosmism / Vivartavada",
+    "P147": "Emanationism",
+    "P148": "Eternity of matter*",
+    "P149": "Materialism",
+    "P150": "Eternal mind and matter*",
+    "P152": "Impersonal pantheism*",
+    "P153": "Non-theistic dualism*",
+    "P154": "Ordering mind*",
+    "P156": "Providential pantheism*",
+    "P157": "Panentheism",
+    "P159": "Unmoved mover",
+    "P160": "Creatio ex materia",
+    "P161": "Absolute dualism",
+    "P163": "Eternal progression*",
     "PR1": "Existence"
   },
   "traditions": {

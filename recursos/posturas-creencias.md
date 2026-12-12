@@ -63,7 +63,7 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
       - Sí: Historicidad de Jesús*
         - Historicidad de Jesús* -> ¿Jesús de alguna manera, en algún momento afirmó ser igual al *Fundamento Último*? (¿Jesús afirmó ser Dios?)
           - No: ?
-            - ? -> ¿La evidencia de los hechos sobrenaturales atribuidos a Jesús es suficiente para concluir que realmente ocurrieron? (¿Jesús hizo cosas sobrenaturales?)
+            - ? -> ¿La evidencia es suficiente para concluir que Jesús realizó hechos sobrenaturales? (¿Jesús hizo prodigios?)
               - No: ? {Judaísmo moderno/liberal (académico), Deísmo, Protestantismo liberal clásico, Racionalismo teológico}
               - Sí: ?
                 - ? -> ¿Jesucristo existió antes de su concepción humana? (¿Jesús ya existía antes de nacer?)
@@ -88,7 +88,7 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                               - Sí -- sobrevivió a la crucifixión: Teoría del desmayo {Islam Ahmadí}
                               - No: Teoría de la sustitución {Islam Suní/Chiita}
           - Sí: ?
-            - ? -> ¿La evidencia de los hechos sobrenaturales atribuidos a Jesús es suficiente para concluir que realmente ocurrieron? (¿Jesús hizo cosas sobrenaturales?)
+            - ? -> ¿La evidencia es suficiente para concluir que Jesús realizó hechos sobrenaturales? (¿Jesús hizo prodigios?)
               - No: Naturalismo cristológico*
                 - Naturalismo cristológico* -> ¿Jesús fue un profeta?
                   - Sí: Profetismo naturalista*
@@ -103,13 +103,13 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                               - Sí: Postura del Lunático
                               - No: Postura de la Leyenda
               - Sí: ?
-                - ? -> ¿Esos hechos sobrenaturales fueron milagros, es decir, obra del poder de Dios, y no hechicería? (¿Jesús hizo milagros y no hechicería?)
-                  - Sí: ?
-                  - No: Postura de la hechicería* {Judaísmo rabínico/talmúdico}
+                - ? -> ¿Esos hechos sobrenaturales provenían de Dios, y no de otra fuente como la hechicería o poderes ocultos? (¿Los prodigios de Jesús venían de Dios?)
+                  - Sí: Milagros*
+                  - No -- provenían de hechicería u otro poder ajeno a Dios: Postura del hechicero* {Judaísmo rabínico/talmúdico}
                 - ? -> ¿Los milagros (especialmente su resurrección) y demás evidencias funcionan como signos acreditativos de la identidad divina declarada de Jesús? (¿Jesús es Dios?)
                   - No: ?
                     - ? -> ¿Es Jesucristo un ser creado?
-                      - No: Subordinacionismo
+                      - No: ?
                       - Sí: Cristo-creaturismo*
                         - Cristo-creaturismo* -> ¿Fue Jesucristo en algún punto inferior y subordinado al *Fundamento Último*? (¿Fue Jesús inferior a Dios?)
                           - No: ?
@@ -127,8 +127,8 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                                           - No: ?
                                       - No: ?
                   - Sí: Encarnacionismo
-                    - Encarnacionismo & Subordinacionismo -> ¿El uso normativo y litúrgico que Jesucristo hace de las Escrituras hebreas es evidencia suficiente para reconocer al menos las referencias como texto con inspiración u origen divino autoritativo? (¿Parte del Antiguo Testamento proviene de Dios?)
-                      - No: Rechazo veterotestamentario*
+                    - Encarnacionismo -> ¿El uso normativo y litúrgico que Jesucristo hace de las Escrituras hebreas es evidencia suficiente para reconocer al menos las referencias como texto con inspiración u origen divino autoritativo? (¿Parte del Antiguo Testamento proviene de Dios?)
+                      - No: Rechazo veterotestamentario* / Marcionismo
                       - Sí: ?
                         - ? -> ¿El reconocimiento de inspiración u origen divino se extiende al conjunto del Tanaj/TaNaKh (antiguo Testamento), y no solo a los libros expresamente citados? (¿Todo el Antiguo Testamento proviene de Dios?) { [[Is the Bible God’s Revelation_]] }
                           - No: Canon veterotestamentario restringido*
@@ -237,7 +237,10 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                                           - Sí: ?
                                           - No: Postura de la inspiración bíblica
                     - Encarnacionismo -> ¿Fue Jesús, en algún momento, en sustancia, igual a Dios y, por tanto, poseyó una naturaleza divina? (¿Dios es la misma sustancia que Jesús?) { [[La Naturaleza de Dios — Posiciones sobre la Trinidad]] }
-                      - No: Homoiousianismo / Semi-Arrianismo
+                      - No: Subordinacionismo
+                        - Subordinacionismo -> ¿El Hijo es de una sustancia semejante (homoiousios), aunque no idéntica, a la del Padre? (¿Jesús es casi de la misma sustancia que Dios?)
+                          - Sí: Homoiousianismo / Semi-Arrianismo
+                          - No: ?
                       - Sí: Consustancialismo
                         - Consustancialismo -> ¿Esa igualdad en sustancia con Dios es eterna —sin principio— y no adquirida a partir de algún momento (como su concepción, bautismo, resurrección o exaltación)? (¿Jesús siempre fue Dios?)
                           - Sí: Consustancialismo eterno*
