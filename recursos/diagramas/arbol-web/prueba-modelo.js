@@ -123,7 +123,12 @@ const destinosQ1 = datos.questions.Q1.answers.map((r) => grafo.idDePostura(r.tar
 comprobar('Q1 revela las dos posturas destino, no solo la elegida',
   destinosQ1.length === 2 && destinosQ1.every((id) => visibles.has(id)),
   destinosQ1.join(',') + ' | visibles=' + Array.from(visibles).join(','));
-comprobar('no se filtran nietos sin responder', !visibles.has('T:P2') && !visibles.has('T:P3'));
+const nietosQ1 = datos.questions.Q1.answers
+  .flatMap((r) => datos.postures[r.target_posture_id].question_axes || [])
+  .flatMap((qid) => datos.questions[qid].answers)
+  .map((r) => grafo.idDePostura(r.target_posture_id));
+comprobar('no se filtran nietos sin responder',
+  nietosQ1.length > 0 && nietosQ1.every((id) => !visibles.has(id)), nietosQ1.join(','));
 
 // Una postura partida enseña su pregunta colgante igual que una tarjeta
 // unificada enseña la suya: el nodo convergente debe aparecer sin responder.
@@ -880,18 +885,29 @@ comprobar('renombrar una postura no toca el JSON canónico',
   datos.postures.P8.label !== 'Socinianismo nombrado'
   && mezclado.postures.P8.label === 'Socinianismo nombrado');
 const md = Arbol.Edits.aMarkdown(datos);
+const primerRenglon = datos.postures[datos.root_postures[0]].label
+  + ' -> ' + datos.questions[datos.root_questions[0]].formal_text;
 comprobar('el export Markdown arranca como el documento fuente',
-  md.indexOf('## Árbol de Decisión:') !== -1 && md.indexOf('Creacionismo') !== -1);
-// Cada pregunta con documento de análisis: su línea lleva, después del texto,
-// los mismos wikilinks que trae el dataset.
+  md.indexOf('## Árbol de Decisión:') !== -1 && md.indexOf('- ' + primerRenglon) !== -1,
+  primerRenglon);
 const lineasMd = md.split('\n');
-const conAnalisis = Object.values(datos.questions)
+// Cada pregunta con documento de análisis: su línea lleva, después del texto,
+// los mismos wikilinks que trae el dataset. Si la raíz del documento no tiene
+// análisis, se le presta el de otra pregunta para que también quede cubierta.
+const datosEnlace = JSON.parse(JSON.stringify(datos));
+const raizEnlace = datosEnlace.questions[datos.root_questions[0]];
+if (!(raizEnlace.wikilinks || []).length) {
+  raizEnlace.wikilinks = Object.values(datosEnlace.questions)
+    .find((q) => (q.wikilinks || []).length).wikilinks;
+}
+const lineasEnlace = Arbol.Edits.aMarkdown(datosEnlace).split('\n');
+const conAnalisis = Object.values(datosEnlace.questions)
   .filter((q) => (q.wikilinks || []).length);
-const sinEnlace = conAnalisis.filter((q) => !lineasMd.some((linea) =>
+const sinEnlace = conAnalisis.filter((q) => !lineasEnlace.some((linea) =>
   linea.indexOf(' -> ' + q.formal_text) !== -1
   && q.wikilinks.every((w) => linea.indexOf('[[' + w.target) > linea.indexOf(q.formal_text))));
 comprobar('el export conserva los wikilinks de cada pregunta, incluida la raíz',
-  conAnalisis.some((q) => q.id === 'Q1') && sinEnlace.length === 0,
+  conAnalisis.indexOf(raizEnlace) !== -1 && sinEnlace.length === 0,
   conAnalisis.length + ' con análisis; faltan: ' + sinEnlace.map((q) => q.id).join(','));
 // Las respuestas de una pregunta salen bajo ella y al mismo nivel, y una
 // pregunta compartida se escribe una sola vez, tras introducir sus orígenes.
@@ -1253,8 +1269,27 @@ console.log('\n== Tradiciones por respuesta (cuestionario) ==');
   comprobar('las respuestas sin tradiciones directas heredan las de su rama',
     debeHeredar.length > 0 && sinHerencia.length === 0,
     debeHeredar.length + ' casos; fallan ' + sinHerencia.map((a) => a.id).join(','));
-  comprobar('cada respuesta de Q1 reúne tradiciones de su rama',
-    respuestasQ1.every((r) => (porRespuesta['Q1:' + r.key] || []).length > 0),
+  // Lo esperado sale de recorrer la rama: una respuesta sin tradiciones en
+  // toda su rama (p. ej. Miticismo) debe quedar vacía.
+  const deLaRama = (r) => {
+    const nombres = new Set();
+    const vistos = new Set();
+    const porVer = [g.idDePostura(r.target_posture_id)];
+    while (porVer.length) {
+      const id = porVer.pop();
+      if (vistos.has(id)) continue;
+      vistos.add(id);
+      const n = g.nodos.get(id);
+      ((n.posturaId && datos.postures[n.posturaId].traditions) || []).forEach((t) => {
+        if (t.name && !t.is_note && datos.traditions_index[t.name]) nombres.add(t.name);
+      });
+      n.salidas.forEach((x) => porVer.push(x.hasta));
+    }
+    return Array.from(nombres).sort().join('|');
+  };
+  comprobar('cada respuesta de Q1 reúne las tradiciones de su rama',
+    respuestasQ1.some((r) => deLaRama(r)) && respuestasQ1.every((r) =>
+      Array.from(new Set(porRespuesta['Q1:' + r.key] || [])).sort().join('|') === deLaRama(r)),
     respuestasQ1.map((r) => r.key + '=' + (porRespuesta['Q1:' + r.key] || []).length).join(','));
   const ubicadas = new Set();
   Object.values(datos.postures).forEach((p) => (p.traditions || []).forEach((t) => {
