@@ -15,14 +15,16 @@
 
 2. **Hay un solo Dios,**   
    1. **Y el Hijo no comparte su esencia divina plena.**  
-   1. El Hijo no era divino poar naturaleza: fue un hombre exaltado o "adoptado" como Hijo de Dios en un momento histórico  
+   1. El Hijo no era divino por naturaleza: fue un hombre exaltado o "adoptado" como Hijo de Dios en un momento histórico  
       1. *Ebionitas (siglos I–II) — Jesús fue un hombre justo sobre quien el Espíritu descendió en el bautismo.*  
       2. *Teodoto de Bizancio (siglo II) — primer adopcionista documentado, excomulgado por el obispo Víctor de Roma.*  
       3. *Pablo de Samosata (siglo III) — obispo de Antioquía, condenado en el Concilio de Antioquía (268 d.C.).*  
       4. *Adopcionismo carolingio — Elipando de Toledo y Félix de Urgel (siglos VIII–IX), condenados en los Concilios de Ratisbona (792) y Frankfurt (794).*  
-      5. *Teología Liberal moderna — corrientes del Jesuismo histórico-crítico que reducen a Cristo a un maestro moral exaltado.*
+      5. *Teología liberal protestante (Schleiermacher, Ritschl, Harnack; siglos XIX–XX) — Jesús fue solo un hombre con una conciencia de Dios única; no enseña una adopción en un momento puntual ni divinidad por naturaleza.*  
+      6. *Socinianismo (Fausto Socino, siglo XVI) — Cristo no preexistió: comenzó a existir en su concepción virginal y fue exaltado por Dios tras su resurrección; no es Dios por naturaleza.*  
+      7. *Joseph Priestley (siglo XVIII) — unitario psilantropista: niega la preexistencia de Cristo; fue solo un hombre.Teología Liberal moderna — corrientes del Jesuismo histórico-crítico que reducen a Cristo a un maestro moral exaltado.*
 
-      6. # Contraargumentos:
+      8. # Contraargumentos:
 
          1) Jn 1:1 — "En el principio era el Verbo, y el Verbo era con Dios, y el Verbo era Dios." — el Logos preexiste eternamente a la encarnación; no comenzó su existencia en el bautismo ni en ningún momento histórico.  
          2) Jn 1:14 — "Y el Verbo se hizo carne, y habitó entre nosotros" — la encarnación presupone preexistencia: algo que ya existía *se hizo* carne; no surgió en ella.  
@@ -47,11 +49,11 @@
          8) Lógica: El arrianismo produce un ser que merece adoración (He 1:6 — "adórenle todos los ángeles de Dios") pero que no es Dios — lo cual equivale a idolatría según el estándar bíblico (Éx 20:3-5). O Cristo es Dios, o el NT enseña adoración idolátrica.  
          9) Específico a Col 1:15: "primogénito de toda creación" — *prōtotokos* significa preeminencia en rango, no primero en ser creado (cf. Sal 89:27, donde David es llamado *prōtotokos* sobre reyes que existían antes que él). El versículo siguiente (Col 1:16) confirma que el Hijo *creó* todo, lo que lo excluye del conjunto de lo creado.  
    2. Dios es estrictamente una sola persona (el Padre); el Hijo es divino en sentido funcional o derivado pero no comparte la esencia del Padre; el Espíritu Santo no es una persona sino el poder de Dios  
-      1. *Socinianismo (Fausto Socino, siglo XVI) — Cristo preexistió pero no es Dios en sentido esencial.*  
-      2. *Unitarismo liberal (siglos XVII–XIX) — Locke, Newton, Priestley. En su versión extrema niega toda divinidad sustantiva a Cristo.*  
-      3. *Iglesia Unitaria Universalista (forma contemporánea) — ha abandonado en gran parte el cristocentrismo.*  
-      4. *Algunos grupos Restauracionistas y bíblicos no trinitarios.*  
-      5. Contraargumentos:  
+   3. *Socinianismo (Fausto Socino, siglo XVI) — Cristo preexistió pero no es Dios en sentido esencial.*  
+      1. *Unitarismo antitrinitario de los siglos XVII–XVIII — Isaac Newton, John Locke. Cristo es divino en sentido derivado, no por esencia (Priestley, que negaba toda divinidad, va en el punto anterior).Unitarismo liberal (siglos XVII–XIX) — Locke, Newton, Priestley. En su versión extrema niega toda divinidad sustantiva a Cristo.*  
+      2. *Iglesia Unitaria Universalista (forma contemporánea) — ha abandonado en gran parte el cristocentrismo.*  
+      3. *Algunos grupos Restauracionistas y bíblicos no trinitarios.*  
+      4. Contraargumentos:  
          1) Jn 17:3 — "que te conozcan a ti, el único Dios verdadero, y a Jesucristo, a quien has enviado." — los unitarios usan este texto para excluir al Hijo de la divinidad; sin embargo, el mismo evangelio de Juan llama al Hijo *Dios* dos veces en el mismo libro (1:1; 20:28). La distinción entre el Padre y el Hijo enviado no implica exclusión ontológica del Hijo.  
          2) 1 Co 8:6 — "para nosotros, sin embargo, solo hay un Dios, el Padre... y un Señor, Jesucristo." — Pablo reserva *theos* al Padre y *kyrios* al Hijo; pero en el AT *Kyrios* traduce *Yahweh* (cf. Jl 2:32 citado en Ro 10:13 aplicado a Cristo). Aplicar el nombre del pacto de Dios a Cristo es identificarlo con la divinidad plena del AT.  
          3) Is 9:6 — "se llamará... Dios Fuerte, Padre Eterno" — títulos que el Unitarismo no puede aplicar al Hijo sin contradecir su propio principio de que el Padre es el único Dios verdadero.  

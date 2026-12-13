@@ -2,7 +2,7 @@
 
 1. # Cuestionario
 
-   Estas preguntas están diseñadas para ayudarte a meditar en cada una de estos temas, puedes tomar el cuestionario copiando la hoja de cálculo ([Preguntas de Pensamiento crítico y racionalidad](https://docs.google.com/spreadsheets/d/1ETh6yOPrbYva2o8-kyaW1VuAB9sQyVBoUQ7SyOAa68c/edit?gid=0#gid=0)) en tu cuenta y respondiendo cada una de ellas. Toma tu tiempo y se honest@ contigo mism@
+   Estas preguntas están diseñadas para ayudarte a meditar en cada uno de estos temas; puedes tomar el cuestionario copiando la hoja de cálculo ([Preguntas de Pensamiento crítico y racionalidad](https://docs.google.com/spreadsheets/d/1ETh6yOPrbYva2o8-kyaW1VuAB9sQyVBoUQ7SyOAa68c/edit?gid=0#gid=0)) en tu cuenta y respondiendo cada una de ellas. Toma tu tiempo y sé honest@ contigo mism@.
 
 | Rama | Categoria | Tema | Respuesta | Pregunta |
 | :---- | :---- | :---- | ----- | :---- |
@@ -26,7 +26,12 @@
 
    
 
-2. 
+2. Flexibilidad de Perspectiva  
+   1. Rigidez mental  
+   2. Desprenderte de discursos y formar ideas propias porque hacen sentido y no porque alguien con quien congenio las dijo.  
+   3. No tener miedo de cambiar de opinión.  
+   4. la **ilusión del fin de la historia** (*end of history illusion*) *Jordi Quoidbach, Daniel Gilbert y Timothy Wilson* *Science* article en 2013   
+   5. asdddadad
 
 3. # ![][image1]
 
