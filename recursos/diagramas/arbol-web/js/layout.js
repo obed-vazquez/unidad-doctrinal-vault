@@ -517,13 +517,15 @@
     cacheAncho.clear();
   }
 
-  function regresionIsotonica(deseados) {
+  /* `pesosDe` (opcional) da a cada caja cuánto se resiste a moverse; sin él
+     todas pesan lo mismo. */
+  function regresionIsotonica(deseados, pesosDe) {
     var valores = [];
     var pesos = [];
     var conteos = [];
     for (var i = 0; i < deseados.length; i++) {
       var valor = deseados[i];
-      var peso = 1;
+      var peso = pesosDe ? pesosDe[i] : 1;
       var conteo = 1;
       while (valores.length && valores[valores.length - 1] > valor) {
         var v = valores.pop();
@@ -544,7 +546,7 @@
     return salida;
   }
 
-  function colocarFila(fila, deseados, tamanos, posiciones) {
+  function colocarFila(fila, deseados, tamanos, posiciones, pesos) {
     var desplazamientos = [];
     var acumulado = 0;
     fila.forEach(function (id) {
@@ -554,7 +556,7 @@
     var ajustados = deseados.map(function (valor, indice) {
       return valor - desplazamientos[indice];
     });
-    var resueltos = regresionIsotonica(ajustados);
+    var resueltos = regresionIsotonica(ajustados, pesos);
     fila.forEach(function (id, indice) {
       posiciones.get(id).x = resueltos[indice] + desplazamientos[indice];
     });
@@ -979,6 +981,44 @@
     return actual < mejor ? construirFilas() : null;
   }
 
+  /* Una flecha que salta niveles (típica de una convergencia) se dibuja como
+     un solo segmento recto, pero el orden de las filas la representa con
+     nodos virtuales, uno por nivel intermedio. Si esos nodos quedan lejos de
+     la recta, las cajas vecinas se acomodan respecto a un camino que no se
+     dibuja y la recta real las atraviesa. Aquí cada nodo virtual se lleva al
+     punto de la recta en su nivel, con mucho más peso que las cajas reales:
+     así las vecinas se apartan hacia su lado de la flecha y el orden de la
+     fila se conserva. */
+  var PESO_VIRTUAL_EN_RECTA = 1000;
+  function enderezarAristasLargas(porRango, largas, tamanos, posiciones) {
+    var deseadoDe = new Map();
+    for (var pasada = 0; pasada < 8; pasada++) {
+      deseadoDe.clear();
+      largas.forEach(function (larga) {
+        var desde = posiciones.get(larga.desde);
+        var hasta = posiciones.get(larga.hasta);
+        var x0 = desde.x + tamanos.get(larga.desde).ancho / 2;
+        var y0 = desde.y + tamanos.get(larga.desde).alto;
+        var x1 = hasta.x + tamanos.get(larga.hasta).ancho / 2;
+        var y1 = hasta.y;
+        larga.virtuales.forEach(function (id) {
+          var t = y1 === y0 ? 0 : (posiciones.get(id).y - y0) / (y1 - y0);
+          deseadoDe.set(id, x0 + (x1 - x0) * t - tamanos.get(id).ancho / 2);
+        });
+      });
+      porRango.forEach(function (fila) {
+        if (!fila.some(function (id) { return deseadoDe.has(id); })) return;
+        var deseados = fila.map(function (id) {
+          return deseadoDe.has(id) ? deseadoDe.get(id) : posiciones.get(id).x;
+        });
+        var pesos = fila.map(function (id) {
+          return deseadoDe.has(id) ? PESO_VIRTUAL_EN_RECTA : 1;
+        });
+        colocarFila(fila, deseados, tamanos, posiciones, pesos);
+      });
+    }
+  }
+
   function mediana(valores) {
     if (!valores.length) return null;
     var orden = valores.slice().sort(function (a, b) { return a - b; });
@@ -1047,6 +1087,7 @@
        cruzarse aunque ningún par de vecinos del mismo nivel esté invertido. */
     tamanos = new Map(tamanos);
     var dummies = [];
+    var largas = [];
     aristasIds.forEach(function (aristaId) {
       var arista = grafo.aristas.get(aristaId);
       if (!arista || !rango.has(arista.desde) || !rango.has(arista.hasta)) return;
@@ -1060,6 +1101,8 @@
       var iy = origEnt.indexOf(arista.desde);
       if (iy !== -1) origEnt.splice(iy, 1);
       var prev = arista.desde;
+      var larga = { desde: arista.desde, hasta: arista.hasta, virtuales: [] };
+      largas.push(larga);
       for (var rd = r0 + 1; rd < r1; rd++) {
         var did = '__d:' + aristaId + ':' + rd;
         tamanos.set(did, { ancho: 16, alto: 0 });
@@ -1070,6 +1113,7 @@
         entradas.get(did).push(prev);
         porRango[rd].push(did);
         dummies.push(did);
+        larga.virtuales.push(did);
         prev = did;
       }
       salidas.get(prev).push(arista.hasta);
@@ -1187,6 +1231,8 @@
     reducirCruces(segsReales, porRango, tamanos, posiciones, fijados || {}, rango);
     ordenarFilasPorX(porRango, posiciones);
     separarCajasPorNivel(porRango, tamanos, posiciones, fijados || {});
+
+    enderezarAristasLargas(porRango, largas, tamanos, posiciones);
 
     /* Los nodos virtuales ya cumplieron: no se dibujan, y de aquí en adelante
        solo ocuparían el hueco al que una caja real podría moverse. */
