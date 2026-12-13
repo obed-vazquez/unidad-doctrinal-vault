@@ -269,19 +269,43 @@ def split_origins(value: str) -> list[str]:
     return [part.strip() for part in value.split("&") if part.strip()]
 
 
+def strip_comments(line: str, inside: bool) -> tuple[str, bool]:
+    """Quita de la línea lo que esté en comentarios `<!-- ... -->`.
+
+    `inside` indica si la línea empieza dentro de un comentario abierto antes;
+    se devuelve el texto restante y si el comentario sigue abierto al final.
+    """
+
+    kept = ""
+    while line:
+        before, marker, line = line.partition("-->" if inside else "<!--")
+        if not inside:
+            kept += before
+        if marker:
+            inside = not inside
+    return kept, inside
+
+
 def extract_tree_items(markdown: str) -> list[SourceItem]:
-    """Extrae solo las líneas de lista que pertenecen al árbol de decisión."""
+    """Extrae solo las líneas de lista que pertenecen al árbol de decisión.
+
+    Lo que esté entre `<!--` y `-->` dentro del árbol no se lee.
+    """
 
     in_tree = False
+    in_comment = False
+    comment_line = 0
     items: list[SourceItem] = []
     for line_number, line in enumerate(markdown.splitlines(), start=1):
-        if line.strip() == TREE_HEADER:
-            in_tree = True
-            continue
-        if in_tree and line.startswith("#"):
-            break
         if not in_tree:
+            in_tree = line.strip() == TREE_HEADER
             continue
+        was_in_comment = in_comment
+        line, in_comment = strip_comments(line, in_comment)
+        if in_comment and not was_in_comment:
+            comment_line = line_number
+        if line.startswith("#"):
+            break
 
         match = LIST_ITEM.match(line)
         if not match:
@@ -296,6 +320,8 @@ def extract_tree_items(markdown: str) -> list[SourceItem]:
             )
         )
 
+    if in_comment:
+        raise ValueError(f"El comentario abierto en la línea {comment_line} no se cierra con '-->'.")
     if not items:
         raise ValueError(f"No se encontró la sección {TREE_HEADER!r} ni líneas de árbol.")
     return items

@@ -21,7 +21,8 @@ La indentación expresa anidamiento. El nombre de postura repetido al inicio de 
   - Lo normal es anotarla en hojas. Se anota en una postura intermedia cuando ahí se detiene: es lo más bajo que sostiene y no aparece anotada en nada que cuelgue de esa postura, por ningún eje. Si ya aparece más abajo, esa anotación de abajo la incluye y no se repite arriba.
   - Tradiciones divididas: algunas tradiciones agrupan iglesias o corrientes que, a partir de cierta pregunta, responden distinto. La tradición se anota en la última postura en que todos sus grupos coinciden, y cada grupo, con nombre propio, se anota más abajo en la rama que sostiene, con estas mismas reglas, hasta llegar incluso a una hoja. Ejemplo: `X` anotada en la postura A, su grupo `X-α` en B y su grupo `X-β` en C (B y C debajo de A) significa que toda la tradición sostiene A, que α además sostiene B y β además C; no que `X` sostenga cualquier otra postura D que cuelgue de A.
 - `[[]]` enlace wikilink a documentos de descripción/desarrollo de postura o pregunta
-- `&`   pregunta compartida por varias posturas: `Teísmo & Deísmo -> ¿Jesucristo realmente existió?`. Es un punto de convergencia: ramas distintas vuelven a unirse en un mismo nodo.
+- `<!-- -->` comentario: lo que encierra, en una o varias líneas, no aparece en el visor
+- `&`   pregunta compartida por varias posturas: `Teísmo & Deísmo -> ¿Jesucristo realmente existió?`. Es un punto de convergencia: ramas distintas vuelven a unirse en un mismo nodo. Se llega a la pregunta desde cualquiera de las posturas nombradas, no desde todas a la vez.
 - `~`   al inicio de un sinónimo (tras `/`): ese sinónimo no se usa para buscar definiciones externas (p. ej. Wikipedia), porque suelto significa otra cosa (`Inspiracionalismo Mecánico / ~Dictado`). No se muestra en el visor ni cambia la identidad de la postura: citarla sin la marca sigue siendo la misma postura.
 
 ## Particularidad estructural: no es un árbol binario estricto
@@ -33,7 +34,7 @@ Consecuencias para quien lea o edite el archivo:
 3. Al insertar un nodo hay que decidir primero **a qué eje pertenece**; colgar una pregunta de un eje ajeno puede romper la coherencia del recorrido.
 4. Las respuestas no siempre son Sí/No literal: pueden ir glosadas para desambiguar (`No (solo apariencia):`, `No -- Solo una:`, `No -- Dos naturalezas distintas...:`). La glosa forma parte de la arista.
 5. Las respuestas pueden ser un listado de posturas no solo `Sí` vs. `No`, pero se prefiere fuertemente que sean binarias.
-6. Varias aristas pueden desembocar en **una misma postura**, no solo en una misma pregunta (`&`). Basta con que la respuesta repita el nombre de una postura que ya aparece en otra parte del árbol (o uno de sus sinónimos separados por `/`): ambas aristas apuntan al mismo nodo, y las preguntas que cuelguen de esa postura se escriben una sola vez, en cualquiera de sus apariciones. Ejemplo: `Edad de responsabilidad` se alcanza tanto negando el pecado original como afirmándolo sin culpa original. Excepciones: los `?` nunca se unen entre sí (cada uno es un hueco distinto), y si la postura repetida está dentro de su propio subárbol, el visor la trata como nodo aparte para no formar un ciclo.
+6. Varias aristas pueden desembocar en **una misma postura**, no solo en una misma pregunta (`&`). Se llega a la postura por cualquiera de esas aristas: basta con recorrer una de ellas; no hace falta responder ambas ramas. Basta con que la respuesta repita el nombre de una postura que ya aparece en otra parte del árbol (o uno de sus sinónimos separados por `/`): ambas aristas apuntan al mismo nodo, y las preguntas que cuelguen de esa postura se escriben una sola vez, en cualquiera de sus apariciones. Ejemplo: `Edad de responsabilidad` se alcanza tanto negando el pecado original como afirmándolo sin culpa original. Excepciones: los `?` nunca se unen entre sí (cada uno es un hueco distinto), y si la postura repetida está dentro de su propio subárbol, el visor la trata como nodo aparte para no formar un ciclo.
 
 ## Criterios de diseño de nodos
 - Un nodo por afirmación, no por pieza de evidencia; la evidencia se acumula dentro del nodo al desarrollarlo.
@@ -56,57 +57,58 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
 
 
 ## Árbol de Decisión:
-- Existencia -> ¿El cosmos fue creado `ex nihilo` (de la nada) por el *Fundamento Último*, el cual es incausado y, por tanto, necesariamente eterno? (¿El universo fue causado por un Creador?) { [[La inexistencia de un Dios creador]] }
-  - Sí: Creacionismo cosmológico* / Teísmo filosófico
-    - Creacionismo cosmológico* / Teísmo filosófico -> ¿Jesucristo realmente existió?
-      - No: Miticismo
-      - Sí: Historicidad de Jesús*
-        - Historicidad de Jesús* -> ¿Jesús de alguna manera, en algún momento afirmó ser igual al *Fundamento Último*? (¿Jesús afirmó ser Dios?)
-          - No: ?
-            - ? -> ¿La evidencia de los milagros de Jesús es suficiente para concluir que realmente ocurrieron?
-              - No: ? {Judaísmo moderno/liberal (académico), Deísmo}
-              - Sí: ?
-                - ? -> ¿Jesucristo existió antes de su concepción humana? (¿Jesús ya existía antes de nacer?)
-                  - Sí: Preexistencialismo*
-                    - Preexistencialismo* -> ¿Fue Jesucristo la primera y más alta de las criaturas, de rango superior a toda otra, y por medio de la cual se hizo todo lo demás? (¿Jesús fue la primera criatura?) { [[La Naturaleza de Dios — Posiciones sobre la Trinidad]] }
-                      - Sí: Arrianismo
-                        - Arrianismo -> ¿Es Jesús identificado como el Arcángel Miguel? { [[Jehovah Witnesses]] }
-                          - Sí: [[El Arrianismo de TJ|Arrianismo de los JW (Testigos de Jehová)]]
-                          - No: Arrianismo Clásico {Arrianismo germánico (godos, vándalos, lombardos; histórico)}
-                      - No: ?
-                  - No: Psilantropismo
-                    - Psilantropismo -> ¿Dios adoptó a Jesucristo como hijo posteriormente (p. ej., en su bautismo)?
-                      - Sí: Adopcionismo {Ebionismo}
-                      - No: ?
-                        - ? -> ¿Jesucristo murió en la crucifixión?
-                          - Sí: ?
-                            - ? -> ¿Jesucristo resucitó?
-                              - Sí: Socinianismo {Cristadelfianos, Unitarismo bíblico, Iglesia ni Cristo}
-                              - No: ?
-                          - No: ?
-                            - ? -> ¿Jesucristo fue crucificado?
-                              - Sí -- sobrevivió a la crucifixión: Teoría del desmayo {Islam Ahmadí}
-                              - No: Teoría de la sustitución {Islam Suní/Chiita}
+- Jesucristo -> ¿Jesucristo realmente existió?
+  - No: Miticismo
+  - Sí: Historicidad de Jesús*
+    - Historicidad de Jesús* -> ¿Jesús de alguna manera, en algún momento afirmó ser igual al *Fundamento Último* (aquello que es incausado y, por tanto, necesariamente eterno)? (¿Jesús afirmó ser Dios?)
+      - No: ?
+        - ? -> ¿La evidencia es suficiente para concluir que Jesús realizó hechos sobrenaturales? (¿Jesús hizo prodigios?)
+          - No: ? {Judaísmo moderno/liberal (académico), Deísmo, Protestantismo liberal clásico, Racionalismo teológico}
           - Sí: ?
-            - ? -> ¿La evidencia de los milagros de Jesús es suficiente para concluir que realmente ocurrieron?
-              - No: Naturalismo cristológico*
-                - Naturalismo cristológico* -> ¿Jesús fue un profeta?
-                  - Sí: Profetismo naturalista*
-                  - No: Reduccionismo histórico*
-                    - Reduccionismo histórico* -> ¿Jesús fue un engañador?
-                      - Sí: Postura del Impostor {Judaísmo rabínico/talmúdico}
-                      - No: ?
-                        - ? -> ¿Jesús fue solo un sabio?
-                          - Sí: Postura del Maestro moral*
+            - ? -> ¿Jesucristo existió antes de su concepción humana? (¿Jesús ya existía antes de nacer?)
+              - Sí: Preexistencialismo*
+                - Preexistencialismo* -> ¿Fue Jesucristo la primera y más alta de las criaturas, de rango superior a toda otra, y por medio de la cual se hizo todo lo demás? (¿Jesús fue la primera criatura?) { [[La Naturaleza de Dios — Posiciones sobre la Trinidad]] }
+                  - Sí: Arrianismo
+                    - Arrianismo -> ¿Es Jesús identificado como el Arcángel Miguel? { [[Jehovah Witnesses]] }
+                      - Sí: [[El Arrianismo de TJ|Arrianismo de los JW (Testigos de Jehová)]]
+                      - No: Arrianismo Clásico {Arrianismo germánico (godos, vándalos, lombardos; histórico)}
+                  - No: ?
+              - No: Psilantropismo
+                - Psilantropismo -> ¿Dios adoptó a Jesucristo como hijo posteriormente (p. ej., en su bautismo)?
+                  - Sí: Adopcionismo {Ebionismo}
+                  - No: ?
+                    - ? -> ¿Jesucristo murió en la crucifixión?
+                      - Sí: ?
+                        - ? -> ¿Jesucristo resucitó?
+                          - Sí: Socinianismo {Cristadelfianos, Unitarismo bíblico, Iglesia ni Cristo}
                           - No: ?
-                            - ? -> ¿Jesús fue solamente una persona confundida?
-                              - Sí: Postura del Lunático
-                              - No: Postura de la Leyenda
-              - Sí: ?
-                - ? -> ¿Los milagros (especialmente su resurrección) y demás evidencias funcionan como signos acreditativos de la identidad divina declarada de Jesús? (¿Jesús es Dios?)
+                      - No: ?
+                        - ? -> ¿Jesucristo fue crucificado?
+                          - Sí -- sobrevivió a la crucifixión: Teoría del desmayo {Islam Ahmadí}
+                          - No: Teoría de la sustitución {Islam Suní/Chiita}
+      - Sí: ?
+        - ? -> ¿La evidencia es suficiente para concluir que Jesús realizó hechos sobrenaturales? (¿Jesús hizo prodigios?)
+          - No: Naturalismo cristológico*
+            - Naturalismo cristológico* -> ¿Jesús fue un profeta?
+              - Sí: Profetismo naturalista*
+              - No: Reduccionismo histórico*
+                - Reduccionismo histórico* -> ¿Jesús fue un engañador?
+                  - Sí: Postura del Impostor
+                  - No: ?
+                    - ? -> ¿Jesús fue solo un sabio?
+                      - Sí: Postura del Maestro moral*
+                      - No: ?
+                        - ? -> ¿Jesús fue solamente una persona confundida?
+                          - Sí: Postura del Lunático
+                          - No: Postura de la Leyenda
+          - Sí: ?
+            - ? -> ¿Esos hechos sobrenaturales provenían de Dios, y no de otra fuente como la hechicería o poderes ocultos? (¿Los prodigios de Jesús venían de Dios?)
+              - No -- provenían de hechicería u otro poder ajeno a Dios: Postura del hechicero* {Judaísmo rabínico/talmúdico}
+              - Sí: Taumaturgia divina*
+                - Taumaturgia divina* -> ¿Los milagros (especialmente su resurrección) y demás evidencias funcionan como signos acreditativos de la identidad divina declarada de Jesús? (¿Jesús es Dios?)
                   - No: ?
                     - ? -> ¿Es Jesucristo un ser creado?
-                      - No: Subordinacionismo
+                      - No: ?
                       - Sí: Cristo-creaturismo*
                         - Cristo-creaturismo* -> ¿Fue Jesucristo en algún punto inferior y subordinado al *Fundamento Último*? (¿Fue Jesús inferior a Dios?)
                           - No: ?
@@ -124,8 +126,11 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                                           - No: ?
                                       - No: ?
                   - Sí: Encarnacionismo
-                    - Encarnacionismo & Subordinacionismo -> ¿El uso normativo y litúrgico que Jesucristo hace de las Escrituras hebreas es evidencia suficiente para reconocer al menos las referencias como texto con inspiración u origen divino autoritativo? (¿Parte del Antiguo Testamento proviene de Dios?)
-                      - No: Teología Liberal / Racionalismo Teológico?
+                    - Encarnacionismo -> ¿El uso normativo y litúrgico que Jesucristo hace de las Escrituras hebreas es evidencia suficiente para reconocer al menos las referencias como texto con inspiración u origen divino autoritativo? (¿Parte del Antiguo Testamento proviene de Dios?)
+                      - No: Rechazo veterotestamentario*
+                        - Rechazo veterotestamentario* -> ¿Algún escrito del Nuevo Testamento tiene inspiración u origen divino autoritativo? (¿Parte del Nuevo Testamento proviene de Dios?)
+                          - Sí: Marcionismo
+                          - No: Postura de la Intuición Natural (o inspiración natural) {Cristianismo progresista*}
                       - Sí: ?
                         - ? -> ¿El reconocimiento de inspiración u origen divino se extiende al conjunto del Tanaj/TaNaKh (antiguo Testamento), y no solo a los libros expresamente citados? (¿Todo el Antiguo Testamento proviene de Dios?) { [[Is the Bible God’s Revelation_]] }
                           - No: Canon veterotestamentario restringido*
@@ -176,7 +181,7 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                                                           - No: ?
                                                       - No: ?
                                               - No: ?
-                                          - Sí: Pecado original {Bautistas}
+                                          - Sí: Pecado original
                                             - Pecado original -> ¿**Antes del Discernimiento** el humano sigue estando condenado debido a su estado de muerte (estado de “pecador”) aun sin haber cometido pecado? (¿Al morir un niño, va a un lugar diferente al cielo?)
                                               - Sí: Culpa original {Anglicanismo}
                                                 - Culpa original -> ¿Es posible infundirle “gracia” (un Don divino que es posible perder) salvadora con sacramentos como el bautismo regenerador? (¿El niño debe ser bautizado para ir al cielo, pero no le asegura la entrada?)
@@ -208,8 +213,8 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                                                           - Sí: Salvación Bautismal
                                                           - No: ? {Metodismo/Arminianismo, Movimiento de Santidad (Nazarenos), Pentecostalismo, Bautistas no calvinistas (incl. Bautistas Libres), Adventismo, Anabaptismo}
                                                     - Conversionismo -> ¿El volver a pecar después de esa conversión remueve del humano el derecho a entrar al cielo? (¿La Salvación se puede perder?) { [[La Perdida de la Salvación]] }
-                                                      - No: [[Conclusión de la Pérdida de la Salvación|Perseverancia de los Santos]] {Reformados/Presbiterianos, Bautistas (Bautistas del Sur, Bautistas reformados)}
-                                                      - Sí: Preservación Condicional de los Santos {Catolicismo, Ortodoxia (calcedonense), Luteranismo, Anglicanismo, Metodismo/Arminianismo, Pentecostalismo, Bautistas Libres, Adventismo, Anabaptismo}
+                                                      - No: [[Conclusión de la Pérdida de la Salvación|Perseverancia de los Santos]] {Reformados/Presbiterianos, Bautistas del Sur, Bautistas reformados}
+                                                      - Sí: Preservación Condicional de los Santos {Catolicismo, Ortodoxia (calcedonense), Luteranismo, Anglicanismo, Metodismo/Arminianismo, Movimiento de Santidad (Nazarenos), Pentecostalismo, Bautistas Libres, Adventismo, Anabaptismo}
                                                     - Conversionismo -> ¿Esa conversión es obra exclusiva de Dios, sin que el humano coopere en ella? (¿Dios produce la conversión sin ayuda del humano?)  { [[Monergismo.md]] }
                                                       - Sí: Monergismo {Reformados/Presbiterianos, Bautistas reformados, Luteranismo}
                                                       - No -- el humano aporta algo: Sinergismo {Catolicismo, Ortodoxia (calcedonense), Metodismo/Arminianismo, Movimiento de Santidad (Nazarenos), Pentecostalismo, Bautistas no calvinistas (incl. Bautistas Libres), Adventismo, Anabaptismo}
@@ -234,12 +239,15 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                                           - Sí: ?
                                           - No: Postura de la inspiración bíblica
                     - Encarnacionismo -> ¿Fue Jesús, en algún momento, en sustancia, igual a Dios y, por tanto, poseyó una naturaleza divina? (¿Dios es la misma sustancia que Jesús?) { [[La Naturaleza de Dios — Posiciones sobre la Trinidad]] }
-                      - No: Homoiousianismo / Semi-Arrianismo
+                      - No: Subordinacionismo
+                        - Subordinacionismo -> ¿El Hijo es de una sustancia semejante (homoiousios), aunque no idéntica, a la del Padre? (¿Jesús es casi de la misma sustancia que Dios?)
+                          - Sí: Homoiousianismo / Semi-Arrianismo
+                          - No: ?
                       - Sí: Consustancialismo
                         - Consustancialismo -> ¿Esa igualdad en sustancia con Dios es eterna —sin principio— y no adquirida a partir de algún momento (como su concepción, bautismo, resurrección o exaltación)? (¿Jesús siempre fue Dios?)
                           - Sí: Consustancialismo eterno*
                             - Consustancialismo eterno* -> ¿El Padre y el Hijo no son sujetos personalmente distintos, ni coexisten simultánea y eternamente, ni pueden relacionarse entre sí como un yo y un tú, pues son un único sujeto que se manifiesta sucesivamente bajo distintos modos o papeles? (¿Dios se transformó en Jesucristo y cuando habla con el Padre no habla con otra persona de la Trinidad, sino consigo mismo?) { [[Modalismo]], [[La Naturaleza de Dios — Posiciones sobre la Trinidad]] }
-                              - Sí: Modalismo / Unicitarismo / Unicitarianismo {Pentecostalismo unicitario (Iglesia Pentecostal Unida), Sabelianismo (histórico)}
+                              - Sí: Modalismo / Sabelianismo / Unicitarismo / Unicitarianismo {Pentecostalismo unicitario (Iglesia Pentecostal Unida)}
                               - No -- Aunque sean 2 personas distintas, ambos comparten una misma e idéntica sustancia divina: Trinitarianismo/Trinitarismo
                                 - Trinitarianismo/Trinitarismo -> ¿Jesús tuvo un cuerpo y naturaleza humana real?
                                   - No (solo apariencia): Docetismo
@@ -248,15 +256,18 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                                       - No: Apolinarismo
                                       - Sí: ?
                                         - ? -> ¿Las actividades atribuidas a la naturaleza divina (existir eternamente, hacer milagros, perdonar pecados) y aquellas atribuidas a la naturaleza humana (descansar, aprender, sufrir, morir) son atribuidas a una sola *hipóstasis* (sujeto personal), Jesucristo, sin que existan en él dos *hipóstasis* (sujetos personales) distintas que impliquen que lo que hace o padece la naturaleza humana no pueda atribuirse propiamente al sujeto divino, es decir, la misma *hipóstasis* (sujeto personal), Jesucristo, es quien perdona pecados y quien muere, aunque lo primero corresponda a su naturaleza divina y lo segundo a su naturaleza humana, y no a dos *hipóstasis* (sujetos personales) distintas? (¿Es la misma persona quien perdonó pecados y quien murió en la cruz?)
-                                          - No: Dualidad hipostática de Cristo* {Nestorianismo, Iglesia Asiria del Oriente (históricamente; hoy rechaza la etiqueta)}
+                                          - No: Dualidad hipostática de Cristo* / Nestorianismo {Iglesia Asiria del Oriente (históricamente; hoy rechaza la etiqueta)}
                                           - Sí: Monoprosopismo
                                             - Monoprosopismo -> ¿La naturaleza humana, al unirse con la divina, dejó de subsistir con sus propias propiedades —no por haber faltado, sino por haber sido transformada, absorbida o mezclada en el acto mismo de la unión—, de modo que el Cristo encarnado subsiste en una sola naturaleza, aun cuando provenga de dos? (¿la divinidad de Cristo anuló su humanidad?) { [[naturalezas-de-cristo]] }
                                               - Sí -- subsiste en una sola naturaleza, en la que lo humano queda absorbido por lo divino: Monofisismo / Eutiquianismo
-                                              - No -- Cristo conserva su naturaleza humana, Cristo es plenamente Dios y plenamente hombre: Diofisismo / Calcedonianismo / Miafisismo {Bautistas, Pentecostalismo trinitario, Adventismo, Anabaptismo}
-                                                - Diofisismo / Calcedonianismo / Miafisismo -> En el Getsemaní Cristo pedía al Padre pasará la copa, tenía la voluntad de morir mientras no quería hacerlo, ¿Tenía Jesucristo dos voluntades? (¿Jesús podía querer como hombre algo distinto de lo que quería como Dios, y aun así obedecer?) { [[naturalezas-de-cristo]] }
+                                              - No -- Cristo conserva su naturaleza humana, Cristo es plenamente Dios y plenamente hombre: Diofisismo / Calcedonianismo {Bautistas, Pentecostalismo trinitario, Adventismo, Anabaptismo}
+                                                - Diofisismo / Calcedonianismo -> En el Getsemaní Cristo pedía al Padre pasará la copa, tenía la voluntad de morir mientras no quería hacerlo, ¿Tenía Jesucristo dos voluntades? (¿Jesús podía querer como hombre algo distinto de lo que quería como Dios, y aun así obedecer?) { [[naturalezas-de-cristo]] }
                                                   - No -- el "querer" es acto de la persona— siendo Cristo una sola persona, quiere con un solo querer, y su humanidad no añade otro: Monotelitismo / monotelismo {Ortodoxia oriental (no calcedonense; una voluntad unida), Maronitas (históricamente)}
                                                   - Sí -- el "querer" es facultad de la naturaleza— una humanidad íntegra incluye su propio querer, que libremente se conforma al divino: [[diotelitismo#3-c-mo-operan-las-dos-voluntades-sin-entrar-en-conflicto|Diotelitismo]] {Ortodoxia (calcedonense), Catolicismo, Luteranismo, Anglicanismo, Reformados/Presbiterianos}
                           - No -- la adquirió en algún momento: Consustancialismo adquirido*
+<!--
+- Existencia -> ¿El cosmos fue creado `ex nihilo` (de la nada) por el *Fundamento Último*, el cual es incausado y, por tanto, necesariamente eterno? (¿El universo fue causado por un Creador?) { [[La inexistencia de un Dios creador]] }
+  - Sí: Creacionismo cosmológico* / Teísmo filosófico
   - No: Cosmología no creacionista* {Naturalismo ateo}
     - Cosmología no creacionista* -> ¿El cosmos (su materia, los elementos que lo componen o la cadena de sucesos de la que está hecho) ha existido siempre, aunque su orden cambie, de modo que nunca tuvo un primer momento? (¿El universo es eterno?)
       - No -- tuvo un primer momento: Cosmos con principio*
@@ -300,3 +311,4 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                                         - ? -> ¿Las mentes humanas son incausadas y eternas, de la misma especie que la mente que formó el cosmos, y pueden llegar a ser como ella? (¿El ser humano es de la misma especie que quien formó el universo y puede llegar a ser como él?)
                                           - Sí: ~Progreso eterno* {Mormonismo (SUD)}
                                           - No: ? {Vedānta Dvaita, Nyāya-Vaiśeṣika}
+-->

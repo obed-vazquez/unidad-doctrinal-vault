@@ -209,9 +209,12 @@ comprobar('buscar la pregunta devuelve las posturas que esa pregunta abre',
 comprobar('y no la postura que la formula',
   porPregunta.indexOf(ID_ORIGEN) === -1, porPregunta.join(','));
 
-const porRaiz = Busqueda.filtrar(posturas, 'universo fue causado').map((p) => p.posturaIds[0]);
-comprobar('buscar la pregunta raíz encuentra Creacionismo',
-  porRaiz.indexOf('P1') !== -1, porRaiz.join(','));
+const PREGUNTA_RAIZ = datos.questions[datos.root_questions[0]];
+const porRaiz = Busqueda.filtrar(posturas, PREGUNTA_RAIZ.formal_text).map((p) => p.posturaIds[0]);
+comprobar('buscar la pregunta raíz encuentra las posturas que abre',
+  PREGUNTA_RAIZ.answers.length > 0
+  && PREGUNTA_RAIZ.answers.every((r) => porRaiz.indexOf(r.target_posture_id) !== -1),
+  porRaiz.join(','));
 
 const porRespuesta = Busqueda.filtrar(posturas, RESPUESTA_D.gloss).map((p) => p.posturaIds[0]);
 comprobar('buscar el texto de una respuesta devuelve solo su destino',
