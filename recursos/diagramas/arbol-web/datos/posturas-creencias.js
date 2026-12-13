@@ -2,7 +2,7 @@
 /* Copia ejecutable de posturas-creencias.json para abrir el visor con file://. */
 window.__ARBOL_POSTURAS__ = {
   "version": "1.0.0",
-  "generated_at": "2026-12-13T00:20:52Z",
+  "generated_at": "2026-12-13T02:12:03Z",
   "source_document": "posturas-creencias.md",
   "root_questions": [
     "Q1"
@@ -537,17 +537,17 @@ window.__ARBOL_POSTURAS__ = {
       "answers": [
         {
           "key": "A",
-          "label": "Sí",
-          "full_label": "Sí",
-          "gloss": null,
+          "label": "No",
+          "full_label": "No -- provenían de hechicería u otro poder ajeno a Dios",
+          "gloss": "provenían de hechicería u otro poder ajeno a Dios",
           "target_posture_id": "P31",
           "source_line": 106
         },
         {
           "key": "B",
-          "label": "No",
-          "full_label": "No -- provenían de hechicería u otro poder ajeno a Dios",
-          "gloss": "provenían de hechicería u otro poder ajeno a Dios",
+          "label": "Sí",
+          "full_label": "Sí",
+          "gloss": null,
           "target_posture_id": "P32",
           "source_line": 107
         }
@@ -560,10 +560,10 @@ window.__ARBOL_POSTURAS__ = {
       "full_text": "¿Los milagros (especialmente su resurrección) y demás evidencias funcionan como signos acreditativos de la identidad divina declarada de Jesús? (¿Jesús es Dios?)",
       "source_line": 108,
       "origin_posture_ids": [
-        "P30"
+        "P32"
       ],
       "origin_labels": [
-        "?"
+        "Taumaturgia divina*"
       ],
       "is_convergence": false,
       "wikilinks": [],
@@ -812,19 +812,52 @@ window.__ARBOL_POSTURAS__ = {
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P47",
-          "source_line": 131
+          "target_posture_id": "P49",
+          "source_line": 134
         }
       ]
     },
     "Q25": {
       "id": "Q25",
+      "formal_text": "¿Algún escrito del Nuevo Testamento tiene inspiración u origen divino autoritativo?",
+      "colloquial_hint": "¿Parte del Nuevo Testamento proviene de Dios?",
+      "full_text": "¿Algún escrito del Nuevo Testamento tiene inspiración u origen divino autoritativo? (¿Parte del Nuevo Testamento proviene de Dios?)",
+      "source_line": 131,
+      "origin_posture_ids": [
+        "P46"
+      ],
+      "origin_labels": [
+        "Rechazo veterotestamentario*"
+      ],
+      "is_convergence": false,
+      "wikilinks": [],
+      "answers": [
+        {
+          "key": "A",
+          "label": "Sí",
+          "full_label": "Sí",
+          "gloss": null,
+          "target_posture_id": "P47",
+          "source_line": 132
+        },
+        {
+          "key": "B",
+          "label": "No",
+          "full_label": "No",
+          "gloss": null,
+          "target_posture_id": "P48",
+          "source_line": 133
+        }
+      ]
+    },
+    "Q26": {
+      "id": "Q26",
       "formal_text": "¿El reconocimiento de inspiración u origen divino se extiende al conjunto del Tanaj/TaNaKh (antiguo Testamento), y no solo a los libros expresamente citados?",
       "colloquial_hint": "¿Todo el Antiguo Testamento proviene de Dios?",
       "full_text": "¿El reconocimiento de inspiración u origen divino se extiende al conjunto del Tanaj/TaNaKh (antiguo Testamento), y no solo a los libros expresamente citados? (¿Todo el Antiguo Testamento proviene de Dios?)",
-      "source_line": 132,
+      "source_line": 135,
       "origin_posture_ids": [
-        "P47"
+        "P49"
       ],
       "origin_labels": [
         "?"
@@ -844,27 +877,27 @@ window.__ARBOL_POSTURAS__ = {
           "label": "No",
           "full_label": "No",
           "gloss": null,
-          "target_posture_id": "P48",
-          "source_line": 133
+          "target_posture_id": "P50",
+          "source_line": 136
         },
         {
           "key": "B",
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P49",
-          "source_line": 134
+          "target_posture_id": "P51",
+          "source_line": 137
         }
       ]
     },
-    "Q26": {
-      "id": "Q26",
+    "Q27": {
+      "id": "Q27",
       "formal_text": "¿La comisión que Jesucristo confiere a sus apóstoles para transmitir su enseñanza, el reconocimiento recíproco entre los apóstoles y la recepción de la iglesia primitiva es evidencia suficiente para reconocer el testimonio apostólico como texto con inspiración o de origen divino autoritativo?",
       "colloquial_hint": "¿Las cartas apostólicas provienen de Dios?",
       "full_text": "¿La comisión que Jesucristo confiere a sus apóstoles para transmitir su enseñanza, el reconocimiento recíproco entre los apóstoles y la recepción de la iglesia primitiva es evidencia suficiente para reconocer el testimonio apostólico como texto con inspiración o de origen divino autoritativo? (¿Las cartas apostólicas provienen de Dios?)",
-      "source_line": 135,
+      "source_line": 138,
       "origin_posture_ids": [
-        "P49"
+        "P51"
       ],
       "origin_labels": [
         "Canon veterotestamentario pleno*"
@@ -877,73 +910,33 @@ window.__ARBOL_POSTURAS__ = {
           "label": "No",
           "full_label": "No",
           "gloss": null,
-          "target_posture_id": "P50",
-          "source_line": 136
+          "target_posture_id": "P52",
+          "source_line": 139
         },
         {
           "key": "B",
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P57",
-          "source_line": 146
+          "target_posture_id": "P59",
+          "source_line": 149
         }
       ]
     },
-    "Q27": {
-      "id": "Q27",
+    "Q28": {
+      "id": "Q28",
       "formal_text": "¿Solo las palabras de Jesús dentro del Nuevo Testamento son autoritativas?",
       "colloquial_hint": null,
       "full_text": "¿Solo las palabras de Jesús dentro del Nuevo Testamento son autoritativas?",
-      "source_line": 137,
+      "source_line": 140,
       "origin_posture_ids": [
-        "P50"
+        "P52"
       ],
       "origin_labels": [
         "?"
       ],
       "is_convergence": false,
       "wikilinks": [],
-      "answers": [
-        {
-          "key": "A",
-          "label": "Sí",
-          "full_label": "Sí",
-          "gloss": null,
-          "target_posture_id": "P51",
-          "source_line": 138
-        },
-        {
-          "key": "B",
-          "label": "No",
-          "full_label": "No",
-          "gloss": null,
-          "target_posture_id": "P52",
-          "source_line": 139
-        }
-      ]
-    },
-    "Q28": {
-      "id": "Q28",
-      "formal_text": "¿Dios intensificó la percepción espiritual de los autores del Nuevo Testamento sin comunicarles el contenido de lo que escribirían y lo que reciben de Dios no difiere en especie de lo que recibe cualquier creyente, siendo el resultado un producto mismo del escritor siendo simplemente elevado?",
-      "colloquial_hint": "¿Dios solo ayudó a los escritores del NT a percibir mejor al escribir?",
-      "full_text": "¿Dios intensificó la percepción espiritual de los autores del Nuevo Testamento sin comunicarles el contenido de lo que escribirían y lo que reciben de Dios no difiere en especie de lo que recibe cualquier creyente, siendo el resultado un producto mismo del escritor siendo simplemente elevado? (¿Dios solo ayudó a los escritores del NT a percibir mejor al escribir?)",
-      "source_line": 140,
-      "origin_posture_ids": [
-        "P50"
-      ],
-      "origin_labels": [
-        "?"
-      ],
-      "is_convergence": false,
-      "wikilinks": [
-        {
-          "target": "tipos-de-inspiracion-biblica.md",
-          "label": "tipos-de-inspiracion-biblica.md",
-          "href": "../../definiciones/tipos-de-inspiracion-biblica.md",
-          "vault_path": "recursos/definiciones/tipos-de-inspiracion-biblica.md"
-        }
-      ],
       "answers": [
         {
           "key": "A",
@@ -965,18 +958,25 @@ window.__ARBOL_POSTURAS__ = {
     },
     "Q29": {
       "id": "Q29",
-      "formal_text": "¿Los autores neotestamentarios fueron simplemente genios religiosos, en principio no distintos de otros grandes pensadores y no hubo alguna acción especial de parte de Dios al escribir la Biblia?",
-      "colloquial_hint": "¿El Nuevo Testamento es creación humana?",
-      "full_text": "¿Los autores neotestamentarios fueron simplemente genios religiosos, en principio no distintos de otros grandes pensadores y no hubo alguna acción especial de parte de Dios al escribir la Biblia? (¿El Nuevo Testamento es creación humana?)",
+      "formal_text": "¿Dios intensificó la percepción espiritual de los autores del Nuevo Testamento sin comunicarles el contenido de lo que escribirían y lo que reciben de Dios no difiere en especie de lo que recibe cualquier creyente, siendo el resultado un producto mismo del escritor siendo simplemente elevado?",
+      "colloquial_hint": "¿Dios solo ayudó a los escritores del NT a percibir mejor al escribir?",
+      "full_text": "¿Dios intensificó la percepción espiritual de los autores del Nuevo Testamento sin comunicarles el contenido de lo que escribirían y lo que reciben de Dios no difiere en especie de lo que recibe cualquier creyente, siendo el resultado un producto mismo del escritor siendo simplemente elevado? (¿Dios solo ayudó a los escritores del NT a percibir mejor al escribir?)",
       "source_line": 143,
       "origin_posture_ids": [
-        "P54"
+        "P52"
       ],
       "origin_labels": [
         "?"
       ],
       "is_convergence": false,
-      "wikilinks": [],
+      "wikilinks": [
+        {
+          "target": "tipos-de-inspiracion-biblica.md",
+          "label": "tipos-de-inspiracion-biblica.md",
+          "href": "../../definiciones/tipos-de-inspiracion-biblica.md",
+          "vault_path": "recursos/definiciones/tipos-de-inspiracion-biblica.md"
+        }
+      ],
       "answers": [
         {
           "key": "A",
@@ -998,12 +998,45 @@ window.__ARBOL_POSTURAS__ = {
     },
     "Q30": {
       "id": "Q30",
+      "formal_text": "¿Los autores neotestamentarios fueron simplemente genios religiosos, en principio no distintos de otros grandes pensadores y no hubo alguna acción especial de parte de Dios al escribir la Biblia?",
+      "colloquial_hint": "¿El Nuevo Testamento es creación humana?",
+      "full_text": "¿Los autores neotestamentarios fueron simplemente genios religiosos, en principio no distintos de otros grandes pensadores y no hubo alguna acción especial de parte de Dios al escribir la Biblia? (¿El Nuevo Testamento es creación humana?)",
+      "source_line": 146,
+      "origin_posture_ids": [
+        "P56"
+      ],
+      "origin_labels": [
+        "?"
+      ],
+      "is_convergence": false,
+      "wikilinks": [],
+      "answers": [
+        {
+          "key": "A",
+          "label": "Sí",
+          "full_label": "Sí",
+          "gloss": null,
+          "target_posture_id": "P57",
+          "source_line": 147
+        },
+        {
+          "key": "B",
+          "label": "No",
+          "full_label": "No",
+          "gloss": null,
+          "target_posture_id": "P58",
+          "source_line": 148
+        }
+      ]
+    },
+    "Q31": {
+      "id": "Q31",
       "formal_text": "¿La recepción universal de la iglesia primitiva y el trato que da al resto de los escritos neotestamentarios, en pie de igualdad con los ya reconocidos, son evidencia suficiente para extenderles ese mismo reconocimiento como texto con inspiración o de origen divino autoritativo?",
       "colloquial_hint": "¿El Nuevo Testamento proviene de Dios?",
       "full_text": "¿La recepción universal de la iglesia primitiva y el trato que da al resto de los escritos neotestamentarios, en pie de igualdad con los ya reconocidos, son evidencia suficiente para extenderles ese mismo reconocimiento como texto con inspiración o de origen divino autoritativo? (¿El Nuevo Testamento proviene de Dios?)",
-      "source_line": 147,
+      "source_line": 150,
       "origin_posture_ids": [
-        "P57"
+        "P59"
       ],
       "origin_labels": [
         "Autoridad apostólica derivada*"
@@ -1023,27 +1056,27 @@ window.__ARBOL_POSTURAS__ = {
           "label": "No",
           "full_label": "No",
           "gloss": null,
-          "target_posture_id": "P58",
-          "source_line": 148
+          "target_posture_id": "P60",
+          "source_line": 151
         },
         {
           "key": "B",
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P59",
-          "source_line": 149
+          "target_posture_id": "P61",
+          "source_line": 152
         }
       ]
     },
-    "Q31": {
-      "id": "Q31",
+    "Q32": {
+      "id": "Q32",
       "formal_text": "¿El autotestimonio explícito de las escrituras autoritativas sobre su origen divino, la atribución de sus palabras al Espíritu Santo como autor primario y su autoidentificación como Palabra de Dios con autoridad inquebrantable son evidencia suficiente para concluir que es producto de la inspiración divina?",
       "colloquial_hint": "¿La Biblia es inspirada por Dios?",
       "full_text": "¿El autotestimonio explícito de las escrituras autoritativas sobre su origen divino, la atribución de sus palabras al Espíritu Santo como autor primario y su autoidentificación como Palabra de Dios con autoridad inquebrantable son evidencia suficiente para concluir que es producto de la inspiración divina? (¿La Biblia es inspirada por Dios?)",
-      "source_line": 150,
+      "source_line": 153,
       "origin_posture_ids": [
-        "P59"
+        "P61"
       ],
       "origin_labels": [
         "Canon neotestamentario pleno*"
@@ -1075,27 +1108,27 @@ window.__ARBOL_POSTURAS__ = {
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P60",
-          "source_line": 151
+          "target_posture_id": "P62",
+          "source_line": 154
         },
         {
           "key": "B",
           "label": "No",
           "full_label": "No",
           "gloss": null,
-          "target_posture_id": "P115",
-          "source_line": 234
+          "target_posture_id": "P117",
+          "source_line": 237
         }
       ]
     },
-    "Q32": {
-      "id": "Q32",
+    "Q33": {
+      "id": "Q33",
       "formal_text": "¿La Biblia es clara y sin ambigüedades en su mensaje?",
       "colloquial_hint": null,
       "full_text": "¿La Biblia es clara y sin ambigüedades en su mensaje?",
-      "source_line": 152,
+      "source_line": 155,
       "origin_posture_ids": [
-        "P60"
+        "P62"
       ],
       "origin_labels": [
         "Postura de la inspiración bíblica"
@@ -1108,27 +1141,27 @@ window.__ARBOL_POSTURAS__ = {
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P61",
-          "source_line": 153
+          "target_posture_id": "P63",
+          "source_line": 156
         },
         {
           "key": "B",
           "label": "No",
           "full_label": "No",
           "gloss": null,
-          "target_posture_id": "P64",
-          "source_line": 157
+          "target_posture_id": "P66",
+          "source_line": 160
         }
       ]
     },
-    "Q33": {
-      "id": "Q33",
+    "Q34": {
+      "id": "Q34",
       "formal_text": "¿Esa claridad se extiende a todo lo que la Biblia enseña, y no solo a lo necesario para la salvación?",
       "colloquial_hint": "¿Toda la Biblia es clara, y no solo el mensaje de salvación?",
       "full_text": "¿Esa claridad se extiende a todo lo que la Biblia enseña, y no solo a lo necesario para la salvación? (¿Toda la Biblia es clara, y no solo el mensaje de salvación?)",
-      "source_line": 154,
+      "source_line": 157,
       "origin_posture_ids": [
-        "P61"
+        "P63"
       ],
       "origin_labels": [
         "Perspicuidad de las Escrituras"
@@ -1141,60 +1174,27 @@ window.__ARBOL_POSTURAS__ = {
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P62",
-          "source_line": 155
+          "target_posture_id": "P64",
+          "source_line": 158
         },
         {
           "key": "B",
           "label": "No",
           "full_label": "No -- la claridad abarca al menos lo necesario para la salvación, no todos los pasajes",
           "gloss": "la claridad abarca al menos lo necesario para la salvación, no todos los pasajes",
-          "target_posture_id": "P63",
-          "source_line": 156
-        }
-      ]
-    },
-    "Q34": {
-      "id": "Q34",
-      "formal_text": "¿Todo lo que la Biblia afirma es completamente verdadero?",
-      "colloquial_hint": null,
-      "full_text": "¿Todo lo que la Biblia afirma es completamente verdadero?",
-      "source_line": 158,
-      "origin_posture_ids": [
-        "P60"
-      ],
-      "origin_labels": [
-        "Postura de la inspiración bíblica"
-      ],
-      "is_convergence": false,
-      "wikilinks": [],
-      "answers": [
-        {
-          "key": "A",
-          "label": "Sí",
-          "full_label": "Sí",
-          "gloss": null,
           "target_posture_id": "P65",
           "source_line": 159
-        },
-        {
-          "key": "B",
-          "label": "No",
-          "full_label": "No",
-          "gloss": null,
-          "target_posture_id": "P66",
-          "source_line": 160
         }
       ]
     },
     "Q35": {
       "id": "Q35",
-      "formal_text": "¿La interpretación de la Biblia requiere de un magisterio eclesiástico con autoridad infalible?",
+      "formal_text": "¿Todo lo que la Biblia afirma es completamente verdadero?",
       "colloquial_hint": null,
-      "full_text": "¿La interpretación de la Biblia requiere de un magisterio eclesiástico con autoridad infalible?",
+      "full_text": "¿Todo lo que la Biblia afirma es completamente verdadero?",
       "source_line": 161,
       "origin_posture_ids": [
-        "P60"
+        "P62"
       ],
       "origin_labels": [
         "Postura de la inspiración bíblica"
@@ -1222,12 +1222,45 @@ window.__ARBOL_POSTURAS__ = {
     },
     "Q36": {
       "id": "Q36",
+      "formal_text": "¿La interpretación de la Biblia requiere de un magisterio eclesiástico con autoridad infalible?",
+      "colloquial_hint": null,
+      "full_text": "¿La interpretación de la Biblia requiere de un magisterio eclesiástico con autoridad infalible?",
+      "source_line": 164,
+      "origin_posture_ids": [
+        "P62"
+      ],
+      "origin_labels": [
+        "Postura de la inspiración bíblica"
+      ],
+      "is_convergence": false,
+      "wikilinks": [],
+      "answers": [
+        {
+          "key": "A",
+          "label": "Sí",
+          "full_label": "Sí",
+          "gloss": null,
+          "target_posture_id": "P69",
+          "source_line": 165
+        },
+        {
+          "key": "B",
+          "label": "No",
+          "full_label": "No",
+          "gloss": null,
+          "target_posture_id": "P70",
+          "source_line": 166
+        }
+      ]
+    },
+    "Q37": {
+      "id": "Q37",
       "formal_text": "¿El pecado de Adán afectó a su descendencia, el humano nace muerto y con una naturaleza pecaminosa (aunque no activamente pecando)?",
       "colloquial_hint": "¿El humano nace con una \"Naturaleza pecaminosa\"?",
       "full_text": "¿El pecado de Adán afectó a su descendencia, el humano nace muerto y con una naturaleza pecaminosa (aunque no activamente pecando)? (¿El humano nace con una \"Naturaleza pecaminosa\"?)",
-      "source_line": 164,
+      "source_line": 167,
       "origin_posture_ids": [
-        "P60"
+        "P62"
       ],
       "origin_labels": [
         "Postura de la inspiración bíblica"
@@ -1253,60 +1286,27 @@ window.__ARBOL_POSTURAS__ = {
           "label": "No",
           "full_label": "No -- El hombre nace sin pecado y con la capacidad de **hacer el bien y alcanzar el cielo**",
           "gloss": "El hombre nace sin pecado y con la capacidad de **hacer el bien y alcanzar el cielo**",
-          "target_posture_id": "P69",
-          "source_line": 165
-        },
-        {
-          "key": "B",
-          "label": "Sí",
-          "full_label": "Sí",
-          "gloss": null,
-          "target_posture_id": "P80",
-          "source_line": 181
-        }
-      ]
-    },
-    "Q37": {
-      "id": "Q37",
-      "formal_text": "¿**Antes del Discernimiento**, la inocencia humana le da acceso al cielo y no puede pecar?",
-      "colloquial_hint": "¿Los niños van al cielo al morir?",
-      "full_text": "¿**Antes del Discernimiento**, la inocencia humana le da acceso al cielo y no puede pecar? (¿Los niños van al cielo al morir?)",
-      "source_line": 166,
-      "origin_posture_ids": [
-        "P69"
-      ],
-      "origin_labels": [
-        "?"
-      ],
-      "is_convergence": false,
-      "wikilinks": [],
-      "answers": [
-        {
-          "key": "A",
-          "label": "Sí",
-          "full_label": "Sí",
-          "gloss": null,
-          "target_posture_id": "P70",
-          "source_line": 167
-        },
-        {
-          "key": "B",
-          "label": "No",
-          "full_label": "No",
-          "gloss": null,
           "target_posture_id": "P71",
           "source_line": 168
+        },
+        {
+          "key": "B",
+          "label": "Sí",
+          "full_label": "Sí",
+          "gloss": null,
+          "target_posture_id": "P82",
+          "source_line": 184
         }
       ]
     },
     "Q38": {
       "id": "Q38",
-      "formal_text": "¿**Después del Discernimiento** el humano puede pecar, el primer pecado le condena al infierno?",
-      "colloquial_hint": null,
-      "full_text": "¿**Después del Discernimiento** el humano puede pecar, el primer pecado le condena al infierno?",
+      "formal_text": "¿**Antes del Discernimiento**, la inocencia humana le da acceso al cielo y no puede pecar?",
+      "colloquial_hint": "¿Los niños van al cielo al morir?",
+      "full_text": "¿**Antes del Discernimiento**, la inocencia humana le da acceso al cielo y no puede pecar? (¿Los niños van al cielo al morir?)",
       "source_line": 169,
       "origin_posture_ids": [
-        "P69"
+        "P71"
       ],
       "origin_labels": [
         "?"
@@ -1327,19 +1327,19 @@ window.__ARBOL_POSTURAS__ = {
           "label": "No",
           "full_label": "No",
           "gloss": null,
-          "target_posture_id": "P79",
-          "source_line": 180
+          "target_posture_id": "P73",
+          "source_line": 171
         }
       ]
     },
     "Q39": {
       "id": "Q39",
-      "formal_text": "¿Después de pecar el humano conserva la capacidad de hacer el bien posteriormente, aun si no tiene el perdón de Dios?",
+      "formal_text": "¿**Después del Discernimiento** el humano puede pecar, el primer pecado le condena al infierno?",
       "colloquial_hint": null,
-      "full_text": "¿Después de pecar el humano conserva la capacidad de hacer el bien posteriormente, aun si no tiene el perdón de Dios?",
-      "source_line": 171,
+      "full_text": "¿**Después del Discernimiento** el humano puede pecar, el primer pecado le condena al infierno?",
+      "source_line": 172,
       "origin_posture_ids": [
-        "P72"
+        "P71"
       ],
       "origin_labels": [
         "?"
@@ -1349,27 +1349,27 @@ window.__ARBOL_POSTURAS__ = {
       "answers": [
         {
           "key": "A",
-          "label": "No",
-          "full_label": "No",
-          "gloss": null,
-          "target_posture_id": "P73",
-          "source_line": 172
-        },
-        {
-          "key": "B",
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
           "target_posture_id": "P74",
           "source_line": 173
+        },
+        {
+          "key": "B",
+          "label": "No",
+          "full_label": "No",
+          "gloss": null,
+          "target_posture_id": "P81",
+          "source_line": 183
         }
       ]
     },
     "Q40": {
       "id": "Q40",
-      "formal_text": "¿Después de pecar, al pedir perdón a Dios, el humano es perdonado y gana derecho a entrar al cielo al morir?",
+      "formal_text": "¿Después de pecar el humano conserva la capacidad de hacer el bien posteriormente, aun si no tiene el perdón de Dios?",
       "colloquial_hint": null,
-      "full_text": "¿Después de pecar, al pedir perdón a Dios, el humano es perdonado y gana derecho a entrar al cielo al morir?",
+      "full_text": "¿Después de pecar el humano conserva la capacidad de hacer el bien posteriormente, aun si no tiene el perdón de Dios?",
       "source_line": 174,
       "origin_posture_ids": [
         "P74"
@@ -1382,30 +1382,30 @@ window.__ARBOL_POSTURAS__ = {
       "answers": [
         {
           "key": "A",
-          "label": "Sí",
-          "full_label": "Sí",
+          "label": "No",
+          "full_label": "No",
           "gloss": null,
           "target_posture_id": "P75",
           "source_line": 175
         },
         {
           "key": "B",
-          "label": "No",
-          "full_label": "No",
+          "label": "Sí",
+          "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P78",
-          "source_line": 179
+          "target_posture_id": "P76",
+          "source_line": 176
         }
       ]
     },
     "Q41": {
       "id": "Q41",
-      "formal_text": "¿El volver a pecar remueve del humano el derecho a entrar al cielo?",
+      "formal_text": "¿Después de pecar, al pedir perdón a Dios, el humano es perdonado y gana derecho a entrar al cielo al morir?",
       "colloquial_hint": null,
-      "full_text": "¿El volver a pecar remueve del humano el derecho a entrar al cielo?",
-      "source_line": 176,
+      "full_text": "¿Después de pecar, al pedir perdón a Dios, el humano es perdonado y gana derecho a entrar al cielo al morir?",
+      "source_line": 177,
       "origin_posture_ids": [
-        "P75"
+        "P76"
       ],
       "origin_labels": [
         "?"
@@ -1418,27 +1418,60 @@ window.__ARBOL_POSTURAS__ = {
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P76",
-          "source_line": 177
+          "target_posture_id": "P77",
+          "source_line": 178
         },
         {
           "key": "B",
           "label": "No",
           "full_label": "No",
           "gloss": null,
-          "target_posture_id": "P77",
-          "source_line": 178
+          "target_posture_id": "P80",
+          "source_line": 182
         }
       ]
     },
     "Q42": {
       "id": "Q42",
+      "formal_text": "¿El volver a pecar remueve del humano el derecho a entrar al cielo?",
+      "colloquial_hint": null,
+      "full_text": "¿El volver a pecar remueve del humano el derecho a entrar al cielo?",
+      "source_line": 179,
+      "origin_posture_ids": [
+        "P77"
+      ],
+      "origin_labels": [
+        "?"
+      ],
+      "is_convergence": false,
+      "wikilinks": [],
+      "answers": [
+        {
+          "key": "A",
+          "label": "Sí",
+          "full_label": "Sí",
+          "gloss": null,
+          "target_posture_id": "P78",
+          "source_line": 180
+        },
+        {
+          "key": "B",
+          "label": "No",
+          "full_label": "No",
+          "gloss": null,
+          "target_posture_id": "P79",
+          "source_line": 181
+        }
+      ]
+    },
+    "Q43": {
+      "id": "Q43",
       "formal_text": "¿**Antes del Discernimiento** el humano sigue estando condenado debido a su estado de muerte (estado de “pecador”) aun sin haber cometido pecado?",
       "colloquial_hint": "¿Al morir un niño, va a un lugar diferente al cielo?",
       "full_text": "¿**Antes del Discernimiento** el humano sigue estando condenado debido a su estado de muerte (estado de “pecador”) aun sin haber cometido pecado? (¿Al morir un niño, va a un lugar diferente al cielo?)",
-      "source_line": 182,
+      "source_line": 185,
       "origin_posture_ids": [
-        "P80"
+        "P82"
       ],
       "origin_labels": [
         "Pecado original"
@@ -1451,27 +1484,27 @@ window.__ARBOL_POSTURAS__ = {
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P81",
-          "source_line": 183
+          "target_posture_id": "P83",
+          "source_line": 186
         },
         {
           "key": "B",
           "label": "No",
           "full_label": "No -- la inocencia le da acceso al cielo y no puede pecar",
           "gloss": "la inocencia le da acceso al cielo y no puede pecar",
-          "target_posture_id": "P70",
-          "source_line": 193
+          "target_posture_id": "P72",
+          "source_line": 196
         }
       ]
     },
-    "Q43": {
-      "id": "Q43",
+    "Q44": {
+      "id": "Q44",
       "formal_text": "¿Es posible infundirle “gracia” (un Don divino que es posible perder) salvadora con sacramentos como el bautismo regenerador?",
       "colloquial_hint": "¿El niño debe ser bautizado para ir al cielo, pero no le asegura la entrada?",
       "full_text": "¿Es posible infundirle “gracia” (un Don divino que es posible perder) salvadora con sacramentos como el bautismo regenerador? (¿El niño debe ser bautizado para ir al cielo, pero no le asegura la entrada?)",
-      "source_line": 184,
+      "source_line": 187,
       "origin_posture_ids": [
-        "P81"
+        "P83"
       ],
       "origin_labels": [
         "Culpa original"
@@ -1484,63 +1517,30 @@ window.__ARBOL_POSTURAS__ = {
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P82",
-          "source_line": 185
-        },
-        {
-          "key": "B",
-          "label": "No",
-          "full_label": "No",
-          "gloss": null,
-          "target_posture_id": "P87",
-          "source_line": 192
-        }
-      ]
-    },
-    "Q44": {
-      "id": "Q44",
-      "formal_text": "¿El no haber recibido el bautismo lo deja condenado al Limbo?",
-      "colloquial_hint": null,
-      "full_text": "¿El no haber recibido el bautismo lo deja condenado al Limbo?",
-      "source_line": 186,
-      "origin_posture_ids": [
-        "P82"
-      ],
-      "origin_labels": [
-        "Regeneración bautismal"
-      ],
-      "is_convergence": false,
-      "wikilinks": [],
-      "answers": [
-        {
-          "key": "A",
-          "label": "Sí",
-          "full_label": "Sí",
-          "gloss": null,
-          "target_posture_id": "P83",
-          "source_line": 187
-        },
-        {
-          "key": "B",
-          "label": "No",
-          "full_label": "No",
-          "gloss": null,
           "target_posture_id": "P84",
           "source_line": 188
+        },
+        {
+          "key": "B",
+          "label": "No",
+          "full_label": "No",
+          "gloss": null,
+          "target_posture_id": "P89",
+          "source_line": 195
         }
       ]
     },
     "Q45": {
       "id": "Q45",
-      "formal_text": "¿El no haber recibido el bautismo lo deja condenado al Infierno?",
+      "formal_text": "¿El no haber recibido el bautismo lo deja condenado al Limbo?",
       "colloquial_hint": null,
-      "full_text": "¿El no haber recibido el bautismo lo deja condenado al Infierno?",
+      "full_text": "¿El no haber recibido el bautismo lo deja condenado al Limbo?",
       "source_line": 189,
       "origin_posture_ids": [
         "P84"
       ],
       "origin_labels": [
-        "?"
+        "Regeneración bautismal"
       ],
       "is_convergence": false,
       "wikilinks": [],
@@ -1565,12 +1565,45 @@ window.__ARBOL_POSTURAS__ = {
     },
     "Q46": {
       "id": "Q46",
+      "formal_text": "¿El no haber recibido el bautismo lo deja condenado al Infierno?",
+      "colloquial_hint": null,
+      "full_text": "¿El no haber recibido el bautismo lo deja condenado al Infierno?",
+      "source_line": 192,
+      "origin_posture_ids": [
+        "P86"
+      ],
+      "origin_labels": [
+        "?"
+      ],
+      "is_convergence": false,
+      "wikilinks": [],
+      "answers": [
+        {
+          "key": "A",
+          "label": "Sí",
+          "full_label": "Sí",
+          "gloss": null,
+          "target_posture_id": "P87",
+          "source_line": 193
+        },
+        {
+          "key": "B",
+          "label": "No",
+          "full_label": "No",
+          "gloss": null,
+          "target_posture_id": "P88",
+          "source_line": 194
+        }
+      ]
+    },
+    "Q47": {
+      "id": "Q47",
       "formal_text": "¿Después del Discernimiento es posible para el humano alcanzar el cielo mediante sus buenas obras?",
       "colloquial_hint": "¿Puede un adulto ir al cielo siendo bueno?",
       "full_text": "¿Después del Discernimiento es posible para el humano alcanzar el cielo mediante sus buenas obras? (¿Puede un adulto ir al cielo siendo bueno?)",
-      "source_line": 194,
+      "source_line": 197,
       "origin_posture_ids": [
-        "P80"
+        "P82"
       ],
       "origin_labels": [
         "Pecado original"
@@ -1583,46 +1616,13 @@ window.__ARBOL_POSTURAS__ = {
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P88",
-          "source_line": 195
-        },
-        {
-          "key": "B",
-          "label": "No",
-          "full_label": "No",
-          "gloss": null,
-          "target_posture_id": "P89",
-          "source_line": 196
-        }
-      ]
-    },
-    "Q47": {
-      "id": "Q47",
-      "formal_text": "¿Después de pecar el ser humano necesita una transformación/conversión/regeneración espiritual para entrar al cielo?",
-      "colloquial_hint": "¿Se necesita una conversión para entrar al cielo?",
-      "full_text": "¿Después de pecar el ser humano necesita una transformación/conversión/regeneración espiritual para entrar al cielo? (¿Se necesita una conversión para entrar al cielo?)",
-      "source_line": 197,
-      "origin_posture_ids": [
-        "P89"
-      ],
-      "origin_labels": [
-        "?"
-      ],
-      "is_convergence": false,
-      "wikilinks": [],
-      "answers": [
-        {
-          "key": "A",
-          "label": "No",
-          "full_label": "No",
-          "gloss": null,
           "target_posture_id": "P90",
           "source_line": 198
         },
         {
           "key": "B",
-          "label": "Sí",
-          "full_label": "Sí",
+          "label": "No",
+          "full_label": "No",
           "gloss": null,
           "target_posture_id": "P91",
           "source_line": 199
@@ -1631,25 +1631,18 @@ window.__ARBOL_POSTURAS__ = {
     },
     "Q48": {
       "id": "Q48",
-      "formal_text": "¿Es posible que el humano rechace el llamado de Dios a recibir la gracia que le lleva a esa conversión?",
-      "colloquial_hint": "¿Puede el hombre resistir el llamado a la conversión?",
-      "full_text": "¿Es posible que el humano rechace el llamado de Dios a recibir la gracia que le lleva a esa conversión? (¿Puede el hombre resistir el llamado a la conversión?)",
+      "formal_text": "¿Después de pecar el ser humano necesita una transformación/conversión/regeneración espiritual para entrar al cielo?",
+      "colloquial_hint": "¿Se necesita una conversión para entrar al cielo?",
+      "full_text": "¿Después de pecar el ser humano necesita una transformación/conversión/regeneración espiritual para entrar al cielo? (¿Se necesita una conversión para entrar al cielo?)",
       "source_line": 200,
       "origin_posture_ids": [
         "P91"
       ],
       "origin_labels": [
-        "Conversionismo"
+        "?"
       ],
       "is_convergence": false,
-      "wikilinks": [
-        {
-          "target": "Monergismo.md",
-          "label": "Monergismo.md",
-          "href": "../../../apologética/Análisis de Doctrinas/Otros Evangelios _ Religiones/Calvinismo/Monergismo.md",
-          "vault_path": "apologética/Análisis de Doctrinas/Otros Evangelios _ Religiones/Calvinismo/Monergismo.md"
-        }
-      ],
+      "wikilinks": [],
       "answers": [
         {
           "key": "A",
@@ -1671,12 +1664,52 @@ window.__ARBOL_POSTURAS__ = {
     },
     "Q49": {
       "id": "Q49",
+      "formal_text": "¿Es posible que el humano rechace el llamado de Dios a recibir la gracia que le lleva a esa conversión?",
+      "colloquial_hint": "¿Puede el hombre resistir el llamado a la conversión?",
+      "full_text": "¿Es posible que el humano rechace el llamado de Dios a recibir la gracia que le lleva a esa conversión? (¿Puede el hombre resistir el llamado a la conversión?)",
+      "source_line": 203,
+      "origin_posture_ids": [
+        "P93"
+      ],
+      "origin_labels": [
+        "Conversionismo"
+      ],
+      "is_convergence": false,
+      "wikilinks": [
+        {
+          "target": "Monergismo.md",
+          "label": "Monergismo.md",
+          "href": "../../../apologética/Análisis de Doctrinas/Otros Evangelios _ Religiones/Calvinismo/Monergismo.md",
+          "vault_path": "apologética/Análisis de Doctrinas/Otros Evangelios _ Religiones/Calvinismo/Monergismo.md"
+        }
+      ],
+      "answers": [
+        {
+          "key": "A",
+          "label": "No",
+          "full_label": "No",
+          "gloss": null,
+          "target_posture_id": "P94",
+          "source_line": 204
+        },
+        {
+          "key": "B",
+          "label": "Sí",
+          "full_label": "Sí",
+          "gloss": null,
+          "target_posture_id": "P95",
+          "source_line": 205
+        }
+      ]
+    },
+    "Q50": {
+      "id": "Q50",
       "formal_text": "¿La elección de quiénes reciben el llamado de Dios a recibir la gracia que le lleva a esa conversión se basa únicamente en la voluntad de Dios, y no en algo previsto en el humano (fe, obras, mérito o voluntad)?",
       "colloquial_hint": "¿Dios elige a sus santos incondicionalmente?",
       "full_text": "¿La elección de quiénes reciben el llamado de Dios a recibir la gracia que le lleva a esa conversión se basa únicamente en la voluntad de Dios, y no en algo previsto en el humano (fe, obras, mérito o voluntad)? (¿Dios elige a sus santos incondicionalmente?)",
-      "source_line": 203,
+      "source_line": 206,
       "origin_posture_ids": [
-        "P91"
+        "P93"
       ],
       "origin_labels": [
         "Conversionismo"
@@ -1690,39 +1723,6 @@ window.__ARBOL_POSTURAS__ = {
           "vault_path": "apologética/Análisis de Doctrinas/Otros Evangelios _ Religiones/Calvinismo/La Predestinación.md"
         }
       ],
-      "answers": [
-        {
-          "key": "A",
-          "label": "Sí",
-          "full_label": "Sí",
-          "gloss": null,
-          "target_posture_id": "P94",
-          "source_line": 204
-        },
-        {
-          "key": "B",
-          "label": "No",
-          "full_label": "No",
-          "gloss": null,
-          "target_posture_id": "P95",
-          "source_line": 205
-        }
-      ]
-    },
-    "Q50": {
-      "id": "Q50",
-      "formal_text": "¿Si al humano le falta 1 de estos elementos, puede tener esa conversión?: 1) Escuchar el evangelio, 2) Creer en el evangelio, 3) tener Fe en Cristo Jesús, 4) Entregarle su vida a Dios por completo (Arrepentimiento), 5) Invocar el nombre de Dios (pedir ayuda)?",
-      "colloquial_hint": "¿El humano puede convertirse sin invocar el nombre de Dios o algún paso anterior?",
-      "full_text": "¿Si al humano le falta 1 de estos elementos, puede tener esa conversión?: 1) Escuchar el evangelio, 2) Creer en el evangelio, 3) tener Fe en Cristo Jesús, 4) Entregarle su vida a Dios por completo (Arrepentimiento), 5) Invocar el nombre de Dios (pedir ayuda)? (¿El humano puede convertirse sin invocar el nombre de Dios o algún paso anterior?)",
-      "source_line": 206,
-      "origin_posture_ids": [
-        "P91"
-      ],
-      "origin_labels": [
-        "Conversionismo"
-      ],
-      "is_convergence": false,
-      "wikilinks": [],
       "answers": [
         {
           "key": "A",
@@ -1744,25 +1744,18 @@ window.__ARBOL_POSTURAS__ = {
     },
     "Q51": {
       "id": "Q51",
-      "formal_text": "¿El humano tiene esa transformación solo hasta el punto del bautismo y es en ese momento cuando ocurre esa conversión/transformación?",
-      "colloquial_hint": "¿El Bautismo Salva?",
-      "full_text": "¿El humano tiene esa transformación solo hasta el punto del bautismo y es en ese momento cuando ocurre esa conversión/transformación? (¿El Bautismo Salva?)",
+      "formal_text": "¿Si al humano le falta 1 de estos elementos, puede tener esa conversión?: 1) Escuchar el evangelio, 2) Creer en el evangelio, 3) tener Fe en Cristo Jesús, 4) Entregarle su vida a Dios por completo (Arrepentimiento), 5) Invocar el nombre de Dios (pedir ayuda)?",
+      "colloquial_hint": "¿El humano puede convertirse sin invocar el nombre de Dios o algún paso anterior?",
+      "full_text": "¿Si al humano le falta 1 de estos elementos, puede tener esa conversión?: 1) Escuchar el evangelio, 2) Creer en el evangelio, 3) tener Fe en Cristo Jesús, 4) Entregarle su vida a Dios por completo (Arrepentimiento), 5) Invocar el nombre de Dios (pedir ayuda)? (¿El humano puede convertirse sin invocar el nombre de Dios o algún paso anterior?)",
       "source_line": 209,
       "origin_posture_ids": [
-        "P97"
+        "P93"
       ],
       "origin_labels": [
-        "?"
+        "Conversionismo"
       ],
       "is_convergence": false,
-      "wikilinks": [
-        {
-          "target": "La Salvación Bautismal",
-          "label": "La Salvación Bautismal",
-          "href": "../../../apologética/Análisis de Doctrinas/La Salvación Bautismal.md",
-          "vault_path": "apologética/Análisis de Doctrinas/La Salvación Bautismal.md"
-        }
-      ],
+      "wikilinks": [],
       "answers": [
         {
           "key": "A",
@@ -1784,12 +1777,52 @@ window.__ARBOL_POSTURAS__ = {
     },
     "Q52": {
       "id": "Q52",
+      "formal_text": "¿El humano tiene esa transformación solo hasta el punto del bautismo y es en ese momento cuando ocurre esa conversión/transformación?",
+      "colloquial_hint": "¿El Bautismo Salva?",
+      "full_text": "¿El humano tiene esa transformación solo hasta el punto del bautismo y es en ese momento cuando ocurre esa conversión/transformación? (¿El Bautismo Salva?)",
+      "source_line": 212,
+      "origin_posture_ids": [
+        "P99"
+      ],
+      "origin_labels": [
+        "?"
+      ],
+      "is_convergence": false,
+      "wikilinks": [
+        {
+          "target": "La Salvación Bautismal",
+          "label": "La Salvación Bautismal",
+          "href": "../../../apologética/Análisis de Doctrinas/La Salvación Bautismal.md",
+          "vault_path": "apologética/Análisis de Doctrinas/La Salvación Bautismal.md"
+        }
+      ],
+      "answers": [
+        {
+          "key": "A",
+          "label": "Sí",
+          "full_label": "Sí",
+          "gloss": null,
+          "target_posture_id": "P100",
+          "source_line": 213
+        },
+        {
+          "key": "B",
+          "label": "No",
+          "full_label": "No",
+          "gloss": null,
+          "target_posture_id": "P101",
+          "source_line": 214
+        }
+      ]
+    },
+    "Q53": {
+      "id": "Q53",
       "formal_text": "¿El volver a pecar después de esa conversión remueve del humano el derecho a entrar al cielo?",
       "colloquial_hint": "¿La Salvación se puede perder?",
       "full_text": "¿El volver a pecar después de esa conversión remueve del humano el derecho a entrar al cielo? (¿La Salvación se puede perder?)",
-      "source_line": 212,
+      "source_line": 215,
       "origin_posture_ids": [
-        "P91"
+        "P93"
       ],
       "origin_labels": [
         "Conversionismo"
@@ -1809,27 +1842,27 @@ window.__ARBOL_POSTURAS__ = {
           "label": "No",
           "full_label": "No",
           "gloss": null,
-          "target_posture_id": "P100",
-          "source_line": 213
+          "target_posture_id": "P102",
+          "source_line": 216
         },
         {
           "key": "B",
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P101",
-          "source_line": 214
+          "target_posture_id": "P103",
+          "source_line": 217
         }
       ]
     },
-    "Q53": {
-      "id": "Q53",
+    "Q54": {
+      "id": "Q54",
       "formal_text": "¿Esa conversión es obra exclusiva de Dios, sin que el humano coopere en ella?",
       "colloquial_hint": "¿Dios produce la conversión sin ayuda del humano?",
       "full_text": "¿Esa conversión es obra exclusiva de Dios, sin que el humano coopere en ella? (¿Dios produce la conversión sin ayuda del humano?)",
-      "source_line": 215,
+      "source_line": 218,
       "origin_posture_ids": [
-        "P91"
+        "P93"
       ],
       "origin_labels": [
         "Conversionismo"
@@ -1849,27 +1882,27 @@ window.__ARBOL_POSTURAS__ = {
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P102",
-          "source_line": 216
+          "target_posture_id": "P104",
+          "source_line": 219
         },
         {
           "key": "B",
           "label": "No",
           "full_label": "No -- el humano aporta algo",
           "gloss": "el humano aporta algo",
-          "target_posture_id": "P103",
-          "source_line": 217
+          "target_posture_id": "P105",
+          "source_line": 220
         }
       ]
     },
-    "Q54": {
-      "id": "Q54",
+    "Q55": {
+      "id": "Q55",
       "formal_text": "¿Debe entenderse que la inspiración divina de la Biblia fue plena y se extendió a la totalidad de las Escrituras, de modo que cada una de sus partes y todo lo que los autores bíblicos escribieron quedó comprendido bajo la acción inspiradora de Dios?",
       "colloquial_hint": "¿Cada parte de la Biblia fue inspirada?",
       "full_text": "¿Debe entenderse que la inspiración divina de la Biblia fue plena y se extendió a la totalidad de las Escrituras, de modo que cada una de sus partes y todo lo que los autores bíblicos escribieron quedó comprendido bajo la acción inspiradora de Dios? (¿Cada parte de la Biblia fue inspirada?)",
-      "source_line": 218,
+      "source_line": 221,
       "origin_posture_ids": [
-        "P60"
+        "P62"
       ],
       "origin_labels": [
         "Postura de la inspiración bíblica"
@@ -1889,27 +1922,27 @@ window.__ARBOL_POSTURAS__ = {
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P104",
-          "source_line": 219
+          "target_posture_id": "P106",
+          "source_line": 222
         },
         {
           "key": "B",
           "label": "No",
           "full_label": "No -- la Biblia fue inspirada parcialmente",
           "gloss": "la Biblia fue inspirada parcialmente",
-          "target_posture_id": "P105",
-          "source_line": 220
+          "target_posture_id": "P107",
+          "source_line": 223
         }
       ]
     },
-    "Q55": {
-      "id": "Q55",
+    "Q56": {
+      "id": "Q56",
       "formal_text": "¿Cuál es, en este sentido, el límite o la extensión de la inspiración?",
       "colloquial_hint": null,
       "full_text": "¿Cuál es, en este sentido, el límite o la extensión de la inspiración?",
-      "source_line": 221,
+      "source_line": 224,
       "origin_posture_ids": [
-        "P105"
+        "P107"
       ],
       "origin_labels": [
         "Inspiracionalismo Limitado"
@@ -1922,62 +1955,22 @@ window.__ARBOL_POSTURAS__ = {
           "label": "Ciertos Hechos o Dichos de los apóstoles fueron inspirados",
           "full_label": "Ciertos Hechos o Dichos de los apóstoles fueron inspirados",
           "gloss": null,
-          "target_posture_id": "P106",
-          "source_line": 222
+          "target_posture_id": "P108",
+          "source_line": 225
         },
         {
           "key": "B",
           "label": "Ciertas Secciones (físicas) de la Biblia",
           "full_label": "Ciertas Secciones (físicas) de la Biblia",
           "gloss": null,
-          "target_posture_id": "P107",
-          "source_line": 223
+          "target_posture_id": "P109",
+          "source_line": 226
         },
         {
           "key": "C",
           "label": "Cierto Contenido o Temas fueron inspirados",
           "full_label": "Cierto Contenido o Temas fueron inspirados -- (por ejemplo, solo las palabras de Jesús o solo el tema de la salvación fue inspirado)",
           "gloss": "(por ejemplo, solo las palabras de Jesús o solo el tema de la salvación fue inspirado)",
-          "target_posture_id": "P108",
-          "source_line": 224
-        }
-      ]
-    },
-    "Q56": {
-      "id": "Q56",
-      "formal_text": "¿Lo que Dios inspiró fueron las palabras y no solamente temas o conceptos a los escritores?",
-      "colloquial_hint": "¿Dios inspiró las palabras que mandó escribir?",
-      "full_text": "¿Lo que Dios inspiró fueron las palabras y no solamente temas o conceptos a los escritores? (¿Dios inspiró las palabras que mandó escribir?)",
-      "source_line": 225,
-      "origin_posture_ids": [
-        "P60"
-      ],
-      "origin_labels": [
-        "Postura de la inspiración bíblica"
-      ],
-      "is_convergence": false,
-      "wikilinks": [
-        {
-          "target": "tipos-de-inspiracion-biblica.md",
-          "label": "tipos-de-inspiracion-biblica.md",
-          "href": "../../definiciones/tipos-de-inspiracion-biblica.md",
-          "vault_path": "recursos/definiciones/tipos-de-inspiracion-biblica.md"
-        }
-      ],
-      "answers": [
-        {
-          "key": "A",
-          "label": "Sí",
-          "full_label": "Sí",
-          "gloss": null,
-          "target_posture_id": "P109",
-          "source_line": 226
-        },
-        {
-          "key": "B",
-          "label": "No",
-          "full_label": "No",
-          "gloss": null,
           "target_posture_id": "P110",
           "source_line": 227
         }
@@ -1985,12 +1978,12 @@ window.__ARBOL_POSTURAS__ = {
     },
     "Q57": {
       "id": "Q57",
-      "formal_text": "¿Dios comunicó lo inspirado usando al escritor como mero instrumento, sin que este aportara su propia elaboración (experiencia, personalidad, vocabulario o facultades)?",
-      "colloquial_hint": "¿El escritor fue solo un instrumento, como quien escribe un dictado?",
-      "full_text": "¿Dios comunicó lo inspirado usando al escritor como mero instrumento, sin que este aportara su propia elaboración (experiencia, personalidad, vocabulario o facultades)? (¿El escritor fue solo un instrumento, como quien escribe un dictado?)",
+      "formal_text": "¿Lo que Dios inspiró fueron las palabras y no solamente temas o conceptos a los escritores?",
+      "colloquial_hint": "¿Dios inspiró las palabras que mandó escribir?",
+      "full_text": "¿Lo que Dios inspiró fueron las palabras y no solamente temas o conceptos a los escritores? (¿Dios inspiró las palabras que mandó escribir?)",
       "source_line": 228,
       "origin_posture_ids": [
-        "P60"
+        "P62"
       ],
       "origin_labels": [
         "Postura de la inspiración bíblica"
@@ -2025,22 +2018,25 @@ window.__ARBOL_POSTURAS__ = {
     },
     "Q58": {
       "id": "Q58",
-      "formal_text": "¿Es plausible concebir un escenario en el que, incluso suponiendo una exégesis ideal, una interpretación bíblica alcance un grado de certeza suficientemente alto —o una incertidumbre suficientemente baja— como para considerarla segura en al menos uno de los tópicos específicos que la Biblia expone?",
-      "colloquial_hint": "¿El hombre puede entender lo que la Biblia expresa sobre al menos una cosa?",
-      "full_text": "¿Es plausible concebir un escenario en el que, incluso suponiendo una exégesis ideal, una interpretación bíblica alcance un grado de certeza suficientemente alto —o una incertidumbre suficientemente baja— como para considerarla segura en al menos uno de los tópicos específicos que la Biblia expone? (¿El hombre puede entender lo que la Biblia expresa sobre al menos una cosa?)",
+      "formal_text": "¿Dios comunicó lo inspirado usando al escritor como mero instrumento, sin que este aportara su propia elaboración (experiencia, personalidad, vocabulario o facultades)?",
+      "colloquial_hint": "¿El escritor fue solo un instrumento, como quien escribe un dictado?",
+      "full_text": "¿Dios comunicó lo inspirado usando al escritor como mero instrumento, sin que este aportara su propia elaboración (experiencia, personalidad, vocabulario o facultades)? (¿El escritor fue solo un instrumento, como quien escribe un dictado?)",
       "source_line": 231,
       "origin_posture_ids": [
-        "P104",
-        "P109",
-        "P112"
+        "P62"
       ],
       "origin_labels": [
-        "Inspiracionalismo Plenario",
-        "Inspiracionalismo Verbal",
-        "Inspiracionalismo Orgánico / Concursal / Confluente"
+        "Postura de la inspiración bíblica"
       ],
-      "is_convergence": true,
-      "wikilinks": [],
+      "is_convergence": false,
+      "wikilinks": [
+        {
+          "target": "tipos-de-inspiracion-biblica.md",
+          "label": "tipos-de-inspiracion-biblica.md",
+          "href": "../../definiciones/tipos-de-inspiracion-biblica.md",
+          "vault_path": "recursos/definiciones/tipos-de-inspiracion-biblica.md"
+        }
+      ],
       "answers": [
         {
           "key": "A",
@@ -2062,12 +2058,49 @@ window.__ARBOL_POSTURAS__ = {
     },
     "Q59": {
       "id": "Q59",
+      "formal_text": "¿Es plausible concebir un escenario en el que, incluso suponiendo una exégesis ideal, una interpretación bíblica alcance un grado de certeza suficientemente alto —o una incertidumbre suficientemente baja— como para considerarla segura en al menos uno de los tópicos específicos que la Biblia expone?",
+      "colloquial_hint": "¿El hombre puede entender lo que la Biblia expresa sobre al menos una cosa?",
+      "full_text": "¿Es plausible concebir un escenario en el que, incluso suponiendo una exégesis ideal, una interpretación bíblica alcance un grado de certeza suficientemente alto —o una incertidumbre suficientemente baja— como para considerarla segura en al menos uno de los tópicos específicos que la Biblia expone? (¿El hombre puede entender lo que la Biblia expresa sobre al menos una cosa?)",
+      "source_line": 234,
+      "origin_posture_ids": [
+        "P106",
+        "P111",
+        "P114"
+      ],
+      "origin_labels": [
+        "Inspiracionalismo Plenario",
+        "Inspiracionalismo Verbal",
+        "Inspiracionalismo Orgánico / Concursal / Confluente"
+      ],
+      "is_convergence": true,
+      "wikilinks": [],
+      "answers": [
+        {
+          "key": "A",
+          "label": "Sí",
+          "full_label": "Sí",
+          "gloss": null,
+          "target_posture_id": "P115",
+          "source_line": 235
+        },
+        {
+          "key": "B",
+          "label": "No",
+          "full_label": "No",
+          "gloss": null,
+          "target_posture_id": "P116",
+          "source_line": 236
+        }
+      ]
+    },
+    "Q60": {
+      "id": "Q60",
       "formal_text": "¿El autor humano, al escribir, pudo haber introducido en lo que la Escritura afirma como verdadero y normativo algo que no corresponde a lo que Dios quiso comunicar?",
       "colloquial_hint": "¿Se les pudo colar a los autores algún error u opinión propia al escribir la Biblia?",
       "full_text": "¿El autor humano, al escribir, pudo haber introducido en lo que la Escritura afirma como verdadero y normativo algo que no corresponde a lo que Dios quiso comunicar? (¿Se les pudo colar a los autores algún error u opinión propia al escribir la Biblia?)",
-      "source_line": 235,
+      "source_line": 238,
       "origin_posture_ids": [
-        "P115"
+        "P117"
       ],
       "origin_labels": [
         "?"
@@ -2080,25 +2113,25 @@ window.__ARBOL_POSTURAS__ = {
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P116",
-          "source_line": 236
+          "target_posture_id": "P118",
+          "source_line": 239
         },
         {
           "key": "B",
           "label": "No",
           "full_label": "No",
           "gloss": null,
-          "target_posture_id": "P60",
-          "source_line": 237
+          "target_posture_id": "P62",
+          "source_line": 240
         }
       ]
     },
-    "Q60": {
-      "id": "Q60",
+    "Q61": {
+      "id": "Q61",
       "formal_text": "¿Fue Jesús, en algún momento, en sustancia, igual a Dios y, por tanto, poseyó una naturaleza divina?",
       "colloquial_hint": "¿Dios es la misma sustancia que Jesús?",
       "full_text": "¿Fue Jesús, en algún momento, en sustancia, igual a Dios y, por tanto, poseyó una naturaleza divina? (¿Dios es la misma sustancia que Jesús?)",
-      "source_line": 238,
+      "source_line": 241,
       "origin_posture_ids": [
         "P45"
       ],
@@ -2120,27 +2153,27 @@ window.__ARBOL_POSTURAS__ = {
           "label": "No",
           "full_label": "No",
           "gloss": null,
-          "target_posture_id": "P117",
-          "source_line": 239
+          "target_posture_id": "P119",
+          "source_line": 242
         },
         {
           "key": "B",
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P120",
-          "source_line": 243
+          "target_posture_id": "P122",
+          "source_line": 246
         }
       ]
     },
-    "Q61": {
-      "id": "Q61",
+    "Q62": {
+      "id": "Q62",
       "formal_text": "¿El Hijo es de una sustancia semejante (homoiousios), aunque no idéntica, a la del Padre?",
       "colloquial_hint": "¿Jesús es casi de la misma sustancia que Dios?",
       "full_text": "¿El Hijo es de una sustancia semejante (homoiousios), aunque no idéntica, a la del Padre? (¿Jesús es casi de la misma sustancia que Dios?)",
-      "source_line": 240,
+      "source_line": 243,
       "origin_posture_ids": [
-        "P117"
+        "P119"
       ],
       "origin_labels": [
         "Subordinacionismo"
@@ -2153,27 +2186,27 @@ window.__ARBOL_POSTURAS__ = {
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P118",
-          "source_line": 241
+          "target_posture_id": "P120",
+          "source_line": 244
         },
         {
           "key": "B",
           "label": "No",
           "full_label": "No",
           "gloss": null,
-          "target_posture_id": "P119",
-          "source_line": 242
+          "target_posture_id": "P121",
+          "source_line": 245
         }
       ]
     },
-    "Q62": {
-      "id": "Q62",
+    "Q63": {
+      "id": "Q63",
       "formal_text": "¿Esa igualdad en sustancia con Dios es eterna —sin principio— y no adquirida a partir de algún momento (como su concepción, bautismo, resurrección o exaltación)?",
       "colloquial_hint": "¿Jesús siempre fue Dios?",
       "full_text": "¿Esa igualdad en sustancia con Dios es eterna —sin principio— y no adquirida a partir de algún momento (como su concepción, bautismo, resurrección o exaltación)? (¿Jesús siempre fue Dios?)",
-      "source_line": 244,
+      "source_line": 247,
       "origin_posture_ids": [
-        "P120"
+        "P122"
       ],
       "origin_labels": [
         "Consustancialismo"
@@ -2186,27 +2219,27 @@ window.__ARBOL_POSTURAS__ = {
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P121",
-          "source_line": 245
+          "target_posture_id": "P123",
+          "source_line": 248
         },
         {
           "key": "B",
           "label": "No",
           "full_label": "No -- la adquirió en algún momento",
           "gloss": "la adquirió en algún momento",
-          "target_posture_id": "P134",
-          "source_line": 264
+          "target_posture_id": "P136",
+          "source_line": 267
         }
       ]
     },
-    "Q63": {
-      "id": "Q63",
+    "Q64": {
+      "id": "Q64",
       "formal_text": "¿El Padre y el Hijo no son sujetos personalmente distintos, ni coexisten simultánea y eternamente, ni pueden relacionarse entre sí como un yo y un tú, pues son un único sujeto que se manifiesta sucesivamente bajo distintos modos o papeles?",
       "colloquial_hint": "¿Dios se transformó en Jesucristo y cuando habla con el Padre no habla con otra persona de la Trinidad, sino consigo mismo?",
       "full_text": "¿El Padre y el Hijo no son sujetos personalmente distintos, ni coexisten simultánea y eternamente, ni pueden relacionarse entre sí como un yo y un tú, pues son un único sujeto que se manifiesta sucesivamente bajo distintos modos o papeles? (¿Dios se transformó en Jesucristo y cuando habla con el Padre no habla con otra persona de la Trinidad, sino consigo mismo?)",
-      "source_line": 246,
+      "source_line": 249,
       "origin_posture_ids": [
-        "P121"
+        "P123"
       ],
       "origin_labels": [
         "Consustancialismo eterno*"
@@ -2232,27 +2265,27 @@ window.__ARBOL_POSTURAS__ = {
           "label": "Sí",
           "full_label": "Sí",
           "gloss": null,
-          "target_posture_id": "P122",
-          "source_line": 247
+          "target_posture_id": "P124",
+          "source_line": 250
         },
         {
           "key": "B",
           "label": "No",
           "full_label": "No -- Aunque sean 2 personas distintas, ambos comparten una misma e idéntica sustancia divina",
           "gloss": "Aunque sean 2 personas distintas, ambos comparten una misma e idéntica sustancia divina",
-          "target_posture_id": "P123",
-          "source_line": 248
+          "target_posture_id": "P125",
+          "source_line": 251
         }
       ]
     },
-    "Q64": {
-      "id": "Q64",
+    "Q65": {
+      "id": "Q65",
       "formal_text": "¿Jesús tuvo un cuerpo y naturaleza humana real?",
       "colloquial_hint": null,
       "full_text": "¿Jesús tuvo un cuerpo y naturaleza humana real?",
-      "source_line": 249,
+      "source_line": 252,
       "origin_posture_ids": [
-        "P123"
+        "P125"
       ],
       "origin_labels": [
         "Trinitarianismo/Trinitarismo"
@@ -2265,39 +2298,6 @@ window.__ARBOL_POSTURAS__ = {
           "label": "No",
           "full_label": "No (solo apariencia)",
           "gloss": "solo apariencia",
-          "target_posture_id": "P124",
-          "source_line": 250
-        },
-        {
-          "key": "B",
-          "label": "Sí",
-          "full_label": "Sí",
-          "gloss": null,
-          "target_posture_id": "P125",
-          "source_line": 251
-        }
-      ]
-    },
-    "Q65": {
-      "id": "Q65",
-      "formal_text": "¿Jesús tuvo una mente/alma humana racional completa?",
-      "colloquial_hint": null,
-      "full_text": "¿Jesús tuvo una mente/alma humana racional completa?",
-      "source_line": 252,
-      "origin_posture_ids": [
-        "P125"
-      ],
-      "origin_labels": [
-        "?"
-      ],
-      "is_convergence": false,
-      "wikilinks": [],
-      "answers": [
-        {
-          "key": "A",
-          "label": "No",
-          "full_label": "No",
-          "gloss": null,
           "target_posture_id": "P126",
           "source_line": 253
         },
@@ -2313,9 +2313,9 @@ window.__ARBOL_POSTURAS__ = {
     },
     "Q66": {
       "id": "Q66",
-      "formal_text": "¿Las actividades atribuidas a la naturaleza divina (existir eternamente, hacer milagros, perdonar pecados) y aquellas atribuidas a la naturaleza humana (descansar, aprender, sufrir, morir) son atribuidas a una sola *hipóstasis* (sujeto personal), Jesucristo, sin que existan en él dos *hipóstasis* (sujetos personales) distintas que impliquen que lo que hace o padece la naturaleza humana no pueda atribuirse propiamente al sujeto divino, es decir, la misma *hipóstasis* (sujeto personal), Jesucristo, es quien perdona pecados y quien muere, aunque lo primero corresponda a su naturaleza divina y lo segundo a su naturaleza humana, y no a dos *hipóstasis* (sujetos personales) distintas?",
-      "colloquial_hint": "¿Es la misma persona quien perdonó pecados y quien murió en la cruz?",
-      "full_text": "¿Las actividades atribuidas a la naturaleza divina (existir eternamente, hacer milagros, perdonar pecados) y aquellas atribuidas a la naturaleza humana (descansar, aprender, sufrir, morir) son atribuidas a una sola *hipóstasis* (sujeto personal), Jesucristo, sin que existan en él dos *hipóstasis* (sujetos personales) distintas que impliquen que lo que hace o padece la naturaleza humana no pueda atribuirse propiamente al sujeto divino, es decir, la misma *hipóstasis* (sujeto personal), Jesucristo, es quien perdona pecados y quien muere, aunque lo primero corresponda a su naturaleza divina y lo segundo a su naturaleza humana, y no a dos *hipóstasis* (sujetos personales) distintas? (¿Es la misma persona quien perdonó pecados y quien murió en la cruz?)",
+      "formal_text": "¿Jesús tuvo una mente/alma humana racional completa?",
+      "colloquial_hint": null,
+      "full_text": "¿Jesús tuvo una mente/alma humana racional completa?",
       "source_line": 255,
       "origin_posture_ids": [
         "P127"
@@ -2346,12 +2346,45 @@ window.__ARBOL_POSTURAS__ = {
     },
     "Q67": {
       "id": "Q67",
-      "formal_text": "¿La naturaleza humana, al unirse con la divina, dejó de subsistir con sus propias propiedades —no por haber faltado, sino por haber sido transformada, absorbida o mezclada en el acto mismo de la unión—, de modo que el Cristo encarnado subsiste en una sola naturaleza, aun cuando provenga de dos?",
-      "colloquial_hint": "¿la divinidad de Cristo anuló su humanidad?",
-      "full_text": "¿La naturaleza humana, al unirse con la divina, dejó de subsistir con sus propias propiedades —no por haber faltado, sino por haber sido transformada, absorbida o mezclada en el acto mismo de la unión—, de modo que el Cristo encarnado subsiste en una sola naturaleza, aun cuando provenga de dos? (¿la divinidad de Cristo anuló su humanidad?)",
+      "formal_text": "¿Las actividades atribuidas a la naturaleza divina (existir eternamente, hacer milagros, perdonar pecados) y aquellas atribuidas a la naturaleza humana (descansar, aprender, sufrir, morir) son atribuidas a una sola *hipóstasis* (sujeto personal), Jesucristo, sin que existan en él dos *hipóstasis* (sujetos personales) distintas que impliquen que lo que hace o padece la naturaleza humana no pueda atribuirse propiamente al sujeto divino, es decir, la misma *hipóstasis* (sujeto personal), Jesucristo, es quien perdona pecados y quien muere, aunque lo primero corresponda a su naturaleza divina y lo segundo a su naturaleza humana, y no a dos *hipóstasis* (sujetos personales) distintas?",
+      "colloquial_hint": "¿Es la misma persona quien perdonó pecados y quien murió en la cruz?",
+      "full_text": "¿Las actividades atribuidas a la naturaleza divina (existir eternamente, hacer milagros, perdonar pecados) y aquellas atribuidas a la naturaleza humana (descansar, aprender, sufrir, morir) son atribuidas a una sola *hipóstasis* (sujeto personal), Jesucristo, sin que existan en él dos *hipóstasis* (sujetos personales) distintas que impliquen que lo que hace o padece la naturaleza humana no pueda atribuirse propiamente al sujeto divino, es decir, la misma *hipóstasis* (sujeto personal), Jesucristo, es quien perdona pecados y quien muere, aunque lo primero corresponda a su naturaleza divina y lo segundo a su naturaleza humana, y no a dos *hipóstasis* (sujetos personales) distintas? (¿Es la misma persona quien perdonó pecados y quien murió en la cruz?)",
       "source_line": 258,
       "origin_posture_ids": [
         "P129"
+      ],
+      "origin_labels": [
+        "?"
+      ],
+      "is_convergence": false,
+      "wikilinks": [],
+      "answers": [
+        {
+          "key": "A",
+          "label": "No",
+          "full_label": "No",
+          "gloss": null,
+          "target_posture_id": "P130",
+          "source_line": 259
+        },
+        {
+          "key": "B",
+          "label": "Sí",
+          "full_label": "Sí",
+          "gloss": null,
+          "target_posture_id": "P131",
+          "source_line": 260
+        }
+      ]
+    },
+    "Q68": {
+      "id": "Q68",
+      "formal_text": "¿La naturaleza humana, al unirse con la divina, dejó de subsistir con sus propias propiedades —no por haber faltado, sino por haber sido transformada, absorbida o mezclada en el acto mismo de la unión—, de modo que el Cristo encarnado subsiste en una sola naturaleza, aun cuando provenga de dos?",
+      "colloquial_hint": "¿la divinidad de Cristo anuló su humanidad?",
+      "full_text": "¿La naturaleza humana, al unirse con la divina, dejó de subsistir con sus propias propiedades —no por haber faltado, sino por haber sido transformada, absorbida o mezclada en el acto mismo de la unión—, de modo que el Cristo encarnado subsiste en una sola naturaleza, aun cuando provenga de dos? (¿la divinidad de Cristo anuló su humanidad?)",
+      "source_line": 261,
+      "origin_posture_ids": [
+        "P131"
       ],
       "origin_labels": [
         "Monoprosopismo"
@@ -2371,27 +2404,27 @@ window.__ARBOL_POSTURAS__ = {
           "label": "Sí",
           "full_label": "Sí -- subsiste en una sola naturaleza, en la que lo humano queda absorbido por lo divino",
           "gloss": "subsiste en una sola naturaleza, en la que lo humano queda absorbido por lo divino",
-          "target_posture_id": "P130",
-          "source_line": 259
+          "target_posture_id": "P132",
+          "source_line": 262
         },
         {
           "key": "B",
           "label": "No",
           "full_label": "No -- Cristo conserva su naturaleza humana, Cristo es plenamente Dios y plenamente hombre",
           "gloss": "Cristo conserva su naturaleza humana, Cristo es plenamente Dios y plenamente hombre",
-          "target_posture_id": "P131",
-          "source_line": 260
+          "target_posture_id": "P133",
+          "source_line": 263
         }
       ]
     },
-    "Q68": {
-      "id": "Q68",
+    "Q69": {
+      "id": "Q69",
       "formal_text": "En el Getsemaní Cristo pedía al Padre pasará la copa, tenía la voluntad de morir mientras no quería hacerlo, ¿Tenía Jesucristo dos voluntades?",
       "colloquial_hint": "¿Jesús podía querer como hombre algo distinto de lo que quería como Dios, y aun así obedecer?",
       "full_text": "En el Getsemaní Cristo pedía al Padre pasará la copa, tenía la voluntad de morir mientras no quería hacerlo, ¿Tenía Jesucristo dos voluntades? (¿Jesús podía querer como hombre algo distinto de lo que quería como Dios, y aun así obedecer?)",
-      "source_line": 261,
+      "source_line": 264,
       "origin_posture_ids": [
-        "P131"
+        "P133"
       ],
       "origin_labels": [
         "Diofisismo / Calcedonianismo"
@@ -2411,16 +2444,16 @@ window.__ARBOL_POSTURAS__ = {
           "label": "No",
           "full_label": "No -- el \"querer\" es acto de la persona— siendo Cristo una sola persona, quiere con un solo querer, y su humanidad no añade otro",
           "gloss": "el \"querer\" es acto de la persona— siendo Cristo una sola persona, quiere con un solo querer, y su humanidad no añade otro",
-          "target_posture_id": "P132",
-          "source_line": 262
+          "target_posture_id": "P134",
+          "source_line": 265
         },
         {
           "key": "B",
           "label": "Sí",
           "full_label": "Sí -- el \"querer\" es facultad de la naturaleza— una humanidad íntegra incluye su propio querer, que libremente se conforma al divino",
           "gloss": "el \"querer\" es facultad de la naturaleza— una humanidad íntegra incluye su propio querer, que libremente se conforma al divino",
-          "target_posture_id": "P133",
-          "source_line": 263
+          "target_posture_id": "P135",
+          "source_line": 266
         }
       ]
     }
@@ -2964,24 +2997,11 @@ window.__ARBOL_POSTURAS__ = {
       "notes": [],
       "wikilinks": [],
       "question_axes": [
-        "Q16",
-        "Q17"
+        "Q16"
       ]
     },
     "P31": {
       "id": "P31",
-      "label": "Milagros*",
-      "is_unnamed": false,
-      "is_suggested": true,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": []
-    },
-    "P32": {
-      "id": "P32",
       "label": "Postura del hechicero*",
       "is_unnamed": false,
       "is_suggested": true,
@@ -2999,7 +3019,7 @@ window.__ARBOL_POSTURAS__ = {
           "via": [
             {
               "question_id": "Q16",
-              "answer_key": "B"
+              "answer_key": "A"
             }
           ]
         }
@@ -3007,6 +3027,20 @@ window.__ARBOL_POSTURAS__ = {
       "notes": [],
       "wikilinks": [],
       "question_axes": []
+    },
+    "P32": {
+      "id": "P32",
+      "label": "Taumaturgia divina*",
+      "is_unnamed": false,
+      "is_suggested": true,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": [
+        "Q17"
+      ]
     },
     "P33": {
       "id": "P33",
@@ -3176,26 +3210,14 @@ window.__ARBOL_POSTURAS__ = {
       "wikilinks": [],
       "question_axes": [
         "Q24",
-        "Q60"
+        "Q61"
       ]
     },
     "P46": {
       "id": "P46",
-      "label": "Rechazo veterotestamentario* / Marcionismo",
+      "label": "Rechazo veterotestamentario*",
       "is_unnamed": false,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": []
-    },
-    "P47": {
-      "id": "P47",
-      "label": "?",
-      "is_unnamed": true,
-      "is_suggested": false,
+      "is_suggested": true,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [],
@@ -3205,11 +3227,23 @@ window.__ARBOL_POSTURAS__ = {
         "Q25"
       ]
     },
+    "P47": {
+      "id": "P47",
+      "label": "Marcionismo",
+      "is_unnamed": false,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
     "P48": {
       "id": "P48",
-      "label": "Canon veterotestamentario restringido*",
-      "is_unnamed": false,
-      "is_suggested": true,
+      "label": "?",
+      "is_unnamed": true,
+      "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [],
@@ -3219,9 +3253,9 @@ window.__ARBOL_POSTURAS__ = {
     },
     "P49": {
       "id": "P49",
-      "label": "Canon veterotestamentario pleno*",
-      "is_unnamed": false,
-      "is_suggested": true,
+      "label": "?",
+      "is_unnamed": true,
+      "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [],
@@ -3233,22 +3267,7 @@ window.__ARBOL_POSTURAS__ = {
     },
     "P50": {
       "id": "P50",
-      "label": "?",
-      "is_unnamed": true,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": [
-        "Q27",
-        "Q28"
-      ]
-    },
-    "P51": {
-      "id": "P51",
-      "label": "Cristianismo de letras rojas*",
+      "label": "Canon veterotestamentario restringido*",
       "is_unnamed": false,
       "is_suggested": true,
       "is_uncertain": false,
@@ -3257,6 +3276,20 @@ window.__ARBOL_POSTURAS__ = {
       "notes": [],
       "wikilinks": [],
       "question_axes": []
+    },
+    "P51": {
+      "id": "P51",
+      "label": "Canon veterotestamentario pleno*",
+      "is_unnamed": false,
+      "is_suggested": true,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": [
+        "Q27"
+      ]
     },
     "P52": {
       "id": "P52",
@@ -3268,13 +3301,16 @@ window.__ARBOL_POSTURAS__ = {
       "traditions": [],
       "notes": [],
       "wikilinks": [],
-      "question_axes": []
+      "question_axes": [
+        "Q28",
+        "Q29"
+      ]
     },
     "P53": {
       "id": "P53",
-      "label": "Postura de la Iluminación Divina (teoría de la iluminación o mística)",
+      "label": "Cristianismo de letras rojas*",
       "is_unnamed": false,
-      "is_suggested": false,
+      "is_suggested": true,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [],
@@ -3292,13 +3328,11 @@ window.__ARBOL_POSTURAS__ = {
       "traditions": [],
       "notes": [],
       "wikilinks": [],
-      "question_axes": [
-        "Q29"
-      ]
+      "question_axes": []
     },
     "P55": {
       "id": "P55",
-      "label": "Postura de la Intuición Natural (o inspiración natural)",
+      "label": "Postura de la Iluminación Divina (teoría de la iluminación o mística)",
       "is_unnamed": false,
       "is_suggested": false,
       "is_uncertain": false,
@@ -3318,27 +3352,27 @@ window.__ARBOL_POSTURAS__ = {
       "traditions": [],
       "notes": [],
       "wikilinks": [],
-      "question_axes": []
+      "question_axes": [
+        "Q30"
+      ]
     },
     "P57": {
       "id": "P57",
-      "label": "Autoridad apostólica derivada*",
+      "label": "Postura de la Intuición Natural (o inspiración natural)",
       "is_unnamed": false,
-      "is_suggested": true,
+      "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [],
       "notes": [],
       "wikilinks": [],
-      "question_axes": [
-        "Q30"
-      ]
+      "question_axes": []
     },
     "P58": {
       "id": "P58",
-      "label": "Canon neotestamentario restringido*",
-      "is_unnamed": false,
-      "is_suggested": true,
+      "label": "?",
+      "is_unnamed": true,
+      "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [],
@@ -3348,7 +3382,7 @@ window.__ARBOL_POSTURAS__ = {
     },
     "P59": {
       "id": "P59",
-      "label": "Canon neotestamentario pleno*",
+      "label": "Autoridad apostólica derivada*",
       "is_unnamed": false,
       "is_suggested": true,
       "is_uncertain": false,
@@ -3362,6 +3396,32 @@ window.__ARBOL_POSTURAS__ = {
     },
     "P60": {
       "id": "P60",
+      "label": "Canon neotestamentario restringido*",
+      "is_unnamed": false,
+      "is_suggested": true,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P61": {
+      "id": "P61",
+      "label": "Canon neotestamentario pleno*",
+      "is_unnamed": false,
+      "is_suggested": true,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": [
+        "Q32"
+      ]
+    },
+    "P62": {
+      "id": "P62",
       "label": "Postura de la inspiración bíblica",
       "is_unnamed": false,
       "is_suggested": false,
@@ -3371,17 +3431,17 @@ window.__ARBOL_POSTURAS__ = {
       "notes": [],
       "wikilinks": [],
       "question_axes": [
-        "Q32",
-        "Q34",
+        "Q33",
         "Q35",
         "Q36",
-        "Q54",
-        "Q56",
-        "Q57"
+        "Q37",
+        "Q55",
+        "Q57",
+        "Q58"
       ]
     },
-    "P61": {
-      "id": "P61",
+    "P63": {
+      "id": "P63",
       "label": "Perspicuidad de las Escrituras",
       "is_unnamed": false,
       "is_suggested": false,
@@ -3391,11 +3451,11 @@ window.__ARBOL_POSTURAS__ = {
       "notes": [],
       "wikilinks": [],
       "question_axes": [
-        "Q33"
+        "Q34"
       ]
     },
-    "P62": {
-      "id": "P62",
+    "P64": {
+      "id": "P64",
       "label": "Perspicuidad plena*",
       "is_unnamed": false,
       "is_suggested": true,
@@ -3406,8 +3466,8 @@ window.__ARBOL_POSTURAS__ = {
       "wikilinks": [],
       "question_axes": []
     },
-    "P63": {
-      "id": "P63",
+    "P65": {
+      "id": "P65",
       "label": "Perspicuidad salvífica*",
       "is_unnamed": false,
       "is_suggested": true,
@@ -3424,7 +3484,7 @@ window.__ARBOL_POSTURAS__ = {
           ],
           "via": [
             {
-              "question_id": "Q33",
+              "question_id": "Q34",
               "answer_key": "B"
             }
           ]
@@ -3436,7 +3496,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q33",
+              "question_id": "Q34",
               "answer_key": "B"
             }
           ]
@@ -3448,7 +3508,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q33",
+              "question_id": "Q34",
               "answer_key": "B"
             }
           ]
@@ -3458,8 +3518,8 @@ window.__ARBOL_POSTURAS__ = {
       "wikilinks": [],
       "question_axes": []
     },
-    "P64": {
-      "id": "P64",
+    "P66": {
+      "id": "P66",
       "label": "?",
       "is_unnamed": true,
       "is_suggested": false,
@@ -3473,7 +3533,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q32",
+              "question_id": "Q33",
               "answer_key": "B"
             }
           ]
@@ -3485,7 +3545,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q32",
+              "question_id": "Q33",
               "answer_key": "B"
             }
           ]
@@ -3495,8 +3555,8 @@ window.__ARBOL_POSTURAS__ = {
       "wikilinks": [],
       "question_axes": []
     },
-    "P65": {
-      "id": "P65",
+    "P67": {
+      "id": "P67",
       "label": "Inerrancia bíblica",
       "is_unnamed": false,
       "is_suggested": false,
@@ -3510,7 +3570,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q34",
+              "question_id": "Q35",
               "answer_key": "A"
             }
           ]
@@ -3522,7 +3582,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q34",
+              "question_id": "Q35",
               "answer_key": "A"
             }
           ]
@@ -3534,7 +3594,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q34",
+              "question_id": "Q35",
               "answer_key": "A"
             }
           ]
@@ -3546,7 +3606,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q34",
+              "question_id": "Q35",
               "answer_key": "A"
             }
           ]
@@ -3558,87 +3618,13 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q34",
+              "question_id": "Q35",
               "answer_key": "A"
             }
           ]
         },
         {
           "name": "Evangelicalismo conservador (Declaración de Chicago)",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q34",
-              "answer_key": "A"
-            }
-          ]
-        }
-      ],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": []
-    },
-    "P66": {
-      "id": "P66",
-      "label": "Errancia bíblica*",
-      "is_unnamed": false,
-      "is_suggested": true,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [
-        {
-          "name": "Protestantismo de línea principal (ELCA, PCUSA, Iglesia Episcopal, Metodismo Unido)",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q34",
-              "answer_key": "B"
-            }
-          ]
-        }
-      ],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": []
-    },
-    "P67": {
-      "id": "P67",
-      "label": "Infalibilidad de la Iglesia",
-      "is_unnamed": false,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [
-        {
-          "name": "Catolicismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q35",
-              "answer_key": "A"
-            }
-          ]
-        },
-        {
-          "name": "Ortodoxia (calcedonense)",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q35",
-              "answer_key": "A"
-            }
-          ]
-        },
-        {
-          "name": "Ortodoxia oriental (no calcedonense)",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
@@ -3656,101 +3642,14 @@ window.__ARBOL_POSTURAS__ = {
     },
     "P68": {
       "id": "P68",
-      "label": "Sola Scriptura",
+      "label": "Errancia bíblica*",
       "is_unnamed": false,
-      "is_suggested": false,
+      "is_suggested": true,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [
         {
-          "name": "Luteranismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q35",
-              "answer_key": "B"
-            }
-          ]
-        },
-        {
-          "name": "Reformados/Presbiterianos",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [
-            "Reformados",
-            "Presbiterianos"
-          ],
-          "via": [
-            {
-              "question_id": "Q35",
-              "answer_key": "B"
-            }
-          ]
-        },
-        {
-          "name": "Anglicanismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q35",
-              "answer_key": "B"
-            }
-          ]
-        },
-        {
-          "name": "Bautistas",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q35",
-              "answer_key": "B"
-            }
-          ]
-        },
-        {
-          "name": "Metodismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q35",
-              "answer_key": "B"
-            }
-          ]
-        },
-        {
-          "name": "Pentecostalismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q35",
-              "answer_key": "B"
-            }
-          ]
-        },
-        {
-          "name": "Anabaptismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q35",
-              "answer_key": "B"
-            }
-          ]
-        },
-        {
-          "name": "Adventismo",
+          "name": "Protestantismo de línea principal (ELCA, PCUSA, Iglesia Episcopal, Metodismo Unido)",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
@@ -3768,83 +3667,156 @@ window.__ARBOL_POSTURAS__ = {
     },
     "P69": {
       "id": "P69",
-      "label": "?",
-      "is_unnamed": true,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": [
-        "Q37",
-        "Q38"
-      ]
-    },
-    "P70": {
-      "id": "P70",
-      "label": "Edad de responsabilidad",
+      "label": "Infalibilidad de la Iglesia",
       "is_unnamed": false,
       "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [
         {
-          "name": "Iglesias de Cristo (Restauracionismo)",
+          "name": "Catolicismo",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
           "via": [
             {
-              "question_id": "Q37",
+              "question_id": "Q36",
               "answer_key": "A"
             }
           ]
         },
         {
-          "name": "Ortodoxia (calcedonense; pecado ancestral sin culpa heredada)",
+          "name": "Ortodoxia (calcedonense)",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
           "via": [
             {
-              "question_id": "Q42",
+              "question_id": "Q36",
+              "answer_key": "A"
+            }
+          ]
+        },
+        {
+          "name": "Ortodoxia oriental (no calcedonense)",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q36",
+              "answer_key": "A"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P70": {
+      "id": "P70",
+      "label": "Sola Scriptura",
+      "is_unnamed": false,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [
+        {
+          "name": "Luteranismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q36",
               "answer_key": "B"
             }
           ]
         },
         {
-          "name": "Bautistas (mayoría; Fe y Mensaje Bautista 2000)",
+          "name": "Reformados/Presbiterianos",
           "is_tentative": false,
           "is_note": false,
-          "aliases": [],
+          "aliases": [
+            "Reformados",
+            "Presbiterianos"
+          ],
           "via": [
             {
-              "question_id": "Q42",
+              "question_id": "Q36",
               "answer_key": "B"
             }
           ]
         },
         {
-          "name": "Pentecostalismo (Asambleas de Dios)",
+          "name": "Anglicanismo",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
           "via": [
             {
-              "question_id": "Q42",
+              "question_id": "Q36",
               "answer_key": "B"
             }
           ]
         },
         {
-          "name": "Anabaptismo (menonitas)",
+          "name": "Bautistas",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
           "via": [
             {
-              "question_id": "Q42",
+              "question_id": "Q36",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Metodismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q36",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Pentecostalismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q36",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Anabaptismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q36",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Adventismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q36",
               "answer_key": "B"
             }
           ]
@@ -3864,21 +3836,83 @@ window.__ARBOL_POSTURAS__ = {
       "traditions": [],
       "notes": [],
       "wikilinks": [],
-      "question_axes": []
+      "question_axes": [
+        "Q38",
+        "Q39"
+      ]
     },
     "P72": {
       "id": "P72",
-      "label": "?",
-      "is_unnamed": true,
+      "label": "Edad de responsabilidad",
+      "is_unnamed": false,
       "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
-      "traditions": [],
+      "traditions": [
+        {
+          "name": "Iglesias de Cristo (Restauracionismo)",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q38",
+              "answer_key": "A"
+            }
+          ]
+        },
+        {
+          "name": "Ortodoxia (calcedonense; pecado ancestral sin culpa heredada)",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q43",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Bautistas (mayoría; Fe y Mensaje Bautista 2000)",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q43",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Pentecostalismo (Asambleas de Dios)",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q43",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Anabaptismo (menonitas)",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q43",
+              "answer_key": "B"
+            }
+          ]
+        }
+      ],
       "notes": [],
       "wikilinks": [],
-      "question_axes": [
-        "Q39"
-      ]
+      "question_axes": []
     },
     "P73": {
       "id": "P73",
@@ -3916,21 +3950,21 @@ window.__ARBOL_POSTURAS__ = {
       "traditions": [],
       "notes": [],
       "wikilinks": [],
-      "question_axes": [
-        "Q41"
-      ]
+      "question_axes": []
     },
     "P76": {
       "id": "P76",
-      "label": "Pelagianismo",
-      "is_unnamed": false,
+      "label": "?",
+      "is_unnamed": true,
       "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [],
       "notes": [],
       "wikilinks": [],
-      "question_axes": []
+      "question_axes": [
+        "Q41"
+      ]
     },
     "P77": {
       "id": "P77",
@@ -3942,12 +3976,14 @@ window.__ARBOL_POSTURAS__ = {
       "traditions": [],
       "notes": [],
       "wikilinks": [],
-      "question_axes": []
+      "question_axes": [
+        "Q42"
+      ]
     },
     "P78": {
       "id": "P78",
-      "label": "?",
-      "is_unnamed": true,
+      "label": "Pelagianismo",
+      "is_unnamed": false,
       "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
@@ -3970,6 +4006,30 @@ window.__ARBOL_POSTURAS__ = {
     },
     "P80": {
       "id": "P80",
+      "label": "?",
+      "is_unnamed": true,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P81": {
+      "id": "P81",
+      "label": "?",
+      "is_unnamed": true,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P82": {
+      "id": "P82",
       "label": "Pecado original",
       "is_unnamed": false,
       "is_suggested": false,
@@ -3979,12 +4039,12 @@ window.__ARBOL_POSTURAS__ = {
       "notes": [],
       "wikilinks": [],
       "question_axes": [
-        "Q42",
-        "Q46"
+        "Q43",
+        "Q47"
       ]
     },
-    "P81": {
-      "id": "P81",
+    "P83": {
+      "id": "P83",
       "label": "Culpa original",
       "is_unnamed": false,
       "is_suggested": false,
@@ -3993,57 +4053,6 @@ window.__ARBOL_POSTURAS__ = {
       "traditions": [
         {
           "name": "Anglicanismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q42",
-              "answer_key": "A"
-            }
-          ]
-        }
-      ],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": [
-        "Q43"
-      ]
-    },
-    "P82": {
-      "id": "P82",
-      "label": "Regeneración bautismal",
-      "is_unnamed": false,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [
-        {
-          "name": "Catolicismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q43",
-              "answer_key": "A"
-            }
-          ]
-        },
-        {
-          "name": "Luteranismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q43",
-              "answer_key": "A"
-            }
-          ]
-        },
-        {
-          "name": "Anglicanismo anglocatólico",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
@@ -4061,16 +4070,40 @@ window.__ARBOL_POSTURAS__ = {
         "Q44"
       ]
     },
-    "P83": {
-      "id": "P83",
-      "label": "Limbo de los niños",
+    "P84": {
+      "id": "P84",
+      "label": "Regeneración bautismal",
       "is_unnamed": false,
       "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [
         {
-          "name": "Catolicismo escolástico (s. XIII–XX; Catecismo de Pío X)",
+          "name": "Catolicismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q44",
+              "answer_key": "A"
+            }
+          ]
+        },
+        {
+          "name": "Luteranismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q44",
+              "answer_key": "A"
+            }
+          ]
+        },
+        {
+          "name": "Anglicanismo anglocatólico",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
@@ -4084,32 +4117,20 @@ window.__ARBOL_POSTURAS__ = {
       ],
       "notes": [],
       "wikilinks": [],
-      "question_axes": []
-    },
-    "P84": {
-      "id": "P84",
-      "label": "?",
-      "is_unnamed": true,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [],
-      "notes": [],
-      "wikilinks": [],
       "question_axes": [
         "Q45"
       ]
     },
     "P85": {
       "id": "P85",
-      "label": "Condenación de los infantes no bautizados*",
+      "label": "Limbo de los niños",
       "is_unnamed": false,
-      "is_suggested": true,
+      "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [
         {
-          "name": "Agustinismo (s. V–XII)",
+          "name": "Catolicismo escolástico (s. XIII–XX; Catecismo de Pío X)",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
@@ -4127,6 +4148,45 @@ window.__ARBOL_POSTURAS__ = {
     },
     "P86": {
       "id": "P86",
+      "label": "?",
+      "is_unnamed": true,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": [
+        "Q46"
+      ]
+    },
+    "P87": {
+      "id": "P87",
+      "label": "Condenación de los infantes no bautizados*",
+      "is_unnamed": false,
+      "is_suggested": true,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [
+        {
+          "name": "Agustinismo (s. V–XII)",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q46",
+              "answer_key": "A"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P88": {
+      "id": "P88",
       "label": "Esperanza de salvación de los infantes no bautizados*",
       "is_unnamed": false,
       "is_suggested": true,
@@ -4137,8 +4197,8 @@ window.__ARBOL_POSTURAS__ = {
       "wikilinks": [],
       "question_axes": []
     },
-    "P87": {
-      "id": "P87",
+    "P89": {
+      "id": "P89",
       "label": "?",
       "is_unnamed": true,
       "is_suggested": false,
@@ -4155,7 +4215,7 @@ window.__ARBOL_POSTURAS__ = {
           ],
           "via": [
             {
-              "question_id": "Q43",
+              "question_id": "Q44",
               "answer_key": "B"
             }
           ]
@@ -4167,7 +4227,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q43",
+              "question_id": "Q44",
               "answer_key": "B"
             }
           ]
@@ -4179,7 +4239,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q43",
+              "question_id": "Q44",
               "answer_key": "B"
             }
           ]
@@ -4188,32 +4248,6 @@ window.__ARBOL_POSTURAS__ = {
       "notes": [],
       "wikilinks": [],
       "question_axes": []
-    },
-    "P88": {
-      "id": "P88",
-      "label": "?",
-      "is_unnamed": true,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": []
-    },
-    "P89": {
-      "id": "P89",
-      "label": "?",
-      "is_unnamed": true,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": [
-        "Q47"
-      ]
     },
     "P90": {
       "id": "P90",
@@ -4229,6 +4263,32 @@ window.__ARBOL_POSTURAS__ = {
     },
     "P91": {
       "id": "P91",
+      "label": "?",
+      "is_unnamed": true,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": [
+        "Q48"
+      ]
+    },
+    "P92": {
+      "id": "P92",
+      "label": "?",
+      "is_unnamed": true,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P93": {
+      "id": "P93",
       "label": "Conversionismo",
       "is_unnamed": false,
       "is_suggested": false,
@@ -4242,7 +4302,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q47",
+              "question_id": "Q48",
               "answer_key": "B"
             }
           ]
@@ -4251,15 +4311,15 @@ window.__ARBOL_POSTURAS__ = {
       "notes": [],
       "wikilinks": [],
       "question_axes": [
-        "Q48",
         "Q49",
         "Q50",
-        "Q52",
-        "Q53"
+        "Q51",
+        "Q53",
+        "Q54"
       ]
     },
-    "P92": {
-      "id": "P92",
+    "P94": {
+      "id": "P94",
       "label": "Gracia Irresistible",
       "is_unnamed": false,
       "is_suggested": false,
@@ -4276,170 +4336,6 @@ window.__ARBOL_POSTURAS__ = {
           ],
           "via": [
             {
-              "question_id": "Q48",
-              "answer_key": "A"
-            }
-          ]
-        },
-        {
-          "name": "Bautistas reformados",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q48",
-              "answer_key": "A"
-            }
-          ]
-        }
-      ],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": []
-    },
-    "P93": {
-      "id": "P93",
-      "label": "Gracia Resistible",
-      "is_unnamed": false,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [
-        {
-          "name": "Catolicismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q48",
-              "answer_key": "B"
-            }
-          ]
-        },
-        {
-          "name": "Ortodoxia (calcedonense)",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q48",
-              "answer_key": "B"
-            }
-          ]
-        },
-        {
-          "name": "Luteranismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q48",
-              "answer_key": "B"
-            }
-          ]
-        },
-        {
-          "name": "Metodismo/Arminianismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [
-            "Metodismo",
-            "Arminianismo"
-          ],
-          "via": [
-            {
-              "question_id": "Q48",
-              "answer_key": "B"
-            }
-          ]
-        },
-        {
-          "name": "Movimiento de Santidad (Nazarenos)",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q48",
-              "answer_key": "B"
-            }
-          ]
-        },
-        {
-          "name": "Pentecostalismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q48",
-              "answer_key": "B"
-            }
-          ]
-        },
-        {
-          "name": "Bautistas no calvinistas (incl. Bautistas Libres)",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q48",
-              "answer_key": "B"
-            }
-          ]
-        },
-        {
-          "name": "Adventismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q48",
-              "answer_key": "B"
-            }
-          ]
-        },
-        {
-          "name": "Anabaptismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q48",
-              "answer_key": "B"
-            }
-          ]
-        }
-      ],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": []
-    },
-    "P94": {
-      "id": "P94",
-      "label": "Elección incondicional",
-      "is_unnamed": false,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [
-        {
-          "name": "Reformados/Presbiterianos",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [
-            "Reformados",
-            "Presbiterianos"
-          ],
-          "via": [
-            {
               "question_id": "Q49",
               "answer_key": "A"
             }
@@ -4447,18 +4343,6 @@ window.__ARBOL_POSTURAS__ = {
         },
         {
           "name": "Bautistas reformados",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q49",
-              "answer_key": "A"
-            }
-          ]
-        },
-        {
-          "name": "Luteranismo",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
@@ -4476,14 +4360,38 @@ window.__ARBOL_POSTURAS__ = {
     },
     "P95": {
       "id": "P95",
-      "label": "Elección condicional",
+      "label": "Gracia Resistible",
       "is_unnamed": false,
       "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [
         {
-          "name": "Ortodoxia (calcedonense; Confesión de Dositeo, decreto 3)",
+          "name": "Catolicismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q49",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Ortodoxia (calcedonense)",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q49",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Luteranismo",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
@@ -4576,50 +4484,14 @@ window.__ARBOL_POSTURAS__ = {
     },
     "P96": {
       "id": "P96",
-      "label": "?",
-      "is_unnamed": true,
+      "label": "Elección incondicional",
+      "is_unnamed": false,
       "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [
         {
-          "name": "Catolicismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q50",
-              "answer_key": "A"
-            }
-          ]
-        },
-        {
-          "name": "Ortodoxia (calcedonense)",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q50",
-              "answer_key": "A"
-            }
-          ]
-        },
-        {
-          "name": "Luteranismo",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q50",
-              "answer_key": "A"
-            }
-          ]
-        },
-        {
-          "name": "Reformados/Presbiterianos (Confesión de Westminster 10.3)",
+          "name": "Reformados/Presbiterianos",
           "is_tentative": false,
           "is_note": false,
           "aliases": [
@@ -4634,7 +4506,19 @@ window.__ARBOL_POSTURAS__ = {
           ]
         },
         {
-          "name": "Bautistas reformados (Confesión de 1689, 10.3)",
+          "name": "Bautistas reformados",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q50",
+              "answer_key": "A"
+            }
+          ]
+        },
+        {
+          "name": "Luteranismo",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
@@ -4652,38 +4536,24 @@ window.__ARBOL_POSTURAS__ = {
     },
     "P97": {
       "id": "P97",
-      "label": "?",
-      "is_unnamed": true,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": [
-        "Q51"
-      ]
-    },
-    "P98": {
-      "id": "P98",
-      "label": "Salvación Bautismal",
+      "label": "Elección condicional",
       "is_unnamed": false,
       "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
-      "traditions": [],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": []
-    },
-    "P99": {
-      "id": "P99",
-      "label": "?",
-      "is_unnamed": true,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
       "traditions": [
+        {
+          "name": "Ortodoxia (calcedonense; Confesión de Dositeo, decreto 3)",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q50",
+              "answer_key": "B"
+            }
+          ]
+        },
         {
           "name": "Metodismo/Arminianismo",
           "is_tentative": false,
@@ -4694,7 +4564,7 @@ window.__ARBOL_POSTURAS__ = {
           ],
           "via": [
             {
-              "question_id": "Q51",
+              "question_id": "Q50",
               "answer_key": "B"
             }
           ]
@@ -4706,7 +4576,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q51",
+              "question_id": "Q50",
               "answer_key": "B"
             }
           ]
@@ -4718,7 +4588,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q51",
+              "question_id": "Q50",
               "answer_key": "B"
             }
           ]
@@ -4730,7 +4600,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q51",
+              "question_id": "Q50",
               "answer_key": "B"
             }
           ]
@@ -4742,7 +4612,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q51",
+              "question_id": "Q50",
               "answer_key": "B"
             }
           ]
@@ -4754,7 +4624,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q51",
+              "question_id": "Q50",
               "answer_key": "B"
             }
           ]
@@ -4764,69 +4634,10 @@ window.__ARBOL_POSTURAS__ = {
       "wikilinks": [],
       "question_axes": []
     },
-    "P100": {
-      "id": "P100",
-      "label": "Perseverancia de los Santos",
-      "is_unnamed": false,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [
-        {
-          "name": "Reformados/Presbiterianos",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [
-            "Reformados",
-            "Presbiterianos"
-          ],
-          "via": [
-            {
-              "question_id": "Q52",
-              "answer_key": "A"
-            }
-          ]
-        },
-        {
-          "name": "Bautistas del Sur",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q52",
-              "answer_key": "A"
-            }
-          ]
-        },
-        {
-          "name": "Bautistas reformados",
-          "is_tentative": false,
-          "is_note": false,
-          "aliases": [],
-          "via": [
-            {
-              "question_id": "Q52",
-              "answer_key": "A"
-            }
-          ]
-        }
-      ],
-      "notes": [],
-      "wikilinks": [
-        {
-          "target": "Conclusión de la Pérdida de la Salvación",
-          "label": "Perseverancia de los Santos",
-          "href": "../../../apologética/Conclusiónes/Conclusión de la Pérdida de la Salvación.md",
-          "vault_path": "apologética/Conclusiónes/Conclusión de la Pérdida de la Salvación.md"
-        }
-      ],
-      "question_axes": []
-    },
-    "P101": {
-      "id": "P101",
-      "label": "Preservación Condicional de los Santos",
-      "is_unnamed": false,
+    "P98": {
+      "id": "P98",
+      "label": "?",
+      "is_unnamed": true,
       "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
@@ -4838,8 +4649,8 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q52",
-              "answer_key": "B"
+              "question_id": "Q51",
+              "answer_key": "A"
             }
           ]
         },
@@ -4850,8 +4661,8 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q52",
-              "answer_key": "B"
+              "question_id": "Q51",
+              "answer_key": "A"
             }
           ]
         },
@@ -4862,23 +4673,77 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q52",
-              "answer_key": "B"
+              "question_id": "Q51",
+              "answer_key": "A"
             }
           ]
         },
         {
-          "name": "Anglicanismo",
+          "name": "Reformados/Presbiterianos (Confesión de Westminster 10.3)",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [
+            "Reformados",
+            "Presbiterianos"
+          ],
+          "via": [
+            {
+              "question_id": "Q51",
+              "answer_key": "A"
+            }
+          ]
+        },
+        {
+          "name": "Bautistas reformados (Confesión de 1689, 10.3)",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
           "via": [
             {
-              "question_id": "Q52",
-              "answer_key": "B"
+              "question_id": "Q51",
+              "answer_key": "A"
             }
           ]
-        },
+        }
+      ],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P99": {
+      "id": "P99",
+      "label": "?",
+      "is_unnamed": true,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": [
+        "Q52"
+      ]
+    },
+    "P100": {
+      "id": "P100",
+      "label": "Salvación Bautismal",
+      "is_unnamed": false,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P101": {
+      "id": "P101",
+      "label": "?",
+      "is_unnamed": true,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [
         {
           "name": "Metodismo/Arminianismo",
           "is_tentative": false,
@@ -4919,7 +4784,7 @@ window.__ARBOL_POSTURAS__ = {
           ]
         },
         {
-          "name": "Bautistas Libres",
+          "name": "Bautistas no calvinistas (incl. Bautistas Libres)",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
@@ -4961,7 +4826,7 @@ window.__ARBOL_POSTURAS__ = {
     },
     "P102": {
       "id": "P102",
-      "label": "Monergismo",
+      "label": "Perseverancia de los Santos",
       "is_unnamed": false,
       "is_suggested": false,
       "is_uncertain": false,
@@ -4983,7 +4848,7 @@ window.__ARBOL_POSTURAS__ = {
           ]
         },
         {
-          "name": "Bautistas reformados",
+          "name": "Bautistas del Sur",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
@@ -4995,7 +4860,7 @@ window.__ARBOL_POSTURAS__ = {
           ]
         },
         {
-          "name": "Luteranismo",
+          "name": "Bautistas reformados",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
@@ -5008,12 +4873,19 @@ window.__ARBOL_POSTURAS__ = {
         }
       ],
       "notes": [],
-      "wikilinks": [],
+      "wikilinks": [
+        {
+          "target": "Conclusión de la Pérdida de la Salvación",
+          "label": "Perseverancia de los Santos",
+          "href": "../../../apologética/Conclusiónes/Conclusión de la Pérdida de la Salvación.md",
+          "vault_path": "apologética/Conclusiónes/Conclusión de la Pérdida de la Salvación.md"
+        }
+      ],
       "question_axes": []
     },
     "P103": {
       "id": "P103",
-      "label": "Sinergismo",
+      "label": "Preservación Condicional de los Santos",
       "is_unnamed": false,
       "is_suggested": false,
       "is_uncertain": false,
@@ -5033,6 +4905,30 @@ window.__ARBOL_POSTURAS__ = {
         },
         {
           "name": "Ortodoxia (calcedonense)",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q53",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Luteranismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q53",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Anglicanismo",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
@@ -5083,7 +4979,7 @@ window.__ARBOL_POSTURAS__ = {
           ]
         },
         {
-          "name": "Bautistas no calvinistas (incl. Bautistas Libres)",
+          "name": "Bautistas Libres",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
@@ -5125,14 +5021,29 @@ window.__ARBOL_POSTURAS__ = {
     },
     "P104": {
       "id": "P104",
-      "label": "Inspiracionalismo Plenario",
+      "label": "Monergismo",
       "is_unnamed": false,
       "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [
         {
-          "name": "Catolicismo",
+          "name": "Reformados/Presbiterianos",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [
+            "Reformados",
+            "Presbiterianos"
+          ],
+          "via": [
+            {
+              "question_id": "Q54",
+              "answer_key": "A"
+            }
+          ]
+        },
+        {
+          "name": "Bautistas reformados",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
@@ -5144,7 +5055,7 @@ window.__ARBOL_POSTURAS__ = {
           ]
         },
         {
-          "name": "Adventismo",
+          "name": "Luteranismo",
           "is_tentative": false,
           "is_note": false,
           "aliases": [],
@@ -5158,12 +5069,161 @@ window.__ARBOL_POSTURAS__ = {
       ],
       "notes": [],
       "wikilinks": [],
-      "question_axes": [
-        "Q58"
-      ]
+      "question_axes": []
     },
     "P105": {
       "id": "P105",
+      "label": "Sinergismo",
+      "is_unnamed": false,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [
+        {
+          "name": "Catolicismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q54",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Ortodoxia (calcedonense)",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q54",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Metodismo/Arminianismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [
+            "Metodismo",
+            "Arminianismo"
+          ],
+          "via": [
+            {
+              "question_id": "Q54",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Movimiento de Santidad (Nazarenos)",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q54",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Pentecostalismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q54",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Bautistas no calvinistas (incl. Bautistas Libres)",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q54",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Adventismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q54",
+              "answer_key": "B"
+            }
+          ]
+        },
+        {
+          "name": "Anabaptismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q54",
+              "answer_key": "B"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P106": {
+      "id": "P106",
+      "label": "Inspiracionalismo Plenario",
+      "is_unnamed": false,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [
+        {
+          "name": "Catolicismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q55",
+              "answer_key": "A"
+            }
+          ]
+        },
+        {
+          "name": "Adventismo",
+          "is_tentative": false,
+          "is_note": false,
+          "aliases": [],
+          "via": [
+            {
+              "question_id": "Q55",
+              "answer_key": "A"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": [
+        "Q59"
+      ]
+    },
+    "P107": {
+      "id": "P107",
       "label": "Inspiracionalismo Limitado",
       "is_unnamed": false,
       "is_suggested": false,
@@ -5173,11 +5233,11 @@ window.__ARBOL_POSTURAS__ = {
       "notes": [],
       "wikilinks": [],
       "question_axes": [
-        "Q55"
+        "Q56"
       ]
     },
-    "P106": {
-      "id": "P106",
+    "P108": {
+      "id": "P108",
       "label": "Inspiracionalismo Limitado Selectivo",
       "is_unnamed": false,
       "is_suggested": false,
@@ -5188,8 +5248,8 @@ window.__ARBOL_POSTURAS__ = {
       "wikilinks": [],
       "question_axes": []
     },
-    "P107": {
-      "id": "P107",
+    "P109": {
+      "id": "P109",
       "label": "Inspiracionalismo Limitado Parcial",
       "is_unnamed": false,
       "is_suggested": false,
@@ -5200,8 +5260,8 @@ window.__ARBOL_POSTURAS__ = {
       "wikilinks": [],
       "question_axes": []
     },
-    "P108": {
-      "id": "P108",
+    "P110": {
+      "id": "P110",
       "label": "?",
       "is_unnamed": true,
       "is_suggested": false,
@@ -5212,8 +5272,8 @@ window.__ARBOL_POSTURAS__ = {
       "wikilinks": [],
       "question_axes": []
     },
-    "P109": {
-      "id": "P109",
+    "P111": {
+      "id": "P111",
       "label": "Inspiracionalismo Verbal",
       "is_unnamed": false,
       "is_suggested": false,
@@ -5223,11 +5283,11 @@ window.__ARBOL_POSTURAS__ = {
       "notes": [],
       "wikilinks": [],
       "question_axes": [
-        "Q58"
+        "Q59"
       ]
     },
-    "P110": {
-      "id": "P110",
+    "P112": {
+      "id": "P112",
       "label": "Inspiracionalismo Dinámico / Conceptual",
       "is_unnamed": false,
       "is_suggested": false,
@@ -5243,7 +5303,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q56",
+              "question_id": "Q57",
               "answer_key": "B"
             }
           ]
@@ -5253,8 +5313,8 @@ window.__ARBOL_POSTURAS__ = {
       "wikilinks": [],
       "question_axes": []
     },
-    "P111": {
-      "id": "P111",
+    "P113": {
+      "id": "P113",
       "label": "Inspiracionalismo Mecánico / Dictado",
       "is_unnamed": false,
       "is_suggested": false,
@@ -5267,8 +5327,8 @@ window.__ARBOL_POSTURAS__ = {
       "wikilinks": [],
       "question_axes": []
     },
-    "P112": {
-      "id": "P112",
+    "P114": {
+      "id": "P114",
       "label": "Inspiracionalismo Orgánico / Concursal / Confluente",
       "is_unnamed": false,
       "is_suggested": false,
@@ -5285,7 +5345,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q57",
+              "question_id": "Q58",
               "answer_key": "B"
             }
           ]
@@ -5297,7 +5357,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q57",
+              "question_id": "Q58",
               "answer_key": "B"
             }
           ]
@@ -5306,11 +5366,11 @@ window.__ARBOL_POSTURAS__ = {
       "notes": [],
       "wikilinks": [],
       "question_axes": [
-        "Q58"
+        "Q59"
       ]
     },
-    "P113": {
-      "id": "P113",
+    "P115": {
+      "id": "P115",
       "label": "?",
       "is_unnamed": true,
       "is_suggested": false,
@@ -5324,7 +5384,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q58",
+              "question_id": "Q59",
               "answer_key": "A"
             }
           ]
@@ -5336,7 +5396,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q58",
+              "question_id": "Q59",
               "answer_key": "A"
             }
           ]
@@ -5348,7 +5408,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q58",
+              "question_id": "Q59",
               "answer_key": "A"
             }
           ]
@@ -5360,7 +5420,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q58",
+              "question_id": "Q59",
               "answer_key": "A"
             }
           ]
@@ -5372,7 +5432,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q58",
+              "question_id": "Q59",
               "answer_key": "A"
             }
           ]
@@ -5381,32 +5441,6 @@ window.__ARBOL_POSTURAS__ = {
       "notes": [],
       "wikilinks": [],
       "question_axes": []
-    },
-    "P114": {
-      "id": "P114",
-      "label": "?",
-      "is_unnamed": true,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": []
-    },
-    "P115": {
-      "id": "P115",
-      "label": "?",
-      "is_unnamed": true,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": [
-        "Q59"
-      ]
     },
     "P116": {
       "id": "P116",
@@ -5422,8 +5456,8 @@ window.__ARBOL_POSTURAS__ = {
     },
     "P117": {
       "id": "P117",
-      "label": "Subordinacionismo",
-      "is_unnamed": false,
+      "label": "?",
+      "is_unnamed": true,
       "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
@@ -5431,23 +5465,11 @@ window.__ARBOL_POSTURAS__ = {
       "notes": [],
       "wikilinks": [],
       "question_axes": [
-        "Q61"
+        "Q60"
       ]
     },
     "P118": {
       "id": "P118",
-      "label": "Homoiousianismo / Semi-Arrianismo",
-      "is_unnamed": false,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": []
-    },
-    "P119": {
-      "id": "P119",
       "label": "?",
       "is_unnamed": true,
       "is_suggested": false,
@@ -5458,9 +5480,9 @@ window.__ARBOL_POSTURAS__ = {
       "wikilinks": [],
       "question_axes": []
     },
-    "P120": {
-      "id": "P120",
-      "label": "Consustancialismo",
+    "P119": {
+      "id": "P119",
+      "label": "Subordinacionismo",
       "is_unnamed": false,
       "is_suggested": false,
       "is_uncertain": false,
@@ -5472,11 +5494,35 @@ window.__ARBOL_POSTURAS__ = {
         "Q62"
       ]
     },
+    "P120": {
+      "id": "P120",
+      "label": "Homoiousianismo / Semi-Arrianismo",
+      "is_unnamed": false,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
     "P121": {
       "id": "P121",
-      "label": "Consustancialismo eterno*",
+      "label": "?",
+      "is_unnamed": true,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P122": {
+      "id": "P122",
+      "label": "Consustancialismo",
       "is_unnamed": false,
-      "is_suggested": true,
+      "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
       "traditions": [],
@@ -5486,8 +5532,22 @@ window.__ARBOL_POSTURAS__ = {
         "Q63"
       ]
     },
-    "P122": {
-      "id": "P122",
+    "P123": {
+      "id": "P123",
+      "label": "Consustancialismo eterno*",
+      "is_unnamed": false,
+      "is_suggested": true,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": [
+        "Q64"
+      ]
+    },
+    "P124": {
+      "id": "P124",
       "label": "Modalismo / Sabelianismo / Unicitarismo / Unicitarianismo",
       "is_unnamed": false,
       "is_suggested": false,
@@ -5501,7 +5561,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q63",
+              "question_id": "Q64",
               "answer_key": "A"
             }
           ]
@@ -5511,36 +5571,10 @@ window.__ARBOL_POSTURAS__ = {
       "wikilinks": [],
       "question_axes": []
     },
-    "P123": {
-      "id": "P123",
-      "label": "Trinitarianismo/Trinitarismo",
-      "is_unnamed": false,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": [
-        "Q64"
-      ]
-    },
-    "P124": {
-      "id": "P124",
-      "label": "Docetismo",
-      "is_unnamed": false,
-      "is_suggested": false,
-      "is_uncertain": false,
-      "search_excluded": [],
-      "traditions": [],
-      "notes": [],
-      "wikilinks": [],
-      "question_axes": []
-    },
     "P125": {
       "id": "P125",
-      "label": "?",
-      "is_unnamed": true,
+      "label": "Trinitarianismo/Trinitarismo",
+      "is_unnamed": false,
       "is_suggested": false,
       "is_uncertain": false,
       "search_excluded": [],
@@ -5553,7 +5587,7 @@ window.__ARBOL_POSTURAS__ = {
     },
     "P126": {
       "id": "P126",
-      "label": "Apolinarismo",
+      "label": "Docetismo",
       "is_unnamed": false,
       "is_suggested": false,
       "is_uncertain": false,
@@ -5579,6 +5613,32 @@ window.__ARBOL_POSTURAS__ = {
     },
     "P128": {
       "id": "P128",
+      "label": "Apolinarismo",
+      "is_unnamed": false,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": []
+    },
+    "P129": {
+      "id": "P129",
+      "label": "?",
+      "is_unnamed": true,
+      "is_suggested": false,
+      "is_uncertain": false,
+      "search_excluded": [],
+      "traditions": [],
+      "notes": [],
+      "wikilinks": [],
+      "question_axes": [
+        "Q67"
+      ]
+    },
+    "P130": {
+      "id": "P130",
       "label": "Dualidad hipostática de Cristo* / Nestorianismo",
       "is_unnamed": false,
       "is_suggested": false,
@@ -5592,7 +5652,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q66",
+              "question_id": "Q67",
               "answer_key": "A"
             }
           ]
@@ -5602,8 +5662,8 @@ window.__ARBOL_POSTURAS__ = {
       "wikilinks": [],
       "question_axes": []
     },
-    "P129": {
-      "id": "P129",
+    "P131": {
+      "id": "P131",
       "label": "Monoprosopismo",
       "is_unnamed": false,
       "is_suggested": false,
@@ -5613,11 +5673,11 @@ window.__ARBOL_POSTURAS__ = {
       "notes": [],
       "wikilinks": [],
       "question_axes": [
-        "Q67"
+        "Q68"
       ]
     },
-    "P130": {
-      "id": "P130",
+    "P132": {
+      "id": "P132",
       "label": "Monofisismo / Eutiquianismo",
       "is_unnamed": false,
       "is_suggested": false,
@@ -5628,8 +5688,8 @@ window.__ARBOL_POSTURAS__ = {
       "wikilinks": [],
       "question_axes": []
     },
-    "P131": {
-      "id": "P131",
+    "P133": {
+      "id": "P133",
       "label": "Diofisismo / Calcedonianismo",
       "is_unnamed": false,
       "is_suggested": false,
@@ -5643,7 +5703,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q67",
+              "question_id": "Q68",
               "answer_key": "B"
             }
           ]
@@ -5655,7 +5715,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q67",
+              "question_id": "Q68",
               "answer_key": "B"
             }
           ]
@@ -5667,7 +5727,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q67",
+              "question_id": "Q68",
               "answer_key": "B"
             }
           ]
@@ -5679,7 +5739,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q67",
+              "question_id": "Q68",
               "answer_key": "B"
             }
           ]
@@ -5688,11 +5748,11 @@ window.__ARBOL_POSTURAS__ = {
       "notes": [],
       "wikilinks": [],
       "question_axes": [
-        "Q68"
+        "Q69"
       ]
     },
-    "P132": {
-      "id": "P132",
+    "P134": {
+      "id": "P134",
       "label": "Monotelitismo / monotelismo",
       "is_unnamed": false,
       "is_suggested": false,
@@ -5706,7 +5766,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q68",
+              "question_id": "Q69",
               "answer_key": "A"
             }
           ]
@@ -5718,7 +5778,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q68",
+              "question_id": "Q69",
               "answer_key": "A"
             }
           ]
@@ -5728,8 +5788,8 @@ window.__ARBOL_POSTURAS__ = {
       "wikilinks": [],
       "question_axes": []
     },
-    "P133": {
-      "id": "P133",
+    "P135": {
+      "id": "P135",
       "label": "Diotelitismo",
       "is_unnamed": false,
       "is_suggested": false,
@@ -5743,7 +5803,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q68",
+              "question_id": "Q69",
               "answer_key": "B"
             }
           ]
@@ -5755,7 +5815,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q68",
+              "question_id": "Q69",
               "answer_key": "B"
             }
           ]
@@ -5767,7 +5827,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q68",
+              "question_id": "Q69",
               "answer_key": "B"
             }
           ]
@@ -5779,7 +5839,7 @@ window.__ARBOL_POSTURAS__ = {
           "aliases": [],
           "via": [
             {
-              "question_id": "Q68",
+              "question_id": "Q69",
               "answer_key": "B"
             }
           ]
@@ -5794,7 +5854,7 @@ window.__ARBOL_POSTURAS__ = {
           ],
           "via": [
             {
-              "question_id": "Q68",
+              "question_id": "Q69",
               "answer_key": "B"
             }
           ]
@@ -5811,8 +5871,8 @@ window.__ARBOL_POSTURAS__ = {
       ],
       "question_axes": []
     },
-    "P134": {
-      "id": "P134",
+    "P136": {
+      "id": "P136",
       "label": "Consustancialismo adquirido*",
       "is_unnamed": false,
       "is_suggested": true,
@@ -5843,15 +5903,15 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Adventismo",
       "aliases": [],
       "posture_ids": [
-        "P68",
-        "P93",
+        "P70",
         "P95",
-        "P99",
+        "P97",
         "P101",
         "P103",
-        "P104",
-        "P112",
-        "P131"
+        "P105",
+        "P106",
+        "P114",
+        "P133"
       ],
       "tentative": false
     },
@@ -5859,7 +5919,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Adventismo (inspiración del pensamiento)",
       "aliases": [],
       "posture_ids": [
-        "P110"
+        "P112"
       ],
       "tentative": false
     },
@@ -5867,7 +5927,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Agustinismo (s. V–XII)",
       "aliases": [],
       "posture_ids": [
-        "P85"
+        "P87"
       ],
       "tentative": false
     },
@@ -5875,13 +5935,13 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Anabaptismo",
       "aliases": [],
       "posture_ids": [
-        "P68",
-        "P93",
+        "P70",
         "P95",
-        "P99",
+        "P97",
         "P101",
         "P103",
-        "P131"
+        "P105",
+        "P133"
       ],
       "tentative": false
     },
@@ -5889,7 +5949,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Anabaptismo (menonitas)",
       "aliases": [],
       "posture_ids": [
-        "P70"
+        "P72"
       ],
       "tentative": false
     },
@@ -5897,10 +5957,10 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Anglicanismo",
       "aliases": [],
       "posture_ids": [
-        "P68",
-        "P81",
-        "P101",
-        "P133"
+        "P70",
+        "P83",
+        "P103",
+        "P135"
       ],
       "tentative": false
     },
@@ -5908,7 +5968,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Anglicanismo anglocatólico",
       "aliases": [],
       "posture_ids": [
-        "P82"
+        "P84"
       ],
       "tentative": false
     },
@@ -5916,7 +5976,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Anglicanismo evangélico",
       "aliases": [],
       "posture_ids": [
-        "P87"
+        "P89"
       ],
       "tentative": false
     },
@@ -5932,11 +5992,11 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Bautistas",
       "aliases": [],
       "posture_ids": [
-        "P65",
-        "P68",
-        "P91",
-        "P113",
-        "P131"
+        "P67",
+        "P70",
+        "P93",
+        "P115",
+        "P133"
       ],
       "tentative": false
     },
@@ -5944,7 +6004,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Bautistas (Confesión de 1689)",
       "aliases": [],
       "posture_ids": [
-        "P63"
+        "P65"
       ],
       "tentative": false
     },
@@ -5952,7 +6012,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Bautistas (mayoría; Fe y Mensaje Bautista 2000)",
       "aliases": [],
       "posture_ids": [
-        "P70"
+        "P72"
       ],
       "tentative": false
     },
@@ -5960,7 +6020,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Bautistas del Sur",
       "aliases": [],
       "posture_ids": [
-        "P100"
+        "P102"
       ],
       "tentative": false
     },
@@ -5968,7 +6028,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Bautistas Libres",
       "aliases": [],
       "posture_ids": [
-        "P101"
+        "P103"
       ],
       "tentative": false
     },
@@ -5976,10 +6036,10 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Bautistas no calvinistas (incl. Bautistas Libres)",
       "aliases": [],
       "posture_ids": [
-        "P93",
         "P95",
-        "P99",
-        "P103"
+        "P97",
+        "P101",
+        "P105"
       ],
       "tentative": false
     },
@@ -5987,11 +6047,11 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Bautistas reformados",
       "aliases": [],
       "posture_ids": [
-        "P87",
-        "P92",
+        "P89",
         "P94",
-        "P100",
-        "P102"
+        "P96",
+        "P102",
+        "P104"
       ],
       "tentative": false
     },
@@ -5999,7 +6059,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Bautistas reformados (Confesión de 1689, 10.3)",
       "aliases": [],
       "posture_ids": [
-        "P96"
+        "P98"
       ],
       "tentative": false
     },
@@ -6007,17 +6067,17 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Catolicismo",
       "aliases": [],
       "posture_ids": [
-        "P64",
-        "P65",
+        "P66",
         "P67",
-        "P82",
-        "P93",
-        "P96",
-        "P101",
+        "P69",
+        "P84",
+        "P95",
+        "P98",
         "P103",
-        "P104",
-        "P112",
-        "P133"
+        "P105",
+        "P106",
+        "P114",
+        "P135"
       ],
       "tentative": false
     },
@@ -6025,7 +6085,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Catolicismo escolástico (s. XIII–XX; Catecismo de Pío X)",
       "aliases": [],
       "posture_ids": [
-        "P83"
+        "P85"
       ],
       "tentative": false
     },
@@ -6057,8 +6117,8 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Evangelicalismo conservador (Declaración de Chicago)",
       "aliases": [],
       "posture_ids": [
-        "P65",
-        "P113"
+        "P67",
+        "P115"
       ],
       "tentative": false
     },
@@ -6066,7 +6126,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Iglesia Asiria del Oriente (históricamente; hoy rechaza la etiqueta)",
       "aliases": [],
       "posture_ids": [
-        "P128"
+        "P130"
       ],
       "tentative": false
     },
@@ -6082,7 +6142,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Iglesias de Cristo (Restauracionismo)",
       "aliases": [],
       "posture_ids": [
-        "P70"
+        "P72"
       ],
       "tentative": false
     },
@@ -6123,7 +6183,7 @@ window.__ARBOL_POSTURAS__ = {
         "Judaísmo talmúdico"
       ],
       "posture_ids": [
-        "P32"
+        "P31"
       ],
       "tentative": false
     },
@@ -6131,15 +6191,15 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Luteranismo",
       "aliases": [],
       "posture_ids": [
-        "P63",
-        "P68",
-        "P82",
-        "P93",
-        "P94",
+        "P65",
+        "P70",
+        "P84",
+        "P95",
         "P96",
-        "P101",
-        "P102",
-        "P133"
+        "P98",
+        "P103",
+        "P104",
+        "P135"
       ],
       "tentative": false
     },
@@ -6147,7 +6207,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Luteranismo confesional",
       "aliases": [],
       "posture_ids": [
-        "P113"
+        "P115"
       ],
       "tentative": false
     },
@@ -6155,7 +6215,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Luteranismo confesional (LCMS, WELS)",
       "aliases": [],
       "posture_ids": [
-        "P65"
+        "P67"
       ],
       "tentative": false
     },
@@ -6163,7 +6223,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Maronitas (históricamente)",
       "aliases": [],
       "posture_ids": [
-        "P132"
+        "P134"
       ],
       "tentative": false
     },
@@ -6171,7 +6231,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Metodismo",
       "aliases": [],
       "posture_ids": [
-        "P68"
+        "P70"
       ],
       "tentative": false
     },
@@ -6182,11 +6242,11 @@ window.__ARBOL_POSTURAS__ = {
         "Arminianismo"
       ],
       "posture_ids": [
-        "P93",
         "P95",
-        "P99",
+        "P97",
         "P101",
-        "P103"
+        "P103",
+        "P105"
       ],
       "tentative": false
     },
@@ -6194,11 +6254,11 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Movimiento de Santidad (Nazarenos)",
       "aliases": [],
       "posture_ids": [
-        "P93",
         "P95",
-        "P99",
+        "P97",
         "P101",
-        "P103"
+        "P103",
+        "P105"
       ],
       "tentative": false
     },
@@ -6206,13 +6266,13 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Ortodoxia (calcedonense)",
       "aliases": [],
       "posture_ids": [
-        "P64",
-        "P67",
-        "P93",
-        "P96",
-        "P101",
+        "P66",
+        "P69",
+        "P95",
+        "P98",
         "P103",
-        "P133"
+        "P105",
+        "P135"
       ],
       "tentative": false
     },
@@ -6220,7 +6280,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Ortodoxia (calcedonense; Confesión de Dositeo, decreto 3)",
       "aliases": [],
       "posture_ids": [
-        "P95"
+        "P97"
       ],
       "tentative": false
     },
@@ -6228,7 +6288,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Ortodoxia (calcedonense; pecado ancestral sin culpa heredada)",
       "aliases": [],
       "posture_ids": [
-        "P70"
+        "P72"
       ],
       "tentative": false
     },
@@ -6236,7 +6296,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Ortodoxia oriental (no calcedonense)",
       "aliases": [],
       "posture_ids": [
-        "P67"
+        "P69"
       ],
       "tentative": false
     },
@@ -6244,7 +6304,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Ortodoxia oriental (no calcedonense; una voluntad unida)",
       "aliases": [],
       "posture_ids": [
-        "P132"
+        "P134"
       ],
       "tentative": false
     },
@@ -6252,12 +6312,12 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Pentecostalismo",
       "aliases": [],
       "posture_ids": [
-        "P68",
-        "P93",
+        "P70",
         "P95",
-        "P99",
+        "P97",
         "P101",
-        "P103"
+        "P103",
+        "P105"
       ],
       "tentative": false
     },
@@ -6265,9 +6325,9 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Pentecostalismo (Asambleas de Dios)",
       "aliases": [],
       "posture_ids": [
-        "P65",
-        "P70",
-        "P113"
+        "P67",
+        "P72",
+        "P115"
       ],
       "tentative": false
     },
@@ -6275,7 +6335,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Pentecostalismo trinitario",
       "aliases": [],
       "posture_ids": [
-        "P131"
+        "P133"
       ],
       "tentative": false
     },
@@ -6283,7 +6343,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Pentecostalismo unicitario (Iglesia Pentecostal Unida)",
       "aliases": [],
       "posture_ids": [
-        "P122"
+        "P124"
       ],
       "tentative": false
     },
@@ -6291,7 +6351,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Protestantismo de línea principal (ELCA, PCUSA, Iglesia Episcopal, Metodismo Unido)",
       "aliases": [],
       "posture_ids": [
-        "P66"
+        "P68"
       ],
       "tentative": false
     },
@@ -6315,7 +6375,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Reformados conservadores",
       "aliases": [],
       "posture_ids": [
-        "P113"
+        "P115"
       ],
       "tentative": false
     },
@@ -6323,7 +6383,7 @@ window.__ARBOL_POSTURAS__ = {
       "canonical_name": "Reformados conservadores (PCA, OPC)",
       "aliases": [],
       "posture_ids": [
-        "P65"
+        "P67"
       ],
       "tentative": false
     },
@@ -6334,13 +6394,13 @@ window.__ARBOL_POSTURAS__ = {
         "Presbiterianos"
       ],
       "posture_ids": [
-        "P68",
-        "P87",
-        "P92",
+        "P70",
+        "P89",
         "P94",
-        "P100",
+        "P96",
         "P102",
-        "P133"
+        "P104",
+        "P135"
       ],
       "tentative": false
     },
@@ -6351,7 +6411,7 @@ window.__ARBOL_POSTURAS__ = {
         "Presbiterianos"
       ],
       "posture_ids": [
-        "P63"
+        "P65"
       ],
       "tentative": false
     },
@@ -6362,7 +6422,7 @@ window.__ARBOL_POSTURAS__ = {
         "Presbiterianos"
       ],
       "posture_ids": [
-        "P96"
+        "P98"
       ],
       "tentative": false
     },
@@ -6376,11 +6436,11 @@ window.__ARBOL_POSTURAS__ = {
     }
   },
   "stats": {
-    "questions": 68,
-    "postures": 135,
+    "questions": 69,
+    "postures": 137,
     "traditions": 55,
-    "unnamed_postures": 52,
+    "unnamed_postures": 53,
     "convergences": 1,
-    "source_lines": 311
+    "source_lines": 314
   }
 };

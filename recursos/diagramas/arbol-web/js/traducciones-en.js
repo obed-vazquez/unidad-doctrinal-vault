@@ -185,11 +185,11 @@
       "colloquial": "Did Jesus' wonders come from God?",
       "answers": {
         "A": {
-          "label": "Yes"
-        },
-        "B": {
           "label": "No",
           "gloss": "came from witchcraft or another power outside of God"
+        },
+        "B": {
+          "label": "Yes"
         }
       }
     },
@@ -285,6 +285,18 @@
       }
     },
     "Q25": {
+      "formal": "Does any writing in the New Testament have authoritative divine inspiration or origin?",
+      "colloquial": "Does part of the New Testament come from God?",
+      "answers": {
+        "A": {
+          "label": "Yes"
+        },
+        "B": {
+          "label": "No"
+        }
+      }
+    },
+    "Q26": {
       "formal": "Does the recognition of divine inspiration or origin extend to the entire Tanakh (Old Testament), and not just to the books expressly cited?",
       "colloquial": "Does the entire Old Testament come from God?",
       "answers": {
@@ -296,7 +308,7 @@
         }
       }
     },
-    "Q26": {
+    "Q27": {
       "formal": "Is the commission that Jesus Christ confers on his apostles to transmit his teaching, the mutual recognition among the apostles, and the reception by the early Church sufficient evidence to recognize the apostolic testimony as an inspired text or one of authoritative divine origin?",
       "colloquial": "Do the apostolic epistles come from God?",
       "answers": {
@@ -308,7 +320,7 @@
         }
       }
     },
-    "Q27": {
+    "Q28": {
       "formal": "Are only Jesus' words within the New Testament authoritative?",
       "answers": {
         "A": {
@@ -319,7 +331,7 @@
         }
       }
     },
-    "Q28": {
+    "Q29": {
       "formal": "Did God heighten the spiritual perception of the New Testament authors without communicating to them the content of what they would write, such that what they received from God does not differ in kind from what any believer receives, and the result is the writer's own product, simply elevated?",
       "colloquial": "Did God only help NT writers to perceive better when writing?",
       "answers": {
@@ -331,7 +343,7 @@
         }
       }
     },
-    "Q29": {
+    "Q30": {
       "formal": "Were the New Testament authors simply religious geniuses, in principle no different from other great thinkers, and was there no special action on God's part in writing the Bible?",
       "colloquial": "Is the New Testament a human creation?",
       "answers": {
@@ -343,7 +355,7 @@
         }
       }
     },
-    "Q30": {
+    "Q31": {
       "formal": "Is the universal acceptance by the early Church and its treatment of the other New Testament writings, on an equal footing with those already recognized, sufficient evidence to extend to them that same recognition as an inspired text or one of authoritative divine origin?",
       "colloquial": "Does the New Testament come from God?",
       "answers": {
@@ -355,7 +367,7 @@
         }
       }
     },
-    "Q31": {
+    "Q32": {
       "formal": "Is the explicit self-testimony of the authoritative scriptures regarding their divine origin, the attribution of their words to the Holy Spirit as the primary author, and their self-identification as the Word of God with unbreakable authority sufficient evidence to conclude that they are the product of divine inspiration?",
       "colloquial": "Is the Bible inspired by God?",
       "answers": {
@@ -367,7 +379,7 @@
         }
       }
     },
-    "Q32": {
+    "Q33": {
       "formal": "Is the Bible clear and unambiguous in its message?",
       "answers": {
         "A": {
@@ -378,7 +390,7 @@
         }
       }
     },
-    "Q33": {
+    "Q34": {
       "formal": "Does that clarity extend to everything the Bible teaches, and not just to what is necessary for salvation?",
       "colloquial": "Is the entire Bible clear, and not just the message of salvation?",
       "answers": {
@@ -391,7 +403,7 @@
         }
       }
     },
-    "Q34": {
+    "Q35": {
       "formal": "Is everything the Bible affirms completely true?",
       "answers": {
         "A": {
@@ -402,7 +414,7 @@
         }
       }
     },
-    "Q35": {
+    "Q36": {
       "formal": "Does the interpretation of the Bible require an ecclesiastical magisterium with infallible authority?",
       "answers": {
         "A": {
@@ -413,7 +425,7 @@
         }
       }
     },
-    "Q36": {
+    "Q37": {
       "formal": "Did Adam's sin affect his descendants, so that humans are born spiritually dead and with a sinful nature (though not actively sinning)?",
       "colloquial": "Are humans born with a “sinful nature”?",
       "answers": {
@@ -426,7 +438,7 @@
         }
       }
     },
-    "Q37": {
+    "Q38": {
       "formal": "Before Discernment, does human innocence give a person access to heaven, and is that person unable to sin?",
       "colloquial": "Do children go to heaven when they die?",
       "answers": {
@@ -438,7 +450,7 @@
         }
       }
     },
-    "Q38": {
+    "Q39": {
       "formal": "After Discernment, can a person sin, and does the first sin condemn that person to hell?",
       "answers": {
         "A": {
@@ -449,7 +461,7 @@
         }
       }
     },
-    "Q39": {
+    "Q40": {
       "formal": "After sinning, does the human retain the ability to do good later, even if he does not have God's forgiveness?",
       "answers": {
         "A": {
@@ -460,7 +472,7 @@
         }
       }
     },
-    "Q40": {
+    "Q41": {
       "formal": "After sinning, if a person asks God for forgiveness, is that person forgiven and given the right to enter heaven at death?",
       "answers": {
         "A": {
@@ -471,7 +483,7 @@
         }
       }
     },
-    "Q41": {
+    "Q42": {
       "formal": "Does sinning again remove the human's right to enter heaven?",
       "answers": {
         "A": {
@@ -482,7 +494,7 @@
         }
       }
     },
-    "Q42": {
+    "Q43": {
       "formal": "Before Discernment, is the human still condemned because of his state of death (state of \"sinner\") even without having committed sin?",
       "colloquial": "When a child dies, does he go somewhere other than heaven?",
       "answers": {
@@ -495,7 +507,7 @@
         }
       }
     },
-    "Q43": {
+    "Q44": {
       "formal": "Is it possible to infuse him with saving “grace” (a divine Gift that is possible to lose) with sacraments such as regenerating baptism?",
       "colloquial": "Must a child be baptized to go to heaven, even though baptism does not guarantee entry?",
       "answers": {
@@ -507,7 +519,7 @@
         }
       }
     },
-    "Q44": {
+    "Q45": {
       "formal": "Does not having received baptism leave you condemned to Limbo?",
       "answers": {
         "A": {
@@ -518,7 +530,7 @@
         }
       }
     },
-    "Q45": {
+    "Q46": {
       "formal": "Does not having received baptism leave you condemned to Hell?",
       "answers": {
         "A": {
@@ -529,7 +541,7 @@
         }
       }
     },
-    "Q46": {
+    "Q47": {
       "formal": "After Discernment, is it possible for man to reach heaven through his good works?",
       "colloquial": "Can an adult go to heaven being good?",
       "answers": {
@@ -541,7 +553,7 @@
         }
       }
     },
-    "Q47": {
+    "Q48": {
       "formal": "After sinning, does the human being need a spiritual transformation/conversion/regeneration to enter heaven?",
       "colloquial": "Does it take a conversion to get into heaven?",
       "answers": {
@@ -553,7 +565,7 @@
         }
       }
     },
-    "Q48": {
+    "Q49": {
       "formal": "Is it possible for humans to reject God's call to receive the grace that leads to that conversion?",
       "colloquial": "Can man resist the call to conversion?",
       "answers": {
@@ -565,7 +577,7 @@
         }
       }
     },
-    "Q49": {
+    "Q50": {
       "formal": "Is the election of those who receive God's call to receive the grace that leads to this conversion based solely on God's will, and not on anything foreseen in humans (faith, works, merit, or will)?",
       "colloquial": "Does God choose His saints unconditionally?",
       "answers": {
@@ -577,7 +589,7 @@
         }
       }
     },
-    "Q50": {
+    "Q51": {
       "formal": "If a human being lacks 1 of these elements, can he or she experience that conversion?: 1) Hearing the gospel, 2) Believing in the gospel, 3) Having faith in Christ Jesus, 4) Surrendering one's life to God completely (Repentance), 5) Calling on the name of God (asking for help)?",
       "colloquial": "Can a human being be converted without invoking the name of God or some previous step?",
       "answers": {
@@ -589,7 +601,7 @@
         }
       }
     },
-    "Q51": {
+    "Q52": {
       "formal": "Does a person not undergo this transformation until baptism, so that this conversion/transformation occurs at that moment?",
       "colloquial": "Does Baptism Save?",
       "answers": {
@@ -601,7 +613,7 @@
         }
       }
     },
-    "Q52": {
+    "Q53": {
       "formal": "Does sinning again after that conversion remove from the human the right to enter heaven?",
       "colloquial": "Can salvation be lost?",
       "answers": {
@@ -613,7 +625,7 @@
         }
       }
     },
-    "Q53": {
+    "Q54": {
       "formal": "Is that conversion the exclusive work of God, without any human cooperation in it?",
       "colloquial": "Does God bring about conversion without human help?",
       "answers": {
@@ -626,7 +638,7 @@
         }
       }
     },
-    "Q54": {
+    "Q55": {
       "formal": "Is it to be understood that the divine inspiration of the Bible was full and extended to the whole of Scripture, so that each of its parts and all that the biblical authors wrote were comprehended under the inspiring action of God?",
       "colloquial": "Was every part of the Bible inspired?",
       "answers": {
@@ -639,7 +651,7 @@
         }
       }
     },
-    "Q55": {
+    "Q56": {
       "formal": "What, in this sense, is the limit or extent of inspiration?",
       "answers": {
         "A": {
@@ -654,7 +666,7 @@
         }
       }
     },
-    "Q56": {
+    "Q57": {
       "formal": "Did God inspire the words themselves in the writers, and not just themes or concepts?",
       "colloquial": "Did God inspire the words he commanded to be written?",
       "answers": {
@@ -666,7 +678,7 @@
         }
       }
     },
-    "Q57": {
+    "Q58": {
       "formal": "Did God communicate the inspired message using the writer as a mere instrument, without the writer contributing his own elaboration (experience, personality, vocabulary, or faculties)?",
       "colloquial": "Was the writer just an instrument, like someone writing down dictation?",
       "answers": {
@@ -678,7 +690,7 @@
         }
       }
     },
-    "Q58": {
+    "Q59": {
       "formal": "Is it plausible to conceive of a scenario in which, even assuming an ideal exegesis, a biblical interpretation achieves a sufficiently high degree of certainty - or a sufficiently low uncertainty - to be considered certain on at least one of the specific topics the Bible expounds?",
       "colloquial": "Can man understand what the Bible says about at least one thing?",
       "answers": {
@@ -690,7 +702,7 @@
         }
       }
     },
-    "Q59": {
+    "Q60": {
       "formal": "Could the human author, in writing, have introduced into what Scripture affirms as true and normative something that does not correspond to what God wanted to communicate?",
       "colloquial": "Could some error or personal opinion have slipped in when the authors wrote the Bible?",
       "answers": {
@@ -702,7 +714,7 @@
         }
       }
     },
-    "Q60": {
+    "Q61": {
       "formal": "Was Jesus, at any time, equal to God in substance, and did he therefore possess a divine nature?",
       "colloquial": "Is God the same substance as Jesus?",
       "answers": {
@@ -714,7 +726,7 @@
         }
       }
     },
-    "Q61": {
+    "Q62": {
       "formal": "Is the Son of a substance similar (homoiousios), though not identical, to that of the Father?",
       "colloquial": "Is Jesus almost of the same substance as God?",
       "answers": {
@@ -726,7 +738,7 @@
         }
       }
     },
-    "Q62": {
+    "Q63": {
       "formal": "Is that equality in substance with God eternal — without beginning — and not acquired at some point (such as His conception, baptism, resurrection, or exaltation)?",
       "colloquial": "Was Jesus always God?",
       "answers": {
@@ -739,7 +751,7 @@
         }
       }
     },
-    "Q63": {
+    "Q64": {
       "formal": "Is it the case that the Father and the Son are not personally distinct subjects, do not coexist simultaneously and eternally, and cannot relate to each other as an I and a Thou, since they are a single subject manifested successively under different modes or roles?",
       "colloquial": "Did God transform Himself into Jesus Christ, so that when He speaks to the Father He is speaking not to another person of the Trinity but to Himself?",
       "answers": {
@@ -752,7 +764,7 @@
         }
       }
     },
-    "Q64": {
+    "Q65": {
       "formal": "Did Jesus have a real human body and nature?",
       "answers": {
         "A": {
@@ -764,7 +776,7 @@
         }
       }
     },
-    "Q65": {
+    "Q66": {
       "formal": "Did Jesus have a complete rational human mind/soul?",
       "answers": {
         "A": {
@@ -775,7 +787,7 @@
         }
       }
     },
-    "Q66": {
+    "Q67": {
       "formal": "Are the activities attributed to the divine nature (eternally existing, performing miracles, forgiving sins) and those attributed to the human nature (resting, learning, suffering, dying) attributed to a single hypostasis (personal subject), Jesus Christ, without there being in him two distinct hypostases (personal subjects) that imply that what human nature does or suffers cannot be properly attributed to the divine subject, that is, the same hypostasis (personal subject), Jesus Christ, is the one who forgives sins and the one who dies, although the first corresponds to his divine nature and the second to his human nature, and not to two distinct hypostases (personal subjects)?",
       "colloquial": "Is it the same person who forgave sins and who died on the cross?",
       "answers": {
@@ -787,7 +799,7 @@
         }
       }
     },
-    "Q67": {
+    "Q68": {
       "formal": "Did human nature, by uniting with the divine, cease to subsist with its own properties - not because it had been lacking, but because it had been transformed, absorbed or mixed in the very act of union - so that the incarnate Christ subsists in one nature, even though it comes from two?",
       "colloquial": "Did Christ's divinity nullify his humanity?",
       "answers": {
@@ -801,7 +813,7 @@
         }
       }
     },
-    "Q68": {
+    "Q69": {
       "formal": "In Gethsemane, Christ asked the Father to take the cup away. He was willing to die, yet he did not want to do so. Did Jesus Christ have two wills?",
       "colloquial": "Could Jesus want as a man something other than what he wanted as God, and still obey?",
       "answers": {
@@ -835,70 +847,71 @@
     "P26": "Moral Teacher View*",
     "P28": "Lunatic View",
     "P29": "Legend View",
-    "P31": "Miracles*",
-    "P32": "Sorcerer View*",
+    "P31": "Sorcerer View*",
+    "P32": "Divine thaumaturgy*",
     "P35": "Christ-creaturism*",
     "P39": "Unitarianism",
     "P40": "Classical Unitarianism",
     "P45": "Incarnationism",
-    "P46": "Old Testament Rejection* / Marcionism",
-    "P48": "Restricted Old Testament Canon*",
-    "P49": "Full Old Testament Canon*",
-    "P51": "Red-Letter Christianity*",
-    "P53": "Divine Illumination View (illumination or mystical theory)",
-    "P55": "Natural Intuition View (or natural inspiration)",
-    "P57": "Derived Apostolic Authority*",
-    "P58": "Restricted New Testament Canon*",
-    "P59": "Full New Testament Canon*",
-    "P60": "Biblical Inspiration",
-    "P61": "Perspicuity of Scripture",
-    "P62": "Full Perspicuity*",
-    "P63": "Salvific Perspicuity*",
-    "P65": "Biblical inerrancy",
-    "P66": "Biblical Errancy*",
-    "P67": "Infallibility of the Church",
-    "P68": "Sola Scriptura",
-    "P70": "Age of Accountability",
-    "P76": "Pelagianism",
-    "P80": "Original Sin",
-    "P81": "Original Guilt",
-    "P82": "Baptismal Regeneration",
-    "P83": "Limbo of Infants",
-    "P85": "Condemnation of unbaptized infants*",
-    "P86": "Hope of salvation for unbaptized infants*",
-    "P91": "Conversionism",
-    "P92": "Irresistible Grace",
-    "P93": "Resistible Grace",
-    "P94": "Unconditional Election",
-    "P95": "Conditional Election",
-    "P98": "Baptismal Salvation",
-    "P100": "Perseverance of the Saints",
-    "P101": "Conditional Preservation of the Saints",
-    "P102": "Monergism",
-    "P103": "Synergism",
-    "P104": "Plenary Inspiration",
-    "P105": "Limited Inspiration",
-    "P106": "Selective Limited Inspiration",
-    "P107": "Partial Limited Inspiration",
-    "P109": "Verbal Inspiration",
-    "P110": "Dynamic Inspiration / Thought Inspiration",
-    "P111": "Mechanical Inspiration / Verbal Dictation",
-    "P112": "Organic Inspiration / Concursive Inspiration / Confluent Inspiration",
-    "P117": "Subordinationism",
-    "P118": "Homoiousianism / Semi-Arianism",
-    "P120": "Consubstantialism",
-    "P121": "Eternal Consubstantialism*",
-    "P122": "Modalism / Sabellianism / Oneness Theology",
-    "P123": "Trinitarianism",
-    "P124": "Docetism",
-    "P126": "Apollinarianism",
-    "P128": "Hypostatic Duality of Christ* / Nestorianism",
-    "P129": "Monoprosopism",
-    "P130": "Monophysitism / Eutychianism",
-    "P131": "Dyophysitism / Chalcedonianism",
-    "P132": "Monothelitism",
-    "P133": "Dyothelitism",
-    "P134": "Acquired consubstantialism*",
+    "P46": "Old Testament Rejection*",
+    "P47": "Marcionism",
+    "P50": "Restricted Old Testament Canon*",
+    "P51": "Full Old Testament Canon*",
+    "P53": "Red-Letter Christianity*",
+    "P55": "Divine Illumination View (illumination or mystical theory)",
+    "P57": "Natural Intuition View (or natural inspiration)",
+    "P59": "Derived Apostolic Authority*",
+    "P60": "Restricted New Testament Canon*",
+    "P61": "Full New Testament Canon*",
+    "P62": "Biblical Inspiration",
+    "P63": "Perspicuity of Scripture",
+    "P64": "Full Perspicuity*",
+    "P65": "Salvific Perspicuity*",
+    "P67": "Biblical inerrancy",
+    "P68": "Biblical Errancy*",
+    "P69": "Infallibility of the Church",
+    "P70": "Sola Scriptura",
+    "P72": "Age of Accountability",
+    "P78": "Pelagianism",
+    "P82": "Original Sin",
+    "P83": "Original Guilt",
+    "P84": "Baptismal Regeneration",
+    "P85": "Limbo of Infants",
+    "P87": "Condemnation of unbaptized infants*",
+    "P88": "Hope of salvation for unbaptized infants*",
+    "P93": "Conversionism",
+    "P94": "Irresistible Grace",
+    "P95": "Resistible Grace",
+    "P96": "Unconditional Election",
+    "P97": "Conditional Election",
+    "P100": "Baptismal Salvation",
+    "P102": "Perseverance of the Saints",
+    "P103": "Conditional Preservation of the Saints",
+    "P104": "Monergism",
+    "P105": "Synergism",
+    "P106": "Plenary Inspiration",
+    "P107": "Limited Inspiration",
+    "P108": "Selective Limited Inspiration",
+    "P109": "Partial Limited Inspiration",
+    "P111": "Verbal Inspiration",
+    "P112": "Dynamic Inspiration / Thought Inspiration",
+    "P113": "Mechanical Inspiration / Verbal Dictation",
+    "P114": "Organic Inspiration / Concursive Inspiration / Confluent Inspiration",
+    "P119": "Subordinationism",
+    "P120": "Homoiousianism / Semi-Arianism",
+    "P122": "Consubstantialism",
+    "P123": "Eternal Consubstantialism*",
+    "P124": "Modalism / Sabellianism / Oneness Theology",
+    "P125": "Trinitarianism",
+    "P126": "Docetism",
+    "P128": "Apollinarianism",
+    "P130": "Hypostatic Duality of Christ* / Nestorianism",
+    "P131": "Monoprosopism",
+    "P132": "Monophysitism / Eutychianism",
+    "P133": "Dyophysitism / Chalcedonianism",
+    "P134": "Monothelitism",
+    "P135": "Dyothelitism",
+    "P136": "Acquired consubstantialism*",
     "PR1": "Jesus Christ"
   },
   "traditions": {
