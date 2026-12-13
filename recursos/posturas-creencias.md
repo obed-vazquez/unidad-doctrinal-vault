@@ -22,7 +22,7 @@ La indentación expresa anidamiento. El nombre de postura repetido al inicio de 
   - Tradiciones divididas: algunas tradiciones agrupan iglesias o corrientes que, a partir de cierta pregunta, responden distinto. La tradición se anota en la última postura en que todos sus grupos coinciden, y cada grupo, con nombre propio, se anota más abajo en la rama que sostiene, con estas mismas reglas, hasta llegar incluso a una hoja. Ejemplo: `X` anotada en la postura A, su grupo `X-α` en B y su grupo `X-β` en C (B y C debajo de A) significa que toda la tradición sostiene A, que α además sostiene B y β además C; no que `X` sostenga cualquier otra postura D que cuelgue de A.
 - `[[]]` enlace wikilink a documentos de descripción/desarrollo de postura o pregunta
 - `<!-- -->` comentario: lo que encierra, en una o varias líneas, no aparece en el visor
-- `&`   pregunta compartida por varias posturas: `Teísmo & Deísmo -> ¿Jesucristo realmente existió?`. Es un punto de convergencia: ramas distintas vuelven a unirse en un mismo nodo.
+- `&`   pregunta compartida por varias posturas: `Teísmo & Deísmo -> ¿Jesucristo realmente existió?`. Es un punto de convergencia: ramas distintas vuelven a unirse en un mismo nodo. Se llega a la pregunta desde cualquiera de las posturas nombradas, no desde todas a la vez.
 - `~`   al inicio de un sinónimo (tras `/`): ese sinónimo no se usa para buscar definiciones externas (p. ej. Wikipedia), porque suelto significa otra cosa (`Inspiracionalismo Mecánico / ~Dictado`). No se muestra en el visor ni cambia la identidad de la postura: citarla sin la marca sigue siendo la misma postura.
 
 ## Particularidad estructural: no es un árbol binario estricto
@@ -34,7 +34,7 @@ Consecuencias para quien lea o edite el archivo:
 3. Al insertar un nodo hay que decidir primero **a qué eje pertenece**; colgar una pregunta de un eje ajeno puede romper la coherencia del recorrido.
 4. Las respuestas no siempre son Sí/No literal: pueden ir glosadas para desambiguar (`No (solo apariencia):`, `No -- Solo una:`, `No -- Dos naturalezas distintas...:`). La glosa forma parte de la arista.
 5. Las respuestas pueden ser un listado de posturas no solo `Sí` vs. `No`, pero se prefiere fuertemente que sean binarias.
-6. Varias aristas pueden desembocar en **una misma postura**, no solo en una misma pregunta (`&`). Basta con que la respuesta repita el nombre de una postura que ya aparece en otra parte del árbol (o uno de sus sinónimos separados por `/`): ambas aristas apuntan al mismo nodo, y las preguntas que cuelguen de esa postura se escriben una sola vez, en cualquiera de sus apariciones. Ejemplo: `Edad de responsabilidad` se alcanza tanto negando el pecado original como afirmándolo sin culpa original. Excepciones: los `?` nunca se unen entre sí (cada uno es un hueco distinto), y si la postura repetida está dentro de su propio subárbol, el visor la trata como nodo aparte para no formar un ciclo.
+6. Varias aristas pueden desembocar en **una misma postura**, no solo en una misma pregunta (`&`). Se llega a la postura por cualquiera de esas aristas: basta con recorrer una de ellas; no hace falta responder ambas ramas. Basta con que la respuesta repita el nombre de una postura que ya aparece en otra parte del árbol (o uno de sus sinónimos separados por `/`): ambas aristas apuntan al mismo nodo, y las preguntas que cuelguen de esa postura se escriben una sola vez, en cualquiera de sus apariciones. Ejemplo: `Edad de responsabilidad` se alcanza tanto negando el pecado original como afirmándolo sin culpa original. Excepciones: los `?` nunca se unen entre sí (cada uno es un hueco distinto), y si la postura repetida está dentro de su propio subárbol, el visor la trata como nodo aparte para no formar un ciclo.
 
 ## Criterios de diseño de nodos
 - Un nodo por afirmación, no por pieza de evidencia; la evidencia se acumula dentro del nodo al desarrollarlo.
@@ -130,7 +130,7 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                       - No: Rechazo veterotestamentario*
                         - Rechazo veterotestamentario* -> ¿Algún escrito del Nuevo Testamento tiene inspiración u origen divino autoritativo? (¿Parte del Nuevo Testamento proviene de Dios?)
                           - Sí: Marcionismo
-                          - No: ?
+                          - No: Postura de la Intuición Natural (o inspiración natural) {Cristianismo progresista*}
                       - Sí: ?
                         - ? -> ¿El reconocimiento de inspiración u origen divino se extiende al conjunto del Tanaj/TaNaKh (antiguo Testamento), y no solo a los libros expresamente citados? (¿Todo el Antiguo Testamento proviene de Dios?) { [[Is the Bible God’s Revelation_]] }
                           - No: Canon veterotestamentario restringido*
