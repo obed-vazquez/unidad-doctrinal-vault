@@ -1506,8 +1506,6 @@
     document.title = tt.tituloPagina;
     $("titulo-pagina").textContent = tt.tituloPagina;
     $("subtitulo-pagina").textContent = tt.subtitulo;
-    $("lbl-volver").textContent = tt.volver;
-    $("btn-volver").title = tt.volverTitulo;
     $("btn-svg").title = tt.descargarSvgTitulo;
     $("btn-png").title = tt.descargarPngTitulo;
     $("lbl-svg").textContent = tt.descargarSvg;
