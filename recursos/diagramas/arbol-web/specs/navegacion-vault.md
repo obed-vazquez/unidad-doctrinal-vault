@@ -10,9 +10,11 @@ Incluye la Documentación Doctrinal, el árbol de posturas y creencias, la tabla
 
 ## Requisitos
 
-**RF-1.** Cada vista debe mostrar en su barra superior, a la izquierda, un mismo control de navegación con dos partes: «Inicio» y una flecha. En el Scripture Timeline va junto a su título, con el fondo translúcido de su barra. En la Documentación Doctrinal, que no tiene barra, va arriba a la izquierda de cada página, en tema claro, y se desplaza con ella.
+**RF-1.** Cada vista debe mostrar en su barra superior, a la izquierda, un mismo control de navegación con dos partes: «Inicio» y una flecha. En el Scripture Timeline va junto a su título, con el fondo translúcido de su barra. En la Documentación Doctrinal, que no tiene barra, va arriba a la izquierda de cada página, en su tema oscuro, y se desplaza con ella.
 
 **RF-2.** «Inicio» debe abrir el menú principal del Vault.
+
+**RF-11.** En la Documentación Doctrinal, en todo documento que no sea su índice principal, la primera parte del control debe decir «Subir» (en inglés, «Up») y llevar al documento superior: el índice de su carpeta (el documento cuyo nombre empieza con «Indice»); si el documento es ese índice o su carpeta no tiene, el índice de la carpeta de arriba, y así hasta el índice principal. Su texto de ayuda debe nombrar el documento superior. En el índice principal sigue diciendo «Inicio» (RF-2).
 
 **RF-3.** La flecha debe abrir un menú con estas opciones, en el mismo orden que el menú principal del Vault: menú principal del Vault, Documentación Doctrinal, línea del tiempo bíblica, árbol de posturas y creencias, origen del texto bíblico y libros de la Biblia.
 
@@ -39,6 +41,8 @@ Incluye la Documentación Doctrinal, el árbol de posturas y creencias, la tabla
 **Criterio de aceptación (RF-1).** En las cinco vistas aparece el control en la posición indicada.
 
 **Criterio de aceptación (RF-2).** Desde cada vista, pulsar «Inicio» abre el menú principal del Vault.
+
+**Criterio de aceptación (RF-11).** En «Doctrinas/La Doctrina del Cielo», «Subir» lleva a «Indice de Doctrinas Biblicas»; desde ahí, «Subir» lleva al índice principal; ahí el control dice «Inicio» y lleva al menú principal del Vault. En un documento de una subcarpeta sin índice («Apologética/Análisis de Doctrinas/God Related»), «Subir» lleva a «Indice Apologética».
 
 **Criterio de aceptación (RF-3).** La flecha abre el menú con las seis opciones en el orden indicado, y cada una abre su vista.
 

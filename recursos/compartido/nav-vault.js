@@ -42,6 +42,9 @@
     es: {
       inicio: "Inicio",
       inicioTitulo: "Volver al menú principal del Vault",
+      subir: "Subir",
+      subirTitulo: "Subir a «{doc}»",
+      superior: "el documento superior",
       cambiar: "Cambiar de vista",
       irA: "Ir a",
       menu: "Menú principal del Vault",
@@ -55,6 +58,9 @@
     en: {
       inicio: "Home",
       inicioTitulo: "Back to the Vault main menu",
+      subir: "Up",
+      subirTitulo: "Up to “{doc}”",
+      superior: "the parent document",
       cambiar: "Switch view",
       irA: "Go to",
       menu: "Vault main menu",
@@ -68,6 +74,7 @@
   };
 
   var ICONO_INICIO = "M19 12H5 M12 19l-7-7 7-7";
+  var ICONO_SUBIR = "M9 14 4 9l5-5 M4 9h10.5a5.5 5.5 0 0 1 0 11H11";
   var ICONO_MENU = "M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z";
   var ICONO_FLECHA = "M6 9l6 6 6-6";
 
@@ -75,7 +82,7 @@
     ":host { display: inline-flex; position: relative; flex: 0 0 auto; vertical-align: middle;",
     "  --nv-fondo: #131a25; --nv-fondo-hover: #1a2331; --nv-borde: #2c3a4c; --nv-texto: #e7eef8;",
     "  --nv-tenue: #8d9db2; --nv-acento: #58a6ff; --nv-acento-suave: rgba(88,166,255,.16);",
-    "  --nv-sombra: 0 14px 34px rgba(0,0,0,.45); --nv-alto: 34px;",
+    "  --nv-sombra: 0 14px 34px rgba(0,0,0,.45); --nv-alto: 34px; --nv-radio: 10px; --nv-desenfoque: none;",
     "  font: 500 13px/1.2 \"Segoe UI\", system-ui, -apple-system, \"Helvetica Neue\", Arial, sans-serif; }",
     ":host([tema=\"claro\"]) { --nv-fondo: #ffffff; --nv-fondo-hover: #f1f4f9; --nv-borde: #cfd8e3;",
     "  --nv-texto: #1b2533; --nv-tenue: #5a6a80; --nv-acento: #1f6feb; --nv-acento-suave: rgba(31,111,235,.12);",
@@ -84,17 +91,18 @@
     "svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9;",
     "  stroke-linecap: round; stroke-linejoin: round; }",
     ".grupo { display: inline-flex; align-items: stretch; height: var(--nv-alto); border: 1px solid var(--nv-borde);",
-    "  border-radius: 10px; background: var(--nv-fondo); color: var(--nv-texto); }",
+    "  border-radius: var(--nv-radio); background: var(--nv-fondo); color: var(--nv-texto);",
+    "  -webkit-backdrop-filter: var(--nv-desenfoque); backdrop-filter: var(--nv-desenfoque); }",
     ".inicio, .abrir { display: inline-flex; align-items: center; gap: 7px; margin: 0; border: 0; background: none;",
     "  color: inherit; font: inherit; cursor: pointer; text-decoration: none; }",
-    ".inicio { padding: 0 11px 0 10px; border-radius: 9px 0 0 9px; white-space: nowrap; }",
-    ".abrir { padding: 0 8px; border-left: 1px solid var(--nv-borde); border-radius: 0 9px 9px 0; }",
+    ".inicio { padding: 0 11px 0 10px; border-radius: var(--nv-radio) 0 0 var(--nv-radio); white-space: nowrap; }",
+    ".abrir { padding: 0 8px; border-left: 1px solid var(--nv-borde); border-radius: 0 var(--nv-radio) var(--nv-radio) 0; }",
     ".abrir svg { width: 14px; height: 14px; transition: transform .15s ease; }",
     ".abrir[aria-expanded=\"true\"] svg { transform: rotate(180deg); }",
     ".inicio:hover, .abrir:hover, .abrir[aria-expanded=\"true\"] { background: var(--nv-acento-suave); color: var(--nv-acento); }",
     ".inicio:focus-visible, .abrir:focus-visible, .menu a:focus-visible { outline: 2px solid var(--nv-acento); outline-offset: 2px; }",
     ".menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 1000; min-width: 250px; padding: 6px;",
-    "  border: 1px solid var(--nv-borde); border-radius: 12px; background: var(--nv-fondo); color: var(--nv-texto);",
+    "  border: 1px solid var(--nv-borde); border-radius: 12px; background: var(--nv-fondo-menu, var(--nv-fondo)); color: var(--nv-texto);",
     "  box-shadow: var(--nv-sombra); }",
     ".menu[hidden] { display: none; }",
     ".titulo { padding: 6px 10px 4px; font-size: 11px; font-weight: 600; letter-spacing: .08em;",
@@ -128,10 +136,15 @@
         '<span class="rotulo"></span>' + (activa ? '<span class="oculto marca-actual"></span>' : "") + "</a>";
     }).join("");
 
+    // subir="url": en vez de ir al inicio del Vault, la parte izquierda sube al
+    // documento superior (subir-titulo da su nombre para el texto de ayuda).
+    var subir = this.getAttribute("subir");
+    var destino = subir ? subir.replace(/"/g, "&quot;") : raiz + "index.html";
+
     sombra.innerHTML =
       "<style>" + ESTILOS + "</style>" +
       '<div class="grupo">' +
-        '<a class="inicio" href="' + raiz + 'index.html">' + icono(ICONO_INICIO) + '<span class="rotulo"></span></a>' +
+        '<a class="inicio" href="' + destino + '">' + icono(subir ? ICONO_SUBIR : ICONO_INICIO) + '<span class="rotulo"></span></a>' +
         '<button type="button" class="abrir" aria-haspopup="menu" aria-expanded="false">' + icono(ICONO_FLECHA) + "</button>" +
       "</div>" +
       '<div class="menu" role="menu" hidden>' +
@@ -198,9 +211,11 @@
     this.setAttribute("tema", tema === "claro" ? "claro" : "oscuro");
     var s = this.shadowRoot;
     if (!s) return;
-    this._inicio.querySelector(".rotulo").textContent = t.inicio;
-    this._inicio.title = t.inicioTitulo;
-    this._inicio.setAttribute("aria-label", t.inicioTitulo);
+    var subir = this.getAttribute("subir");
+    var ayuda = subir ? t.subirTitulo.replace("{doc}", this.getAttribute("subir-titulo") || t.superior) : t.inicioTitulo;
+    this._inicio.querySelector(".rotulo").textContent = subir ? t.subir : t.inicio;
+    this._inicio.title = ayuda;
+    this._inicio.setAttribute("aria-label", ayuda);
     this._abrir.title = t.cambiar;
     this._abrir.setAttribute("aria-label", t.cambiar);
     this._menu.setAttribute("aria-label", t.cambiar);
