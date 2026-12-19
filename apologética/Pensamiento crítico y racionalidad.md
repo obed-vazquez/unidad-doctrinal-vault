@@ -30,8 +30,8 @@
    1. Rigidez mental  
    2. Desprenderte de discursos y formar ideas propias porque hacen sentido y no porque alguien con quien congenio las dijo.  
    3. No tener miedo de cambiar de opinión.  
-   4. la **ilusión del fin de la historia** (*end of history illusion*) *Jordi Quoidbach, Daniel Gilbert y Timothy Wilson* *Science* article en 2013   
-   5. asdddadad
+   4. La **ilusión del fin de la historia** (*end of history illusion*) *Jordi Quoidbach, Daniel Gilbert y Timothy Wilson* *Science* article en 2013   
+   5. Muchos de los problemas lógicos, problemas interpersonales, y bloqueos mentales tienen en su centro la resistencia al cambio de perspectiva, especialmente de temas profundos o dogmáticos de la humanidad
 
 3. # ![][image1]
 
