@@ -113,7 +113,8 @@ body.en-cuestionario .btn-volver {
   z-index: 20;
 }
 
-.barra-marca { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+/* Centrado para que el título quede a la altura del botón de navegación del Vault. */
+.barra-marca { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .barra-titulo { font-size: 14px; font-weight: 650; letter-spacing: 0.2px; white-space: nowrap; }
 .barra-contador { font-size: 11.5px; color: var(--texto-tenue); white-space: nowrap; }
 
