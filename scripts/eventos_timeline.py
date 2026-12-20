@@ -94,6 +94,8 @@ def leer_eventos(carpeta: Path) -> dict[str, dict]:
                 continue
             valor = next(g for g in m.groups()[2:] if g is not None)
             evento["en"]["title" if m.group(2) == "title" else "short"] = texto_plano(valor)
+    # Los objetos con id pero sin título (guías, etiquetas) no son eventos.
+    eventos = {k: v for k, v in eventos.items() if v["es"]["title"]}
     # Sin traducción, el inglés muestra el español (como la línea del tiempo).
     for evento in eventos.values():
         for campo in ("title", "short"):

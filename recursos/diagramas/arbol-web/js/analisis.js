@@ -117,7 +117,13 @@
       enlaces = enlaces.concat(nodo.pregunta.wikilinks || []);
     }
     var posturaId = nodo.postura && !nodo.postura.is_root ? nodo.posturaId : null;
-    return { id: 'nodo:' + id, titulo: titulo, enlaces: enlaces, posturaId: posturaId };
+    var eventos = [];
+    [nodo.postura && !nodo.postura.is_root ? nodo.postura : null, nodo.pregunta].forEach(function (item) {
+      ((item && item.timeline_events) || []).forEach(function (e) {
+        if (eventos.indexOf(e) < 0) eventos.push(e);
+      });
+    });
+    return { id: 'nodo:' + id, titulo: titulo, enlaces: enlaces, posturaId: posturaId, eventos: eventos };
   }
 
   /* Disyuntiva de la que sale una postura (RF-25): la pregunta que la tiene como
@@ -156,7 +162,8 @@
     return {
       id: 'pregunta:' + pregunta.id,
       titulo: textoPregunta(pregunta),
-      enlaces: pregunta.wikilinks || []
+      enlaces: pregunta.wikilinks || [],
+      eventos: pregunta.timeline_events || []
     };
   }
 
@@ -544,12 +551,36 @@
       + escapar(rotulo) + ' ↗</a></div>';
   }
 
-  function recursosHtml(recursos) {
-    if (!recursos.length || !Arbol.Markdown || !Arbol.Markdown.tarjeta) return '';
-    return '<details class="ap-recursos">'
+  function recursosHtml(recursos, sujeto) {
+    var html = eventosHtml(sujeto);
+    if (!recursos.length || !Arbol.Markdown || !Arbol.Markdown.tarjeta) return html;
+    return html + '<details class="ap-recursos">'
       + '<summary>' + escapar(t('apRecursos')) + ' (' + recursos.length + ')</summary>'
       + recursos.map(function (enlace) { return Arbol.Markdown.tarjeta(enlace); }).join('')
       + '</details>';
+  }
+
+  /* «En la línea del tiempo»: eventos ligados con `{ [[evento:<id>]] }`. Sus
+     datos vienen de datos/eventos-timeline.cache.js (scripts/eventos_timeline.py);
+     un id que no está en el caché no se muestra (el script ya avisó). */
+  function eventosHtml(sujeto) {
+    var cache = window.__ARBOL_EVENTOS_TIMELINE__ || {};
+    var lang = idioma() === 'en' ? 'en' : 'es';
+    var eventos = ((sujeto && sujeto.eventos) || []).map(function (id) { return cache[id]; }).filter(Boolean);
+    if (!eventos.length) return '';
+    return '<section class="ap-eventos">'
+      + '<h3 class="ap-eventos-titulo">' + escapar(t('apLineaTiempo')) + '</h3>'
+      + eventos.map(function (e) {
+        var txt = e[lang] || e.es || {};
+        var url = e.url + (lang === 'en' ? '&lang=en' : '');
+        return '<article class="ap-evento">'
+          + '<div class="ap-evento-anio">' + escapar(e.year || '') + '</div>'
+          + '<div class="ap-evento-cuerpo"><h4>' + escapar(txt.title || '') + '</h4>'
+          + (txt.short ? '<p>' + escapar(txt.short) + '</p>' : '')
+          + '<a class="mini-boton ap-evento-ir" href="' + escapar(url) + '" target="_blank" rel="noopener noreferrer">'
+          + escapar(t('apVerEnLinea')) + ' ↗</a></div></article>';
+      }).join('')
+      + '</section>';
   }
 
   /* Pinta el panel de estudio en `contenedor` para `sujeto`.
@@ -577,7 +608,7 @@
     var firma = [sujeto ? sujeto.id : '', sujeto ? sujeto.titulo : '', doc ? claveEnlace(doc) : '',
       vista.forma, idioma(), !!estado.analisisAmpliado, !!ctx.enCuestionario,
       docs.analisis.length, docs.recursos.length, origen ? origen.id : '', padre ? padre.id : '',
-      !!estado.analisisVerCodigo].join('|');
+      !!estado.analisisVerCodigo, sujeto ? (sujeto.eventos || []).join(',') : ''].join('|');
     if (contenedor.getAttribute('data-ap-firma') === firma) return;
     contenedor.setAttribute('data-ap-firma', firma);
 
@@ -601,7 +632,7 @@
     if (!doc) {
       html += avisoAportar(t('apSinDocumento'), URL_APORTAR, t('apAportarAnalisis'));
       html += invitacion;
-      html += recursosHtml(docs.recursos) + '</div>';
+      html += recursosHtml(docs.recursos, sujeto) + '</div>';
       contenedor.innerHTML = html;
       if (Arbol.Markdown) Arbol.Markdown.pintarCola(contenedor);
       return;
@@ -629,7 +660,7 @@
     }
     html += '<div class="ap-avisos"></div>';
     html += '<div class="ap-contenido ap-forma-' + forma + '"></div>';
-    html += recursosHtml(docs.recursos) + '</div>';
+    html += recursosHtml(docs.recursos, sujeto) + '</div>';
     contenedor.innerHTML = html;
 
     var avisos = contenedor.querySelector('.ap-avisos');

@@ -245,6 +245,18 @@ if ($exitCode -eq 0 -and -not $NoJson -and -not $SinAnalisis) {
     }
 }
 
+# Eventos de la línea del tiempo ligados desde el árbol ({ [[evento:<id>]] }):
+# año, título y descripción corta, leídos de scripture-timeline.
+if ($exitCode -eq 0 -and -not $NoJson) {
+    $eventos = Join-Path $PSScriptRoot 'eventos_timeline.py'
+    Write-Host ''
+    Write-Host '== Línea del tiempo: eventos ligados ==' -ForegroundColor Cyan
+    & $python.Source $eventos
+    if ($LASTEXITCODE -ne 0) {
+        Write-Warning "Los eventos de la línea del tiempo terminaron con código $LASTEXITCODE; el árbol sí se regeneró."
+    }
+}
+
 if ($Interactive) {
     if ($exitCode -eq 0 -and $wantImage) {
         $imageFormat = if ($Format) { $Format } elseif ($ImagePath) { [IO.Path]::GetExtension($ImagePath).TrimStart('.') } else { 'svg' }

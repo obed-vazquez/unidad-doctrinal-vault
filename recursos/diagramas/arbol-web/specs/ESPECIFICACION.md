@@ -64,10 +64,11 @@ unidad-doctrinal-vault/
     ├── convertir-posturas-creencias.ps1
     ├── argdown_analisis.py               (Argdown del análisis profundo)
     ├── argdown_render.mjs                (render con @argdown/node)
-    └── traducir_docs_en.py               (versión en inglés de los documentos)
+    ├── traducir_docs_en.py               (versión en inglés de los documentos)
+    └── eventos_timeline.py               (eventos de la línea del tiempo ligados)
 ```
 
-El análisis profundo se especifica aparte, en `specs/analisis-profundo/` (requisitos, conversión a Argdown y diseño).
+El análisis profundo se especifica aparte, en `specs/analisis-profundo/` (requisitos, conversión a Argdown y diseño). Las ligas a la línea del tiempo, en `specs/eventos-linea-del-tiempo.md`.
 
 ### 2.3 Generación del Modelo de Datos (Pipeline Python)
 
@@ -163,6 +164,7 @@ El script [`scripts/convertir_posturas_creencias.py`](file:///c:/Repos/unidad-do
 ### 3.3 Posturas Innominadas (`?`) y Enlaces Obsidian (`[[...]]`)
 * **Posturas `?`:** Se muestran visualmente con el texto *(sin nombre)* en color gris/itálica tenue. No son clickeables para abrir popups de religiones, pero conservan sus preguntas hijas.
 * **Wikilinks:** Si una postura contiene `[[diotelitismo|Diotelitismo]]`, la etiqueta visible es *Diotelitismo* y el enlace relativo queda disponible en el panel de detalle.
+* **Eventos de la línea del tiempo:** `[[evento:<id>]]` no es una nota ni una tradición: liga la pregunta o postura a un evento de scripture-timeline (ver `specs/eventos-linea-del-tiempo.md`).
 
 ---
 

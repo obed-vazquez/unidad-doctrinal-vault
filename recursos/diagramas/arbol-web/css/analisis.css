@@ -347,6 +347,42 @@
   margin-bottom: 8px;
 }
 
+/* «En la línea del tiempo»: tarjetas de los eventos ligados. */
+.ap-eventos {
+  margin-top: 10px;
+  border-top: 1px solid var(--borde-suave);
+  padding-top: 8px;
+}
+.ap-eventos-titulo {
+  margin: 0 0 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-tenue);
+}
+.ap-evento {
+  display: flex;
+  gap: 10px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border: 1px solid var(--borde-suave);
+  border-left: 3px solid var(--acento);
+  border-radius: var(--radio-chico);
+  background: var(--superficie);
+}
+.ap-evento-anio {
+  flex: 0 0 auto;
+  min-width: 64px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--acento);
+}
+.ap-evento-cuerpo { min-width: 0; }
+.ap-evento-cuerpo h4 { margin: 0 0 4px; font-size: 13px; }
+.ap-evento-cuerpo p { margin: 0 0 6px; font-size: 12.5px; line-height: 1.45; color: var(--texto-tenue); }
+.ap-evento-ir { display: inline-block; text-decoration: none; }
+
 /* Pestaña vertical del borde: el panel contraído con «◀ Árbol». */
 .pestana-analisis {
   position: absolute;
