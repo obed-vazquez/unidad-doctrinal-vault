@@ -672,6 +672,12 @@
     pestana: 'creencias',   // detalle | creencias | comparar | analisis
     panelAncho: 540,
     compactoCreencias: true,
+    // Análisis profundo (specs/analisis-profundo/analisis-profundo.md)
+    analisisForma: 'markdown',   // markdown | argdown | diagrama
+    analisisDoc: null,           // ruta del documento elegido cuando hay varios
+    analisisAmpliado: false,     // panel ampliado para leer
+    analisisContraido: false,    // panel contraído a la pestaña «Análisis»
+    preguntaCuestionario: null,  // pregunta que se analiza desde el modo Cuestionario
 
     tradiciones: [],         // nombres canónicos seleccionados
     posturasSueltas: [],     // ids de posturas elegidas una por una, no por su tradición
@@ -1024,7 +1030,8 @@
           respuestas: this.respuestas,
           certezas: this.certezas,
           ramasSinRespuesta: this.ramasSinRespuesta,
-          rutasExploradas: this.rutasExploradas,
+          // El camino de «Explorar» fuera del Cuestionario es temporal: no se guarda.
+          rutasExploradas: this.rutaExploradaTemporal ? (this.rutasPreviasTemporal || {}) : this.rutasExploradas,
           posturasExploradasCuestionario: this.posturasExploradasCuestionario,
           resaltados: Array.from(this.resaltados),
           fijados: this.fijados,
@@ -1043,6 +1050,10 @@
           pestana: this.pestana,
           panelAncho: this.panelAncho,
           compactoCreencias: this.compactoCreencias,
+          analisisForma: this.analisisForma,
+          analisisDoc: this.analisisDoc,
+          analisisAmpliado: this.analisisAmpliado,
+          analisisContraido: this.analisisContraido,
           tradiciones: this.tradiciones,
           posturasSueltas: this.posturasSueltas,
           soloDesacuerdos: this.soloDesacuerdos,
@@ -1112,6 +1123,10 @@
       if (typeof guardado.compactoCreencias === 'boolean') {
         this.compactoCreencias = guardado.compactoCreencias;
       }
+      if (typeof guardado.analisisForma === 'string') this.analisisForma = guardado.analisisForma;
+      if (typeof guardado.analisisDoc === 'string') this.analisisDoc = guardado.analisisDoc;
+      if (typeof guardado.analisisAmpliado === 'boolean') this.analisisAmpliado = guardado.analisisAmpliado;
+      if (typeof guardado.analisisContraido === 'boolean') this.analisisContraido = guardado.analisisContraido;
       if (guardado.modo) this.modo = guardado.modo;
       if (guardado.vista) this.vista = guardado.vista;
       if (typeof guardado.panelAbierto === 'boolean') this.panelAbierto = guardado.panelAbierto;

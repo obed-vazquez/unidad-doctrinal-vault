@@ -27,7 +27,17 @@
         -MermaidPath .\salidas\posturas.mmd `
         -DagPath .\salidas\posturas.dag
 
+.EXAMPLE
+    .\scripts\convertir-posturas-creencias.ps1 -SinAnalisis
+
+    Regenera el árbol sin el análisis profundo (Argdown de los documentos de
+    análisis y su versión en inglés), que por omisión corre después.
+
 .NOTES
+    El análisis profundo necesita Node y las dependencias de @argdown
+    («npm install» en la raíz del repo) para validar y dibujar los mapas; sin
+    ellas conserva los mapas anteriores y lo avisa.
+
     Si falta Graphviz (el programa `dot`) y se pide una imagen, este script
     intenta instalarlo solo con winget. Puede aparecer un aviso de Windows
     pidiendo permiso de administrador; es normal, acéptalo para continuar.
@@ -67,6 +77,8 @@ param(
     [switch]$NoAutoInstallGraphviz,
 
     [switch]$Strict,
+
+    [switch]$SinAnalisis,
 
     [switch]$Interactive
 )
@@ -219,6 +231,19 @@ if ($Strict) {
 
 & $python.Source @arguments
 $exitCode = $LASTEXITCODE
+
+# Análisis profundo: Argdown de los documentos de análisis vinculados desde el
+# árbol y su versión en inglés (caché de traducciones; MyMemory solo para lo
+# nuevo). Lee los vínculos de posturas-creencias.json, así que va después.
+if ($exitCode -eq 0 -and -not $NoJson -and -not $SinAnalisis) {
+    $analisis = Join-Path $PSScriptRoot 'argdown_analisis.py'
+    Write-Host ''
+    Write-Host '== Análisis profundo: Argdown y versión en inglés ==' -ForegroundColor Cyan
+    & $python.Source $analisis
+    if ($LASTEXITCODE -ne 0) {
+        Write-Warning "El análisis profundo terminó con código $LASTEXITCODE; el árbol sí se regeneró."
+    }
+}
 
 if ($Interactive) {
     if ($exitCode -eq 0 -and $wantImage) {

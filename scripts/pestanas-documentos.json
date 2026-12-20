@@ -1,0 +1,41 @@
+{
+  "_comentario": "Qué pestañas de cada Google Doc se publican. Lo escribe scripts/sync_drive_markdown.py al preguntar en la consola; se puede editar a mano (mostrar: true/false). Clave: id del documento y de la pestaña.",
+  "documentos": {
+    "1y5AtKskNBbOdzVhdrqC0fMSZzvV9zOs4nuBknsHfY8s": {
+      "nombre": "La Salvación Bautismal",
+      "pestanas": {
+        "t.0": {"nombre": "La Salvación Bautismal", "mostrar": true},
+        "t.44py90808ksx": {"nombre": "LLM", "mostrar": false},
+        "t.wv8nv7qbbv3l": {"nombre": "LLM2", "mostrar": false}
+      }
+    },
+    "1Zmg1k_miwtQlBHkkPxTH7a55SQINYzMpqP9IIb3AZQc": {
+      "nombre": "La Naturaleza de Dios — Posiciones sobre la Trinidad",
+      "pestanas": {
+        "t.0": {"nombre": "Tab 1", "mostrar": true},
+        "t.tplpcpc6vf8h": {"nombre": "Tab 2", "mostrar": false}
+      }
+    },
+    "1LgZRkyfs9I6mzzRoV42WsVww43D0x5oYVRAbUTbPQxc": {
+      "nombre": "La Depravación Total del Hombre",
+      "pestanas": {
+        "t.benjumsze4n8": {"nombre": "El Pecado Original", "mostrar": true},
+        "t.0": {"nombre": "La Depravación Total", "mostrar": false}
+      }
+    },
+    "1QfhTpguvhOO9Cg2kWX0f_X8U_lTbSMEIWPKENjymZLI": {
+      "nombre": "Ordenación",
+      "pestanas": {
+        "t.0": {"nombre": "Argumentacion", "mostrar": true},
+        "t.51u0yuyfmj7": {"nombre": "Claudia", "mostrar": false}
+      }
+    },
+    "1JiUkQjZulYCoJgHF00bKk8RWmQYCUsvHPA0CFzx8SBI": {
+      "nombre": "Monergismo",
+      "pestanas": {
+        "t.0": {"nombre": "Análisis", "mostrar": true},
+        "t.myzf8xfkheft": {"nombre": "Compilación a dar formato", "mostrar": false}
+      }
+    }
+  }
+}

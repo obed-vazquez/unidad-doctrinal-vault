@@ -42,6 +42,9 @@ LOCAL_SA_FILENAME = "sa.json"
 
 log = logging.getLogger("sync_drive")
 
+# Pestañas de Google Docs (ver pestanas_drive.py); se crea en main().
+PESTANAS = None
+
 
 def windows_persistent_credentials() -> str | None:
     """Lee GOOGLE_APPLICATION_CREDENTIALS del registro (User gana sobre Machine).
@@ -136,6 +139,11 @@ def main() -> int:
     creds, _ = google.auth.default(scopes=SCOPE)
     drive = build("drive", "v3", credentials=creds, cache_discovery=False)
 
+    global PESTANAS
+    from pestanas_drive import Pestanas
+
+    PESTANAS = Pestanas(creds)
+
     keys: dict[str, str] = {}
     if args.resource_key:
         keys[args.folder_id] = args.resource_key
@@ -160,6 +168,8 @@ def main() -> int:
     stats = {"docs": 0, "md": 0, "skipped": 0}
     seen: set[str] = set()
     walk(drive, children, staging, keys, seen, stats)
+    PESTANAS.guardar()
+    PESTANAS.resumen()
 
     exported = stats["docs"] + stats["md"]
     log.info(
@@ -330,7 +340,7 @@ def walk(
         if mime == MIME_DOC:
             seen.add(fid)
             filename = unique_name(md_filename(name), used_names)
-            export_doc(drive, fid, dest / filename, keys)
+            export_doc(drive, fid, dest / filename, keys, name)
             stats["docs"] += 1
             continue
 
@@ -377,7 +387,18 @@ def resolve_shortcut(
     return target
 
 
-def export_doc(drive, file_id: str, path: Path, keys: dict[str, str]) -> None:
+def export_doc(drive, file_id: str, path: Path, keys: dict[str, str], name: str = "") -> None:
+    if PESTANAS is not None:
+        cabeceras = {}
+        header = resource_header(keys)
+        if header:
+            cabeceras["X-Goog-Drive-Resource-Keys"] = header
+        data = PESTANAS.exportar(file_id, name or path.stem, cabeceras)
+        if data is not None:
+            path.write_bytes(data)
+            log.info("Exportado Doc (por pestañas) → %s", path)
+            return
+
     def build_request():
         return drive.files().export_media(fileId=file_id, mimeType="text/markdown")
 
