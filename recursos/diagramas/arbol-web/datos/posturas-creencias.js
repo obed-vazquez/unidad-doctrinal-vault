@@ -2,7 +2,7 @@
 /* Copia ejecutable de posturas-creencias.json para abrir el visor con file://. */
 window.__ARBOL_POSTURAS__ = {
   "version": "1.0.0",
-  "generated_at": "2026-12-20T09:25:08Z",
+  "generated_at": "2026-12-20T13:58:11Z",
   "source_document": "posturas-creencias.md",
   "root_questions": [
     "Q1"
@@ -2676,7 +2676,9 @@ window.__ARBOL_POSTURAS__ = {
       "traditions": [],
       "notes": [],
       "wikilinks": [],
-      "timeline_events": [],
+      "timeline_events": [
+        "nicea"
+      ],
       "question_axes": [
         "Q6"
       ]
@@ -3849,7 +3851,9 @@ window.__ARBOL_POSTURAS__ = {
       ],
       "notes": [],
       "wikilinks": [],
-      "timeline_events": [],
+      "timeline_events": [
+        "concilio-vaticano-i"
+      ],
       "question_axes": []
     },
     "P69": {
@@ -3962,7 +3966,9 @@ window.__ARBOL_POSTURAS__ = {
       ],
       "notes": [],
       "wikilinks": [],
-      "timeline_events": [],
+      "timeline_events": [
+        "trento"
+      ],
       "question_axes": []
     },
     "P70": {
@@ -4136,7 +4142,9 @@ window.__ARBOL_POSTURAS__ = {
       "traditions": [],
       "notes": [],
       "wikilinks": [],
-      "timeline_events": [],
+      "timeline_events": [
+        "concilio-de-efeso"
+      ],
       "question_axes": []
     },
     "P78": {
@@ -4518,7 +4526,9 @@ window.__ARBOL_POSTURAS__ = {
       ],
       "notes": [],
       "wikilinks": [],
-      "timeline_events": [],
+      "timeline_events": [
+        "dort"
+      ],
       "question_axes": []
     },
     "P94": {
@@ -4643,7 +4653,9 @@ window.__ARBOL_POSTURAS__ = {
       ],
       "notes": [],
       "wikilinks": [],
-      "timeline_events": [],
+      "timeline_events": [
+        "remonstrantes"
+      ],
       "question_axes": []
     },
     "P95": {
@@ -4696,7 +4708,9 @@ window.__ARBOL_POSTURAS__ = {
       ],
       "notes": [],
       "wikilinks": [],
-      "timeline_events": [],
+      "timeline_events": [
+        "dort"
+      ],
       "question_axes": []
     },
     "P96": {
@@ -4797,7 +4811,9 @@ window.__ARBOL_POSTURAS__ = {
       ],
       "notes": [],
       "wikilinks": [],
-      "timeline_events": [],
+      "timeline_events": [
+        "remonstrantes"
+      ],
       "question_axes": []
     },
     "P97": {
@@ -5051,7 +5067,9 @@ window.__ARBOL_POSTURAS__ = {
           "vault_path": "apologética/Conclusiónes/Conclusión de la Pérdida de la Salvación.md"
         }
       ],
-      "timeline_events": [],
+      "timeline_events": [
+        "dort"
+      ],
       "question_axes": []
     },
     "P102": {
@@ -5718,7 +5736,9 @@ window.__ARBOL_POSTURAS__ = {
       "traditions": [],
       "notes": [],
       "wikilinks": [],
-      "timeline_events": [],
+      "timeline_events": [
+        "nicea"
+      ],
       "question_axes": [
         "Q63"
       ]
@@ -5774,7 +5794,9 @@ window.__ARBOL_POSTURAS__ = {
       "traditions": [],
       "notes": [],
       "wikilinks": [],
-      "timeline_events": [],
+      "timeline_events": [
+        "concilio-de-constantinopla-381"
+      ],
       "question_axes": [
         "Q65"
       ]
@@ -5858,7 +5880,9 @@ window.__ARBOL_POSTURAS__ = {
       ],
       "notes": [],
       "wikilinks": [],
-      "timeline_events": [],
+      "timeline_events": [
+        "concilio-de-efeso"
+      ],
       "question_axes": []
     },
     "P130": {
@@ -5886,7 +5910,9 @@ window.__ARBOL_POSTURAS__ = {
       "traditions": [],
       "notes": [],
       "wikilinks": [],
-      "timeline_events": [],
+      "timeline_events": [
+        "concilio-de-calcedonia"
+      ],
       "question_axes": []
     },
     "P132": {
@@ -5948,7 +5974,9 @@ window.__ARBOL_POSTURAS__ = {
       ],
       "notes": [],
       "wikilinks": [],
-      "timeline_events": [],
+      "timeline_events": [
+        "concilio-de-calcedonia"
+      ],
       "question_axes": [
         "Q69"
       ]
