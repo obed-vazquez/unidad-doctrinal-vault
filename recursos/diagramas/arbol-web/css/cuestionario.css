@@ -1506,7 +1506,9 @@ button.quiz-trad-enlace:hover { text-decoration: underline; }
    el foco al campo. */
 .quiz-nombre-capa {
   position: fixed;
-  inset: var(--barra-alto, 56px) 0 0 0;
+  /* Empieza debajo de la barra flotante (margen superior + alto + separación)
+     para no tapar ninguna de sus herramientas. */
+  inset: calc(14px + var(--barra-alto, 56px) + 8px) 0 0 0;
   z-index: 60;
   display: flex;
   align-items: center;
@@ -1515,6 +1517,18 @@ button.quiz-trad-enlace:hover { text-decoration: underline; }
   -webkit-backdrop-filter: blur(8px) saturate(120%);
   backdrop-filter: blur(8px) saturate(120%);
   animation: quiz-nombre-aparecer 220ms ease both;
+}
+
+@media (max-width: 860px) {
+  .quiz-nombre-capa {
+    top: calc(max(8px, env(safe-area-inset-top)) + var(--barra-alto, 56px) + 8px);
+  }
+}
+
+/* Los menús que se despliegan desde la barra (navegación del Vault, Recorrido,
+   Exportar) deben verse por encima de la capa del nombre. */
+body:has(.quiz-nombre-capa) #barra {
+  z-index: 61;
 }
 
 :root[data-tema="claro"] .quiz-nombre-capa {

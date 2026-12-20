@@ -113,7 +113,8 @@ body.en-cuestionario .btn-volver {
   z-index: 20;
 }
 
-.barra-marca { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+/* Centrado para que el título quede a la altura del botón de navegación del Vault. */
+.barra-marca { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .barra-titulo { font-size: 14px; font-weight: 650; letter-spacing: 0.2px; white-space: nowrap; }
 .barra-contador { font-size: 11.5px; color: var(--texto-tenue); white-space: nowrap; }
 
@@ -717,4 +718,100 @@ body.en-cuestionario .btn-volver {
   .girador { animation-duration: 2.4s; }
   #tooltip { transition: none; }
   #bienvenida figure { transition: none; opacity: 0; }
+}
+
+/* ------------------------------------- barra con el estilo del Scripture Timeline */
+/* Solo el color y la forma de los controles superiores siguen al timeline: vidrio
+   cálido, forma de píldora y acento dorado (colores de su tokens.css). Las
+   variables se redefinen dentro de #barra, así que el resto del árbol no cambia. */
+
+#barra {
+  --tl-glass: rgba(22, 25, 31, 0.74);
+  --tl-glass-solid: #181b21;
+  --tl-glass-line: rgba(236, 229, 216, 0.11);
+  --tl-glass-hover: rgba(236, 229, 216, 0.08);
+  --tl-ink: #ece5d8;
+  --tl-ink-2: #b9b09f;
+  --tl-ink-3: #857d6f;
+  --tl-accent: #d4ae5c;
+  --tl-mark: rgba(212, 174, 92, 0.16);
+
+  --texto: var(--tl-ink);
+  --texto-medio: var(--tl-ink-2);
+  --texto-tenue: var(--tl-ink-3);
+  --borde: var(--tl-glass-line);
+  --superficie-alta: transparent;
+  --superficie-solida: var(--tl-glass-solid);
+  --acento: var(--tl-accent);
+  --acento-suave: var(--tl-mark);
+
+  padding: 5px 6px 5px 5px;
+  border-radius: 999px;
+  background: var(--tl-glass);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  backdrop-filter: blur(16px) saturate(1.25);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+}
+
+:root[data-tema="claro"] #barra {
+  --tl-glass: rgba(250, 246, 238, 0.82);
+  --tl-glass-solid: #f9f5ed;
+  --tl-glass-line: rgba(34, 29, 22, 0.11);
+  --tl-glass-hover: rgba(34, 29, 22, 0.06);
+  --tl-ink: #221d16;
+  --tl-ink-2: #554c3f;
+  --tl-ink-3: #8b8172;
+  --tl-accent: #9a6a1a;
+  --tl-mark: rgba(154, 106, 26, 0.13);
+}
+
+#barra .barra-titulo { color: var(--tl-ink); }
+
+#barra .boton {
+  height: 34px;
+  padding: 0 11px;
+  border-color: transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tl-ink-2);
+  font-size: 13px;
+}
+#barra .boton.icono-solo,
+#barra .boton.peligro { width: 34px; height: 34px; padding: 0; }
+#barra #btn-idioma.icono-solo { width: auto; padding: 0 10px; }
+#barra .boton:hover { background: var(--tl-glass-hover); border-color: transparent; color: var(--tl-ink); }
+#barra .boton.activo,
+#barra .menu-desplegable.abierto > .boton { background: var(--tl-mark); border-color: transparent; color: var(--tl-accent); }
+#barra .boton.peligro:hover { background: rgba(240, 97, 109, 0.14); border-color: transparent; color: var(--peligro); }
+/* Los resaltados conservan su color propio para que se distingan. */
+#barra .boton.resalte { background: var(--resalte-suave); color: var(--resalte); }
+#barra .barra-separador { background: var(--tl-glass-line); }
+
+#barra .recorrido-segmentos { border-color: var(--tl-glass-line); background: transparent; box-shadow: none; }
+#barra .recorrido-chip { color: var(--tl-ink-2); }
+#barra .recorrido-chip:hover { color: var(--tl-ink); background: var(--tl-glass-hover); }
+#barra .recorrido-chip.activo { color: var(--tl-accent); background: var(--tl-mark); box-shadow: none; }
+
+#barra .menu-lista,
+#barra .vol-musica { border-color: var(--tl-glass-line); background: var(--tl-glass-solid); }
+#barra .menu-lista { border-radius: 14px; }
+#barra .menu-lista button { border-radius: 999px; }
+#barra .menu-lista button:hover { background: var(--tl-glass-hover); color: var(--tl-ink); }
+
+/* Navegación del Vault con los mismos colores y forma. */
+#barra nav-vault {
+  --nv-fondo: transparent;
+  --nv-fondo-menu: var(--tl-glass-solid);
+  --nv-fondo-hover: var(--tl-glass-hover);
+  --nv-borde: var(--tl-glass-line);
+  --nv-texto: var(--tl-ink-2);
+  --nv-tenue: var(--tl-ink-3);
+  --nv-acento: var(--tl-accent);
+  --nv-acento-suave: var(--tl-mark);
+  --nv-radio: 999px;
+}
+
+@media (max-width: 860px) {
+  /* En celular la barra son dos renglones: la píldora completa se vería rara. */
+  #barra { border-radius: 22px; padding: 8px; }
 }

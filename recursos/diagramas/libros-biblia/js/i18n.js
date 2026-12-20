@@ -5,7 +5,6 @@
     es: {
       tituloPagina: "Libros de la Biblia",
       subtitulo: "Cómo cada tradición cuenta, nombra, agrupa y numera los libros",
-      volver: "Inicio", volverTitulo: "Volver a la página principal",
       descargarSvg: "SVG", descargarPng: "PNG",
       descargarSvgTitulo: "Descargar la gráfica como SVG", descargarPngTitulo: "Descargar la gráfica como PNG",
       columnas: "Columnas", columnasTitulo: "Elegir qué columnas se ven",
@@ -67,7 +66,6 @@
     en: {
       tituloPagina: "Books of the Bible",
       subtitulo: "How each tradition counts, names, groups and numbers the books",
-      volver: "Home", volverTitulo: "Back to the main page",
       descargarSvg: "SVG", descargarPng: "PNG",
       descargarSvgTitulo: "Download the chart as SVG", descargarPngTitulo: "Download the chart as PNG",
       columnas: "Columns", columnasTitulo: "Choose which columns are shown",
