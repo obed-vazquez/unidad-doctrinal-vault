@@ -113,33 +113,3 @@
          3) Mc 13:32 — "ni el Hijo" desconoce la hora (argumento arriano) — aplica a la naturaleza humana del Hijo en estado kenótico, no a su naturaleza divina; la doctrina de las dos naturalezas de Calcedonia (451) permite que lo que ignora la naturaleza humana no lo ignore la naturaleza divina del mismo sujeto.  
          4) Jn 14:28 — "el Padre mayor es que yo" (argumento arriano y subordinacionista) — mayor en posición económica durante la encarnación, no mayor en esencia eterna; Fil 2:6 afirma expresamente igualdad esencial previa al *kénosis*.  
          5) Lógica en contra: "el Trinitarismo es lógicamente contradictorio: 1+1+1=3, no 1" — el Trinitarismo nunca suma personas como si fueran unidades equivalentes de un mismo nivel de análisis. La unidad es de *esencia* (*ousía*); la pluralidad es de *subsistencias personales* (*hypostaseis*). Es una distinción de categoría, no una contradicción: el mismo ser puede ser uno en un sentido y tres en otro sentido diferente. La paradoja es aparente, no real.
-
-   
-
-## La Naturaleza de Dios — Posiciones sobre la Trinidad
-
-1. # Hay más de un Dios: Padre, Hijo y Espíritu Santo son seres divinos distintos e independientes.
-
-   1. No existe unidad de esencia entre ellos — son tres dioses separados
-
-2. # Hay un solo Dios, 
-
-   1. Y el Hijo comparte plenamente su esencia divina siendo un solo sujeto que se manifiesta en tres **modos** sucesivos.  
-      1. Se manifestó como Padre en el AT, como Hijo en la encarnación y como Espíritu desde Pentecostés. Las "tres personas" son máscaras o modos del mismo sujeto único.  
-         1) Modalismo / Sabelianismo  
-   2. Y el Hijo no comparte su esencia divina plena.  
-      1. El Hijo no era divino por naturaleza: fue un hombre exaltado o "adoptado" como Hijo de Dios en un momento histórico  
-         1) Unitarismo  
-      2. El Hijo es el ser más excelso creado por el Padre, anterior a toda la creación, pero no es Dios en sentido propio  
-         1) Arrianismo  
-      3. Dios es estrictamente una sola persona (el Padre); el Hijo es divino en sentido funcional o derivado pero no comparte la esencia del Padre; el Espíritu Santo no es una persona sino el poder de Dios  
-      4. El Hijo es genuinamente divino pero eternamente inferior al Padre en esencia u ontología, no solo en función económica dentro de la historia de la salvación  
-   3. En tres personas distintas, coiguales, coeternas y consustanciales: Padre, Hijo y Espíritu Santo. Cada persona es plenamente Dios; no hay tres dioses sino uno.  
-      1. Trinitarismo  
-   4. (Monas) en tres subsistencias personales reales (*hypostaseis*) de la misma esencia (homoousios). Las personas se distinguen por sus relaciones de origen: el Padre no es engendrado, el Hijo es eternamente engendrado por el Padre,   
-      1. El Espíritu procede eternamente del Padre   
-      2. El Espíritu procede eternamente del Hijo, según Occidente
-
-   
-
-   

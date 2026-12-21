@@ -620,19 +620,33 @@
       + '</div>';
   }
 
+  /* La tarjeta abre el panel «Análisis profundo» con esta pregunta (RF-17 y
+     RF-18 de specs/analisis-profundo/analisis-profundo.md). */
   function pintarAnalisis(pregunta) {
     var enlaces = (pregunta && pregunta.wikilinks) || [];
+    var A = Arbol.Analisis;
+    var docs = A ? A.clasificar(enlaces) : { analisis: enlaces, recursos: [] };
     var html = '<section class="quiz-tarjeta quiz-analisis">'
       + '<h3>' + escapar(t('quizAnalisis')) + '</h3>';
-    if (!enlaces.length) {
-      html += '<p class="quiz-vacio">' + escapar(t('quizAnalisisVacio')) + '</p></section>';
-      return html;
+    if (!docs.analisis.length) {
+      html += '<p class="quiz-vacio">' + escapar(t('quizAnalisisVacio')) + '</p>';
+      if (A) {
+        html += '<a class="quiz-enlace quiz-aportar" href="' + escapar(A.URL_APORTAR)
+          + '" target="_blank" rel="noopener noreferrer">' + escapar(t('apAportarAnalisis')) + ' ↗</a>';
+      }
+    } else {
+      html += '<ul class="quiz-analisis-docs">' + docs.analisis.map(function (enlace) {
+        var conDiagrama = A && A.argdownDe(enlace);
+        return '<li>' + escapar(enlace.label || String(enlace.vault_path || '').split('/').pop().replace(/\.md$/i, ''))
+          + (conDiagrama ? ' <span class="quiz-analisis-insignia">' + escapar(t('apFormaDiagrama')) + '</span>' : '')
+          + '</li>';
+      }).join('') + '</ul>';
     }
-    html += '<div class="quiz-docs">';
-    enlaces.forEach(function (enlace) {
-      html += tarjetaMarkdown(enlace, t('quizAnalisisAbrir'));
-    });
-    html += '</div></section>';
+    if (pregunta && (docs.analisis.length || docs.recursos.length)) {
+      html += '<button type="button" class="quiz-btn primario" data-accion="abrir-analisis" data-pregunta="'
+        + escapar(pregunta.id) + '">' + escapar(t('quizAnalisisPanel')) + '</button>';
+    }
+    html += '</section>';
     return html;
   }
 
@@ -1093,6 +1107,7 @@
     if (deps && deps.pintarDefiniciones) deps.pintarDefiniciones(raiz);
     hidratarMarkdown();
     raiz.dataset.pregunta = nodo.pregunta.id;
+    if (deps && deps.alMostrarPregunta) deps.alMostrarPregunta(nodo.pregunta.id);
   }
 
   function pintarEscena(estado) {
@@ -1750,6 +1765,10 @@
       mostrarCapaNombre();
       return;
     }
+    if (accion === 'abrir-analisis') {
+      if (deps.abrirAnalisis) deps.abrirAnalisis(boton.getAttribute('data-pregunta'));
+      return;
+    }
     if (accion === 'copiar-enlace') {
       /* La URL ya lleva el recorrido (`?path=…`): basta copiarla. */
       var url = String(global.location && global.location.href || '');
@@ -1841,6 +1860,8 @@
       nombrePreguntadoEnCarga = false;
       estado.superpuestas = {};
       estado.rutasExploradas = {};
+      estado.rutaExploradaTemporal = null;
+      estado.rutasPreviasTemporal = null;
       estado.posturasExploradasCuestionario = [];
       estado.emitir('respuesta');
     }
@@ -1914,7 +1935,9 @@
       if (!raiz) return;
       var activo = estado.divulgacion === 'cuestionario';
       document.body.classList.toggle('en-cuestionario', activo);
-      document.body.classList.toggle('quiz-panel-creencias', activo && estado.panelAbierto);
+      // El panel de análisis no bloquea las respuestas; el de creencias sí.
+      document.body.classList.toggle('quiz-panel-creencias',
+        activo && estado.panelAbierto && estado.pestana !== 'analisis');
       raiz.hidden = !activo;
       raiz.setAttribute('aria-hidden', activo ? 'false' : 'true');
       if (!activo) {

@@ -15,7 +15,7 @@ Al final, las decisiones que se tomaron sobre los puntos que la definición deja
 | **Resaltado amarillo** | El resaltado que el panel aplica a los nodos de una religión marcada. Temporal: vive mientras el panel esté abierto. |
 | **Camino dorado** | El camino destacado desde la raíz hasta una postura marcada. También temporal. |
 | **Apertura del panel** | Lo que el panel deja abierto mientras está desplegado. No son respuestas del usuario: se suman a las reglas del recorrido solo para dibujar, no se guardan y desaparecen al cerrar el panel. |
-| **Rama fijada** | La rama que queda abierta de forma permanente tras pulsar `Explorar` o `Explorar todas`. Sobrevive al cierre del panel y a los cambios de recorrido. |
+| **Rama fijada** | La rama que queda abierta tras pulsar `Explorar` o `Explorar todas`. Sobrevive al cierre del panel y a los cambios de recorrido. Fuera del cuestionario es **temporal**: dura mientras el nodo explorado siga seleccionado y no se guarda al recargar (decisión D-7). Dentro del cuestionario es permanente. |
 | **Vista previa del cuestionario** | El nodo-pregunta que el cuestionario muestra cuando hay posturas marcadas y el panel está abierto: aquel cuyos ancestros estarían desplegados en las demás vistas. |
 | **Estado base** | El estado de un recorrido con el panel cerrado, sin resaltado, sin camino dorado y sin apertura del panel. Las ramas fijadas sí forman parte del estado base. |
 
@@ -65,6 +65,7 @@ Las religiones no participan: sus controles están deshabilitados y su selecció
 4. El nodo de la postura queda seleccionado y enfocado.
 5. El botón solo aparece junto a posturas de «Selección activa»; nunca junto a religiones ni en el listado general.
 6. Funciona en todos los recorridos, incluido el cuestionario, y la rama queda fijada aunque el usuario no hubiera respondido esas preguntas.
+7. Fuera del cuestionario, la rama va ligada a la selección (D-7): al deseleccionar el nodo explorado o seleccionar otro, la rama se suelta. El cuestionario vuelve entonces a la última pregunta de las respuestas propias del usuario, que no se tocan. Tampoco se guarda al recargar. Los nodos que `Explorar` dejó expandidos en `indagatorio` y `exploracion` siguen expandidos.
 
 ### Pulsar `Explorar todas`
 
@@ -289,6 +290,24 @@ Los caminos de las dos religiones comparten sus **cuatro** primeras respuestas y
 | 13.3 | Abrir el panel. | Las opciones no aceptan clic. La vista previa coincide con la rama ya fijada, así que el recorrido mostrado no cambia. |
 | 13.4 | Cerrar el panel. | La vista previa desaparece, pero la rama fijada permanece: la pregunta en foco sigue siendo la posterior a esa rama. Un `Explorar` previo forma parte del estado base del cuestionario. **(auto)** |
 | 13.5 | Pulsar «Reiniciar» en el cuestionario. | Las respuestas del usuario se borran. Las ramas fijadas se conservan; véase la decisión D-5. |
+| 13.6 | Volver a `indagatorio` y deseleccionar el nodo de la **Postura A** (clic en un espacio vacío). Cambiar a `cuestionario`. | La rama se soltó (D-7): la pregunta en foco vuelve a la última de las respuestas propias del usuario. |
+
+---
+
+## Caso 13 bis: la rama de `Explorar` fuera del cuestionario es temporal
+
+Reproduce el reporte del dueño del 2026-12-20.
+
+| Paso | Acción | Estado esperado |
+|---|---|---|
+| 13b.1 | En `cuestionario`, contestar la primera pregunta. | Una respuesta propia; la pregunta en foco es la siguiente. |
+| 13b.2 | Cambiar a `exploracion`, abrir el panel, buscar «monergismo», marcarla y pulsar `Explorar`. | Monergismo seleccionado, con su rama fijada. |
+| 13b.3 | Cambiar a `cuestionario` sin deseleccionar. | El cuestionario toma la rama como contestada. |
+| 13b.4 | Volver a `exploracion` y hacer clic en un espacio vacío. | Nodo deseleccionado; la rama se suelta y Creencias no se queda con las posturas que puso esa rama. |
+| 13b.5 | Cambiar a `cuestionario`. | La pregunta en foco vuelve a la siguiente de la respuesta del paso 13b.1, que se conserva. |
+| 13b.6 | Repetir 13b.2 y recargar la página sin deseleccionar. | Tras recargar no queda ninguna rama guardada; la respuesta propia sigue. |
+| 13b.7 | En `cuestionario`, pulsar `Explorar` sobre Monergismo y deseleccionar. | Sin cambio respecto al comportamiento previo: la rama se queda y se guarda. |
+| 13b.8 | Hacer doble clic en una postura. | Solo abre el detalle: no marca tradiciones ni posturas en Creencias ni ilumina caminos. Un clic sencillo sí las marca, y un clic en vacío las quita si el usuario no cambió la selección a mano en el panel. |
 
 ---
 
@@ -356,6 +375,7 @@ Los caminos de las dos religiones comparten sus **cuatro** primeras respuestas y
 - **D-4. La vista previa del cuestionario es intencional.** El cuestionario no cambia de formato: muestra el nodo-pregunta cuyos ancestros estarían desplegados en las demás vistas. Casos 5.4, 6.2 y 13.
 - **D-5. «Reiniciar» no borra las ramas fijadas.** Borra las respuestas del usuario; lo fijado con `Explorar` es una decisión de navegación aparte. Caso 13.5.
 - **D-6. La ficha muestra la respuesta escueta** —«Sí» o «No»— y no la etiqueta larga con su matiz. Es suficiente para identificar la rama.
+- **D-7. Fuera del cuestionario, la rama de `Explorar` es temporal y va ligada a la selección** (decisión del dueño, 2026-12-20). Mientras el nodo explorado siga seleccionado, el cuestionario la toma como contestada. Al deseleccionarlo, o al seleccionar otro, se suelta, igual que el árbol, y el cuestionario vuelve a la última pregunta de las respuestas propias del usuario, que nunca se tocan. No se guarda al recargar. Si había una rama de un `Explorar` hecho en el cuestionario, se restaura. `Explorar` dentro del cuestionario no cambia: su rama sigue siendo permanente. En `limpio`, que se dibuja por respuestas, la rama deja de verse al soltarse. Casos 13.6 y 13 bis.
 
 ---
 

@@ -53,8 +53,9 @@
          
 
          4. [2Tes 1.1](https://www.bible.com/bible/149/2TH.1.1.RVR1960) & [3.6](https://bible.com/bible/149/2th.3.6.RVR1960% 9) “*Pablo, Silvano y Timoteo ... os ordenamos, hermanos...* ”.  Los líderes tienen la capacidad de ordenar a las iglesias.  
-            1. **R:** Si esto fuese así, no sería el caso de análisis ya que sería una [orden interdependiente](https://docs.google.com/document/d/1a_5YeeXnllrwN_OGhnDD_Be8DikwyInN7b-yv7n314I/edit). De cualquier manera, Pablo y el resto de los hermanos están ordenando algo que para ojos de todos está ordenado por Dios; este tipo de casos sale también del patrón del análisis.  
-         5. Heb 13.17 (RV-SBT) *“Obedeced a los que os dirigen y sujetaos a ellos…”*;
+            1. **R:** Si esto fuese así, no sería el caso de análisis, ya que sería una [orden interdependiente](https://docs.google.com/document/d/1a_5YeeXnllrwN_OGhnDD_Be8DikwyInN7b-yv7n314I/edit). De cualquier manera, Pablo y el resto de los hermanos están ordenando algo que, a los ojos de todos, está ordenado por Dios; este tipo de casos sale también del patrón del análisis.  
+         5. Heb 13.17 (RV-SBT) *“Obedeced a los que os dirigen y sujetaos a ellos…”*;  
+         6. Carreon: dijo sométase a sus pastores pero no sometas a su iglesia.
 
       2. ### Ideas y Metáforas
 
@@ -62,8 +63,7 @@
             1. R:   
          2. La Biblia nunca menciona que el gobierno presbítero sea incorrecto.  
          3. La Trinidad pinta un cuadro de esto donde el Padre tiene la función de dar la visión, El Hijo, y el ES. Qué se presenta en el gobierno donde Cristo da la visión.  
-         4. Carreon: dijo sométase a sus pastores pero no sometas a su iglesia.   
-         5. Jesucristo puso el ejemplo
+         4. Jesucristo puso el ejemplo.
 
    2. ## En Contra
 
@@ -81,7 +81,7 @@
          3. ¿Con este sistema se dificulta refutar o cuestionar la creencia o interpretación de una “jerarquía superior”?  
          4. Dios me habla por necesidades y en otro sistema siento que por medio del profeta  
          5. Todas las denominaciones han empezado con 1 persona   
-         6. El Espíritu vino a todos no a un solo hombre  
+         6. El Espíritu vino a todos, no a un solo hombre.  
          7. Se vuelve difícil mover a la raíz de la jerarquía y se tiende a que una sola persona retenga el poder dentro de la iglesia.  
          8. Cuando Jesucristo vino, él no tocó la bolsa (el dinero).  
          9. La congregación se desentiende más al no ser necesaria su involucración en decisiones que les afectan directamente.  
@@ -96,7 +96,7 @@
 
       1. ### Versiculos
 
-         1. [Mt 18.19-20](http://bible.com/bible/149/mat.18.19-20) "si dos de vosotros se pusieren de acuerdo ... les será hecho" La iglesia (no solo los pastores) deben confirmar la confesión del individuo  
+         1. [Mt 18.19-20 (1602P)](https://ebible.org/spav1602p/MAT18.htm#:~:text=si%20dos%20de%20vosotros%20convinieren%20sobre%20la%20tierra%2C%20tocante%20a%20cualquiera%20cosa%20que%20pidieren%2C%20les%20sera%20hecho) *"...si dos de vosotros convinieren... les será hecho..."* La iglesia (no solo los pastores) deben confirmar la confesión del individuo  
          2. Las ofensas deberían de ser llevadas a “la iglesia”. [Mat 18:17](http://bible.com/bible/149/mat.18.17)  “Si no los oyere a ellos, dilo a la iglesia”  
             1. R: Solo en caso que afecte a la iglesia [Pro 25.8-10](https://bible.com/bible/149/pro.25.8-10.RVR1960% 9)  
          3. La iglesia eligió a Matías por “suertes” (votación) al oficio de apóstol. [Hch 1.23](http://bible.com/bible/149/act.1.23) “Señalaron a 2”. [Hch 1:26](http://bible.com/bible/149/act.1.26)  “Y les echaron suertes”.   
@@ -111,9 +111,9 @@
          10. [1Co 16.1-2](https://bible.com/bible/149/1co.16.1-2.RVR1960% 9)  
          11. *Hch 6:2-3 “Entonces los doce convocaron a la multitud de los discípulos, y dijeron: No es justo que nosotros dejemos la palabra de Dios para servir a las mesas.Buscad, pues, hermanos, siete varones de entre vosotros de buen testimonio, llenos del Espíritu Santo y de sabiduría, a quienes pongamos en esta obra.”;*  
          12. El Nuevo Testamento muestra un claro patrón en cuanto a: quién tomaba las decisiones en la congregación:  
-             1. [Ro 14.1](https://bible.com/bible/149/rom.14.1.RVR1960% 9) *“Recibid al débil en la fe ...”*; Desde el versículo [Ro 12.1](https://www.bible.com/bible/149/rom.12.1.RVR1960) Pablo está haciendo esta rogativa para que, como aclara el versículo [Ro 14.1](https://bible.com/bible/149/rom.14.1.RVR1960% 9), las iglesias acepten en comunión a personas con estos criterios, lo cual indica que “[*Correspondía a las iglesias apostólicas admitir miembros en su comunión*](https://archive.org/details/churchmanualdesi00pend/page/104/mode/2up)”, pues puede deducirse que claramente la rogativa no va dirigida a los obispos.  
+             1. [Ro 14.1](https://bible.com/bible/149/rom.14.1.RVR1960% 9) *“Recibid al débil en la fe ...”*; desde el versículo [Ro 12.1](https://www.bible.com/bible/149/rom.12.1.RVR1960) Pablo está haciendo esta rogativa para que, como aclara el versículo [Ro 14.1](https://bible.com/bible/149/rom.14.1.RVR1960% 9), las iglesias acepten en comunión a personas con estos criterios, lo cual indica que “[*correspondía a las iglesias apostólicas admitir miembros en su comunión*](https://archive.org/details/churchmanualdesi00pend/page/104/mode/2up)”, pues puede deducirse que claramente la rogativa no va dirigida a los obispos.  
              2. 1 Co 5:1-2 (RV-SBT) *“...vosotros estáis envanecidos, y no os habéis más bien lamentado ... ”*; Pablo reprende a la iglesia, no a los pastores o líderes.  
-             3. En [1Co 5.1-5](https://bible.com/bible/149/1co.5.1-5.RVR1960) “*... reunidos vosotros y mi espíritu, ... el tal sea entregado a Satanás...* ”. En este pasaje, Pablo eleva a los hermanos congregados a la categoría de (al menos parcialmente) responsables de ejecutar dicha acción, lo cual implica de cierta manera que él mismo no podría haberlo hecho. Siguiendo claramente el patrón establecido en el resto del Nuevo Testamento, se puede inferir que Pablo estaba simplemente otorgando su aprobación y recomendación (siendo que esta no es imprescindible en otros sucesos), y que la autoridad para dicha acción estaba investida en la iglesia.Por otro lado, Pablo no quita la autoridad de la iglesia sino que les da una guía de cómo proceder, dejando en ellos de nuevo la responsabilidad.  
+             3. En [1Co 5.1-5](https://bible.com/bible/149/1co.5.1-5.RVR1960) “*... reunidos vosotros y mi espíritu, ... el tal sea entregado a Satanás...* ”. En este pasaje, Pablo eleva a los hermanos congregados a la categoría de (al menos parcialmente) responsables de ejecutar dicha acción, lo cual implica de cierta manera que él mismo no podría haberlo hecho. Siguiendo claramente el patrón establecido en el resto del Nuevo Testamento, se puede inferir que Pablo estaba simplemente otorgando su aprobación y recomendación (siendo que esta no es imprescindible en otros sucesos), y que la autoridad para dicha acción estaba investida en la iglesia.Por otro lado, Pablo no quita la autoridad de la iglesia, sino que les da una guía de cómo proceder, dejando en ellos de nuevo la responsabilidad.  
              4. El libro de los Hechos registra que la iglesia en Jerusalén “envió a Bernabé para que fuese hasta Antioquía” [Hch 2.22](https://bible.com/bible/149/act.2.22.RVR1960% 9) y que, tras el éxito de su labor —“muchas personas fueron añadidas”— [Hch 2.41](https://bible.com/bible/149/act.2.41.RVR1960% 9) la iglesia en Antioquía a su vez “envió a Saulo y a Bernabé”, quienes emprendieron un viaje extenso, realizaron su labor ministerial y regresaron para rendir cuentas sobre lo que Dios había hecho por medio de ellos ([Hechos 11:22](https://bible.com/bible/149/act.11.22.RVR1960% 9); [13:1-3](https://bible.com/bible/149/act.13.1-3.RVR1960% 9); [14:26-27](https://bible.com/bible/149/act.14.26-27.RVR1960% 9)). Esto subraya que estos ministros trataron con notable deferencia a la comunidad que los había enviado. Tomando los hechos en conjunto —el envío formal, el retorno con un informe y el trato deferente— se infiere razonablemente que los enviados reconocían la legitimidad y la autoridad de la asamblea que los comisionó; el respeto manifestado no aparece aquí como mera cortesía personal, sino como parte de una práctica que conecta la comisión con la rendición de cuentas y la autoridad comunitaria.  
              5. Los apóstoles, lejos de ejercer señorío sobre las iglesias, no controlaban sus obras de caridad. Esto se ve en [Hch 11:29-30](https://bible.com/bible/149/act.11.29-30.RVR1960% 9) “*... los discípulos, cada uno conforme a lo que tenía, determinaron enviar socorro ...*”, [1 Corintios 16:1-2](https://bible.com/bible/149/1co.16.1-2.RVR1960% 9) “*... cada uno de vosotros ponga aparte algo ..*.”, y [2 Corintios 9:7](https://bible.com/bible/149/2co.9.7.RVR1960% 9) “*... Cada uno dé como propuso en su corazón ...*”.  
              6. Las iglesias seleccionaron mensajeros para transmitir sus donaciones. (Véase [1 Cor. 16:3](https://bible.com/bible/149/1co.16.3.RVR1960% 9) *“... quienes hubiereis designado por carta, a estos enviaré ...”*; [2 Cor. 8:18,19](https://bible.com/bible/149/2co.8.18,19.RVR1960% 9) “*... fue designado por las iglesias ...*”; [Fil. 2:25](https://bible.com/bible/149/php.2.25.RVR1960% 9); [4:18](https://bible.com/bible/149/php.4.18.RVR1960% 9) “*... vuestro mensajero ... lo que enviasteis ...*”. )  

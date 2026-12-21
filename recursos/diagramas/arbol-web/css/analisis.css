@@ -1,0 +1,448 @@
+/* Análisis profundo: panel de estudio (Markdown, Argdown y diagrama).
+   specs/analisis-profundo/analisis-profundo.md · diseno.md §5 */
+
+/* Modo ampliado para leer: deja una franja del árbol visible y usable. */
+#panel.ampliado { width: min(75vw, calc(100vw - 120px)); }
+
+/* El panel de análisis no se desplaza entero: la cabecera, el título y el
+   selector de forma quedan fijos y solo se desplaza el contenido de la forma
+   (Markdown, Argdown o diagrama). Si lo fijo no cabe (pantallas muy bajas),
+   se desplaza `.ap` completo. */
+#cuerpo-analisis.activa { display: flex; flex-direction: column; overflow: hidden; }
+#cuerpo-analisis { padding-top: 0; }
+
+.ap { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; gap: 10px; }
+.ap > * { flex-shrink: 0; }
+.ap > .ap-contenido { flex: 1 1 auto; min-height: 180px; overflow: auto; }
+.ap > .ap-contenido.md-cuerpo { max-height: none; }
+
+.ap-cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  background: var(--superficie-solida);
+  border-bottom: 1px solid var(--borde-suave);
+}
+.ap-rotulo {
+  flex: 1;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-tenue);
+  text-align: center;
+}
+.ap-ampliar { min-width: 30px; font-size: 14px; line-height: 1; }
+
+.ap-titulo {
+  margin: 4px 0 0;
+  font-family: var(--md-fuente-titulo);
+  font-size: 1.3rem;
+  line-height: 1.3;
+  color: var(--texto);
+}
+
+/* Selector de forma: control segmentado. */
+.ap-formas {
+  display: inline-flex;
+  align-self: flex-start;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-chico);
+  overflow: hidden;
+}
+.ap-forma {
+  padding: 6px 14px;
+  border: 0;
+  border-right: 1px solid var(--borde);
+  background: var(--superficie-alta);
+  color: var(--texto-medio);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background var(--transicion), color var(--transicion);
+}
+.ap-forma:last-child { border-right: 0; }
+.ap-forma:hover:not(:disabled) { color: var(--acento); }
+.ap-forma.activa { background: var(--acento-suave); color: var(--acento); font-weight: 600; }
+.ap-forma:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Fichas de documento cuando hay varios análisis. */
+.ap-docs { display: flex; flex-wrap: wrap; gap: 6px; }
+.ap-doc {
+  padding: 4px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texto-medio);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.ap-doc:hover { border-color: var(--acento); color: var(--acento); }
+.ap-doc.activo { background: var(--acento-suave); border-color: var(--acento); color: var(--acento); }
+
+/* Avisos e invitaciones a aportar. */
+.ap-avisos:empty { display: none; }
+.ap-aviso {
+  padding: 10px 12px;
+  border: 1px dashed var(--eje-borde);
+  border-radius: var(--radio-chico);
+  background: var(--dorado-suave);
+  color: var(--texto-medio);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.ap-aviso p { margin: 0 0 6px; }
+.ap-aportar { color: var(--dorado); font-weight: 600; text-decoration: none; }
+.ap-aportar:hover { text-decoration: underline; }
+.ap-nota { margin: 0; color: var(--texto-tenue); font-size: 11.5px; }
+/* Invitación a la disyuntiva padre y regreso a la postura. */
+.ap-invitacion {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--eje-borde);
+  border-left: 3px solid var(--dorado);
+  border-radius: var(--radio-chico);
+  color: var(--texto-medio);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.ap-invitacion p { margin: 0 0 8px; }
+.ap-origen { margin: 0 0 6px; }
+
+.ap-vacio {
+  margin: 10vh auto 0;
+  max-width: 320px;
+  text-align: center;
+  color: var(--texto-tenue);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.ap-vacio-icono { display: block; font-size: 30px; color: var(--eje-texto); margin-bottom: 8px; }
+
+/* Contenido de la forma elegida. */
+.ap-contenido { animation: ap-entra 180ms ease-out; }
+/* El Markdown ocupa todo el ancho del panel y se reacomoda al cambiarlo. */
+.ap-contenido.ap-forma-markdown { max-width: none; }
+
+.ap-contenido.ap-forma-argdown pre {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio-chico);
+  background: var(--fondo-alto);
+  font-family: var(--md-fuente-codigo);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--texto-medio);
+}
+.ap-forma-argdown .hljs-meta { color: var(--texto-tenue); }
+.ap-forma-argdown .hljs-section { color: var(--eje-texto); font-weight: 700; }
+.ap-forma-argdown .hljs-statement-title { color: #7fb3e0; font-weight: 600; }
+.ap-forma-argdown .hljs-argument-title { color: #e0b865; font-weight: 600; }
+.ap-forma-argdown .hljs-tag { color: #b79ae0; }
+.ap-forma-argdown .hljs-support,
+.ap-forma-argdown .hljs-entails { color: #4fae7e; font-weight: 700; }
+.ap-forma-argdown .hljs-attack,
+.ap-forma-argdown .hljs-undercut { color: #d9667a; font-weight: 700; }
+.ap-forma-argdown .hljs-contradiction,
+.ap-forma-argdown .hljs-contrary { color: #d9a23c; font-weight: 700; }
+.ap-forma-argdown .hljs-string { color: var(--texto); }
+.ap-forma-argdown .hljs-link { color: var(--texto-tenue); }
+:root[data-tema="claro"] .ap-forma-argdown .hljs-statement-title { color: #1f5f99; }
+:root[data-tema="claro"] .ap-forma-argdown .hljs-argument-title { color: #8a6412; }
+:root[data-tema="claro"] .ap-forma-argdown .hljs-tag { color: #6b47a8; }
+
+/* Vista HTML de Argdown (RF-31): el fragmento del exportador oficial, sin la
+   hoja argdown.css. Hereda la tipografía y los títulos de .md-cuerpo (la misma
+   prosa que la vista Markdown) y todo lo propio vive bajo .ap-ad. */
+.ap-contenido.ap-forma-argdown { display: flex; flex-direction: column; gap: 8px; }
+.ap-ad-barra { display: flex; justify-content: flex-end; flex-shrink: 0; }
+.ap-ad-barra:empty { display: none; }
+.ap-ad-codigo-boton {
+  padding: 3px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texto-tenue);
+  font: 600 11.5px var(--pila-fuente);
+  cursor: pointer;
+  transition: color var(--transicion), border-color var(--transicion), background var(--transicion);
+}
+.ap-ad-codigo-boton:hover { color: var(--texto); border-color: var(--acento); }
+.ap-ad-codigo-boton[aria-pressed="true"] { color: var(--acento); border-color: var(--acento); background: var(--acento-suave); }
+.ap-ad-codigo-boton:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+.ap-ad.md-cuerpo { max-height: none; overflow: visible; padding: 4px 2px 12px; }
+.ap-ad {
+  /* Colores de la paleta del diagrama (argdown.config.json). */
+  --ad-apoyo: #2b8ad6;
+  --ad-ataque: #e2672a;
+  --ad-socava: #b25fae;
+  --ad-contrario: #c9a227;
+  --ad-postura-a: #ecc977;
+  --ad-postura-b: #a3dccf;
+  --ad-postura-c: #e9b4cf;
+  --ad-postura-d: #c6cbec;
+  --ad-resolucion: #ddd3c4;
+  --ad-replica: #e2d5ee;
+  --ad-favor: #bcd9f4;
+  --ad-contra: #f7cdb2;
+  --ad-versiculo: #dde5ee;
+  --ad-idea: #f1e7c8;
+}
+.ap-ad .heading { scroll-margin-top: 12px; }
+.ap-ad .heading .statement-content { font: inherit; color: inherit; }
+
+/* Enunciados y argumentos: tarjetas como las del visor, con el color de su
+   etiqueta en el borde izquierdo. */
+.ap-ad .statement.top-level,
+.ap-ad .argument.top-level {
+  --ad-marca: var(--borde);
+  margin: 0 0 10px;
+  padding: 9px 12px 9px 13px;
+  border: 1px solid var(--borde-suave);
+  border-left: 4px solid var(--ad-marca);
+  border-radius: var(--radio-chico);
+  background: var(--fondo-alto);
+  scroll-margin-top: 12px;
+}
+.ap-ad .tag-postura-a { --ad-marca: var(--ad-postura-a); }
+.ap-ad .tag-postura-b { --ad-marca: var(--ad-postura-b); }
+.ap-ad .tag-postura-c { --ad-marca: var(--ad-postura-c); }
+.ap-ad .tag-postura-d { --ad-marca: var(--ad-postura-d); }
+.ap-ad .tag-resolucion { --ad-marca: var(--ad-resolucion); }
+.ap-ad .tag-replica { --ad-marca: var(--ad-replica); }
+.ap-ad .tag-idea { --ad-marca: var(--ad-idea); }
+.ap-ad .tag-versiculo { --ad-marca: var(--ad-versiculo); }
+.ap-ad .tag-favor { --ad-marca: var(--ad-apoyo); }
+.ap-ad .tag-contra { --ad-marca: var(--ad-ataque); }
+
+.ap-ad .definiendum {
+  display: inline;
+  color: var(--texto);
+  font-weight: 650;
+  text-decoration: none;
+}
+.ap-ad a.definiendum:hover { color: var(--acento); }
+.ap-ad .statement-content { color: var(--texto-medio); overflow-wrap: anywhere; }
+.ap-ad .tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--acento-suave);
+  color: var(--texto-tenue);
+  font-size: 0.78em;
+}
+
+/* Relaciones: símbolo de Argdown en una pastilla del color de la relación y
+   el enunciado o argumento enlazado al lado. */
+.ap-ad .relations { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
+.ap-ad .relation { --ad-rel: var(--texto-tenue); display: flex; align-items: baseline; gap: 8px; font-size: 0.9em; }
+.ap-ad .relation.support { --ad-rel: var(--ad-apoyo); }
+.ap-ad .relation.attack { --ad-rel: var(--ad-ataque); }
+.ap-ad .relation.undercut { --ad-rel: var(--ad-socava); }
+.ap-ad .relation.contradiction,
+.ap-ad .relation.contrary { --ad-rel: var(--ad-contrario); }
+.ap-ad .relation-symbol {
+  flex-shrink: 0;
+  min-width: 2.4em;
+  padding: 0 6px;
+  border: 1px solid var(--ad-rel);
+  border-radius: 999px;
+  color: var(--ad-rel);
+  font: 700 0.85em var(--md-fuente-codigo);
+  text-align: center;
+}
+.ap-ad .relation > .statement,
+.ap-ad .relation > .argument { min-width: 0; }
+.ap-ad .reference {
+  color: var(--texto-medio);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--borde);
+}
+.ap-ad .reference:hover { color: var(--acento); border-bottom-color: var(--acento); }
+/* En tema claro, el ocre y los pasteles necesitan más contraste sobre blanco. */
+:root[data-tema="claro"] .ap-ad {
+  --ad-contrario: #9a7a12;
+  --ad-postura-a: #d4a63a;
+  --ad-postura-b: #5fb5a3;
+  --ad-postura-c: #cf7fa6;
+  --ad-postura-d: #8f97d4;
+  --ad-resolucion: #b3a487;
+  --ad-replica: #ad94c9;
+  --ad-versiculo: #9fb0c4;
+  --ad-idea: #c9b26e;
+}
+
+/* Diagrama: zoom y desplazamiento propios, independientes del árbol. */
+.ap-contenido.ap-forma-diagrama {
+  position: relative;
+  flex: 1;
+  min-height: 260px;
+  overflow: hidden;
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio-chico);
+  background: var(--fondo-alto);
+  overflow: hidden;
+}
+.ap-mapa-lienzo {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+  /* Arrastrar mueve el diagrama; no selecciona su texto. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.ap-mapa-lienzo text { -webkit-user-select: none; user-select: none; }
+.ap-mapa-lienzo.arrastrando { cursor: grabbing; }
+.ap-mapa-lienzo svg { width: 100%; height: 100%; display: block; }
+/* Zoom que revela: el título y el texto completo del nodo se cruzan en opacidad. */
+.ap-mapa-lienzo .ap-n-titulo,
+.ap-mapa-lienzo .ap-n-texto { transition: opacity 220ms ease; }
+.ap-mapa-lienzo g.node { cursor: zoom-in; }
+.ap-mapa-lienzo.arrastrando g.node { cursor: grabbing; }
+.ap-mapa-controles {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ap-mapa-controles button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-chico);
+  background: var(--superficie-alta);
+  color: var(--texto-medio);
+  font-size: 15px;
+  cursor: pointer;
+}
+.ap-mapa-controles button:hover { border-color: var(--acento); color: var(--acento); }
+
+/* Recursos alternos, plegables al final. */
+.ap-recursos {
+  margin-top: 8px;
+  border-top: 1px solid var(--borde-suave);
+  padding-top: 8px;
+}
+.ap-recursos > summary {
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-tenue);
+  margin-bottom: 8px;
+}
+
+/* «En la línea del tiempo»: tarjetas de los eventos ligados. */
+.ap-eventos {
+  margin-top: 10px;
+  border-top: 1px solid var(--borde-suave);
+  padding-top: 8px;
+}
+.ap-eventos-titulo {
+  margin: 0 0 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-tenue);
+}
+.ap-evento {
+  display: flex;
+  gap: 10px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border: 1px solid var(--borde-suave);
+  border-left: 3px solid var(--acento);
+  border-radius: var(--radio-chico);
+  background: var(--superficie);
+}
+.ap-evento-anio {
+  flex: 0 0 auto;
+  min-width: 64px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--acento);
+}
+.ap-evento-cuerpo { min-width: 0; }
+.ap-evento-cuerpo h4 { margin: 0 0 4px; font-size: 13px; }
+.ap-evento-cuerpo p { margin: 0 0 6px; font-size: 12.5px; line-height: 1.45; color: var(--texto-tenue); }
+.ap-evento-ir { display: inline-block; text-decoration: none; }
+
+/* Pestaña vertical del borde: el panel contraído con «◀ Árbol». */
+.pestana-analisis {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 17;
+  padding: 14px 7px;
+  border: 1px solid var(--borde);
+  border-right: 0;
+  border-radius: var(--radio-chico) 0 0 var(--radio-chico);
+  background: var(--superficie);
+  color: var(--acento);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  writing-mode: vertical-rl;
+  cursor: pointer;
+  box-shadow: var(--sombra-suave);
+}
+.pestana-analisis:hover { background: var(--acento-suave); }
+.pestana-analisis[hidden] { display: none; }
+
+/* Modo Cuestionario: tarjeta «Análisis de la pregunta». */
+.quiz-analisis-docs { margin: 0 0 10px; padding-left: 18px; font-size: 13px; line-height: 1.6; }
+.quiz-analisis-insignia {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 6px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  font-size: 10.5px;
+  color: var(--texto-tenue);
+}
+.quiz-aportar { display: inline-block; margin: 4px 0 10px; }
+
+@keyframes ap-entra {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-contenido { animation: none; }
+  .ap-forma { transition: none; }
+  .ap-mapa-lienzo .ap-n-titulo,
+  .ap-mapa-lienzo .ap-n-texto { transition: none; }
+}
+
+/* Pantallas angostas: el panel ocupa la pantalla y la pestaña va abajo. */
+@media (max-width: 720px) {
+  #panel.ampliado { width: auto; height: min(92dvh, 900px); }
+  .pestana-analisis {
+    top: auto;
+    bottom: 0;
+    right: 50%;
+    transform: translateX(50%);
+    writing-mode: horizontal-tb;
+    border: 1px solid var(--borde);
+    border-bottom: 0;
+    border-radius: var(--radio-chico) var(--radio-chico) 0 0;
+    padding: 7px 18px;
+  }
+}

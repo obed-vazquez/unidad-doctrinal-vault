@@ -27,14 +27,39 @@
     return !!(global.location && /^https?:$/i.test(global.location.protocol));
   }
 
+  /* Bloque Argdown que el generador agrega al final de los documentos de
+     análisis: el visor lo muestra en sus propias formas (Argdown y diagrama),
+     así que el Markdown no lo repite. */
+  var RE_BLOQUE_ARGDOWN = /(?:\r?\n)?<!-- argdown:inicio[\s\S]*?<!-- argdown:fin -->(?:\r?\n)?/;
+
+  function idiomaActual() {
+    return Arbol.I18n && Arbol.I18n.idioma === 'en' ? 'en' : 'es';
+  }
+
   function prepararMarkdown(crudo) {
-    var texto = String(crudo || '');
+    var texto = String(crudo || '').replace(RE_BLOQUE_ARGDOWN, '\n');
     texto = texto.replace(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]/g,
       function (_, destino, alias) {
         return alias || destino;
       });
     texto = texto.replace(/\\([-*_>#.`[\]()])/g, '$1');
+    // Marcas «{#id}» de la exportación de Drive al final de un encabezado: no se
+    // muestran; quedan como comentario para que `idsDeEncabezados` las ponga como
+    // id del encabezado y los enlaces internos (#id) lleguen ahí.
+    texto = texto.replace(/[ \t]*\{#([^}\s]+)\}[ \t]*$/gm, function (_, id) {
+      return '<!--md-id:' + id.replace(/--/g, '-‐') + '-->';
+    });
     return texto;
+  }
+
+  function idsDeEncabezados(html) {
+    return String(html || '').replace(
+      /<h([1-6])([^>]*)>([\s\S]*?)<!--md-id:([\s\S]*?)-->([\s\S]*?)<\/h\1>/g,
+      function (_, nivel, attrs, antes, id, despues) {
+        var limpio = id.replace(/-‐/g, '--');
+        var conId = /\bid\s*=/i.test(attrs) ? attrs : attrs + ' id="' + escapar(limpio) + '"';
+        return '<h' + nivel + conId + '>' + antes + despues + '</h' + nivel + '>';
+      });
   }
 
   function renderizar(markdown) {
@@ -49,13 +74,14 @@
       } catch (error) { /* caemos al pre */ }
     }
     if (!html) html = '<pre class="md-fallback">' + escapar(limpio) + '</pre>';
-    return externalizarEnlacesHtml(html);
+    return externalizarEnlacesHtml(idsDeEncabezados(html));
   }
 
   function externalizarEnlacesHtml(html) {
     return String(html || '').replace(/<a\b([^>]*)>/gi, function (coincidencia, attrs) {
       if (/\btarget\s*=/i.test(attrs)) return coincidencia;
       if (!/\bhref\s*=/i.test(attrs)) return coincidencia;
+      if (/\bhref\s*=\s*["']?#/i.test(attrs)) return coincidencia;   // enlace interno
       var rel = /\brel\s*=/i.test(attrs) ? '' : ' rel="noopener noreferrer"';
       return '<a' + attrs + ' target="_blank"' + rel + '>';
     });
@@ -64,9 +90,39 @@
   function externalizarEnlaces(elemento) {
     if (!elemento || !elemento.querySelectorAll) return;
     Array.prototype.forEach.call(elemento.querySelectorAll('a[href]'), function (enlace) {
+      if ((enlace.getAttribute('href') || '').charAt(0) === '#') {
+        enlace.removeAttribute('target');
+        return;
+      }
       enlace.setAttribute('target', '_blank');
       enlace.setAttribute('rel', 'noopener noreferrer');
     });
+  }
+
+  /* Un enlace interno (#id) dentro de un Markdown pintado lleva al encabezado
+     con ese id en el mismo documento, sin cambiar la dirección de la página. Si
+     el destino no está (anclas de Google Docs como #heading=h.…), no hace nada. */
+  function irAEnlaceInterno(evento) {
+    var enlace = evento.target && evento.target.closest ? evento.target.closest('a[href^="#"]') : null;
+    if (!enlace) return;
+    var documento = enlace.closest('.md-cuerpo');
+    if (!documento) return;
+    evento.preventDefault();
+    var ancla = enlace.getAttribute('href').slice(1);
+    try { ancla = decodeURIComponent(ancla); } catch (error) { /* se queda como está */ }
+    if (!ancla) return;
+    var destino = null;
+    Array.prototype.some.call(documento.querySelectorAll('[id]'), function (el) {
+      if (el.id === ancla) { destino = el; return true; }
+      return false;
+    });
+    if (destino && destino.scrollIntoView) {
+      var reducir = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      destino.scrollIntoView({ block: 'start', behavior: reducir ? 'auto' : 'smooth' });
+    }
+  }
+  if (global.document && global.document.addEventListener) {
+    global.document.addEventListener('click', irAEnlaceInterno);
   }
 
   function escaparCss(valor) {
@@ -106,6 +162,12 @@
   }
 
   function desdeCacheLocal(enlace) {
+    // Con el visor en inglés, la versión traducida del documento si existe.
+    var ingles = global.__ARBOL_NOTAS_EN__;
+    if (idiomaActual() === 'en' && ingles && enlace.vault_path
+      && typeof ingles[enlace.vault_path] === 'string') {
+      return ingles[enlace.vault_path];
+    }
     var bolsa = global.__ARBOL_NOTAS__;
     if (!bolsa || typeof bolsa !== 'object') return null;
     var claves = [
@@ -158,6 +220,17 @@
     return enlace.vault_path || enlace.href || enlace.target || enlace.label || '';
   }
 
+  /* La caché distingue idioma solo para los documentos que tienen versión en inglés. */
+  function claveCache(enlace) {
+    var clave = claveDe(enlace);
+    var ingles = global.__ARBOL_NOTAS_EN__;
+    if (clave && idiomaActual() === 'en' && ingles && enlace.vault_path
+      && typeof ingles[enlace.vault_path] === 'string') {
+      return 'en:' + clave;
+    }
+    return clave;
+  }
+
   function okDesdeTexto(texto, fuente) {
     return {
       estado: 'ok',
@@ -168,7 +241,7 @@
   }
 
   function cargar(enlace) {
-    var clave = claveDe(enlace);
+    var clave = claveCache(enlace);
     if (!clave) {
       return Promise.resolve({ estado: 'vacia', html: '', markdown: '' });
     }

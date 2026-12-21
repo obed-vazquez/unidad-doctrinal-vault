@@ -68,7 +68,7 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
             - ? -> ¿Jesucristo existió antes de su concepción humana? (¿Jesús ya existía antes de nacer?)
               - Sí: Preexistencialismo*
                 - Preexistencialismo* -> ¿Fue Jesucristo la primera y más alta de las criaturas, de rango superior a toda otra, y por medio de la cual se hizo todo lo demás? (¿Jesús fue la primera criatura?) { [[La Naturaleza de Dios — Posiciones sobre la Trinidad]] }
-                  - Sí: Arrianismo
+                  - Sí: Arrianismo { [[evento:nicea]] }
                     - Arrianismo -> ¿Es Jesús identificado como el Arcángel Miguel? { [[Jehovah Witnesses]] }
                       - Sí: [[El Arrianismo de TJ|Arrianismo de los JW (Testigos de Jehová)]]
                       - No: Arrianismo Clásico {Arrianismo germánico (godos, vándalos, lombardos; histórico)}
@@ -162,8 +162,8 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                                           - Sí: Inerrancia bíblica {Catolicismo, Luteranismo confesional (LCMS, WELS), Reformados conservadores (PCA, OPC), Bautistas, Pentecostalismo (Asambleas de Dios), Evangelicalismo conservador (Declaración de Chicago)}
                                           - No: Errancia bíblica* {Protestantismo de línea principal (ELCA, PCUSA, Iglesia Episcopal, Metodismo Unido)}
                                         - Postura de la inspiración bíblica -> ¿La interpretación de la Biblia requiere de un magisterio eclesiástico con autoridad infalible?
-                                          - Sí: Infalibilidad de la Iglesia {Catolicismo, Ortodoxia (calcedonense), Ortodoxia oriental (no calcedonense)}
-                                          - No: Sola Scriptura {Luteranismo, Reformados/Presbiterianos, Anglicanismo, Bautistas, Metodismo, Pentecostalismo, Anabaptismo, Adventismo}
+                                          - Sí: Infalibilidad de la Iglesia {Catolicismo, Ortodoxia (calcedonense), Ortodoxia oriental (no calcedonense)} { [[evento:concilio-vaticano-i]] }
+                                          - No: Sola Scriptura {Luteranismo, Reformados/Presbiterianos, Anglicanismo, Bautistas, Metodismo, Pentecostalismo, Anabaptismo, Adventismo} { [[evento:trento]] }
                                         - Postura de la inspiración bíblica -> ¿El pecado de Adán afectó a su descendencia, el humano nace muerto y con una naturaleza pecaminosa (aunque no activamente pecando)? (¿El humano nace con una "Naturaleza pecaminosa"?) { [[depravación-total-del-humano]], [[La Depravación Total del Hombre]] }
                                           - No -- El hombre nace sin pecado y con la capacidad de **hacer el bien y alcanzar el cielo**: ?
                                             - ? -> ¿**Antes del Discernimiento**, la inocencia humana le da acceso al cielo y no puede pecar? (¿Los niños van al cielo al morir?)
@@ -177,7 +177,7 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                                                     - ? -> ¿Después de pecar, al pedir perdón a Dios, el humano es perdonado y gana derecho a entrar al cielo al morir?
                                                       - Sí: ?
                                                         - ? -> ¿El volver a pecar remueve del humano el derecho a entrar al cielo?
-                                                          - Sí: Pelagianismo
+                                                          - Sí: Pelagianismo { [[evento:concilio-de-efeso]] }
                                                           - No: ?
                                                       - No: ?
                                               - No: ?
@@ -201,11 +201,11 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                                                   - No: ?
                                                   - Sí: Conversionismo {Bautistas}
                                                     - Conversionismo -> ¿Es posible que el humano rechace el llamado de Dios a recibir la gracia que le lleva a esa conversión? (¿Puede el hombre resistir el llamado a la conversión?) { [[Monergismo.md]] }
-                                                      - No: Gracia Irresistible {Reformados/Presbiterianos, Bautistas reformados}
-                                                      - Sí: Gracia Resistible {Catolicismo, Ortodoxia (calcedonense), Luteranismo, Metodismo/Arminianismo, Movimiento de Santidad (Nazarenos), Pentecostalismo, Bautistas no calvinistas (incl. Bautistas Libres), Adventismo, Anabaptismo}
+                                                      - No: Gracia Irresistible {Reformados/Presbiterianos, Bautistas reformados} { [[evento:dort]] }
+                                                      - Sí: Gracia Resistible {Catolicismo, Ortodoxia (calcedonense), Luteranismo, Metodismo/Arminianismo, Movimiento de Santidad (Nazarenos), Pentecostalismo, Bautistas no calvinistas (incl. Bautistas Libres), Adventismo, Anabaptismo} { [[evento:remonstrantes]] }
                                                     - Conversionismo -> ¿La elección de quiénes reciben el llamado de Dios a recibir la gracia que le lleva a esa conversión se basa únicamente en la voluntad de Dios, y no en algo previsto en el humano (fe, obras, mérito o voluntad)? (¿Dios elige a sus santos incondicionalmente?) { [[La Predestinación]] }
-                                                      - Sí: Elección incondicional {Reformados/Presbiterianos, Bautistas reformados, Luteranismo}
-                                                      - No: Elección condicional {Ortodoxia (calcedonense; Confesión de Dositeo, decreto 3), Metodismo/Arminianismo, Movimiento de Santidad (Nazarenos), Pentecostalismo, Bautistas no calvinistas (incl. Bautistas Libres), Adventismo, Anabaptismo}
+                                                      - Sí: Elección incondicional {Reformados/Presbiterianos, Bautistas reformados, Luteranismo} { [[evento:dort]] }
+                                                      - No: Elección condicional {Ortodoxia (calcedonense; Confesión de Dositeo, decreto 3), Metodismo/Arminianismo, Movimiento de Santidad (Nazarenos), Pentecostalismo, Bautistas no calvinistas (incl. Bautistas Libres), Adventismo, Anabaptismo} { [[evento:remonstrantes]] }
                                                     - Conversionismo -> ¿Si al humano le falta 1 de estos elementos, puede tener esa conversión?: 1) Escuchar el evangelio, 2) Creer en el evangelio, 3) tener Fe en Cristo Jesús, 4) Entregarle su vida a Dios por completo (Arrepentimiento), 5) Invocar el nombre de Dios (pedir ayuda)? (¿El humano puede convertirse sin invocar el nombre de Dios o algún paso anterior?)
                                                       - Sí: ? {Catolicismo, Ortodoxia (calcedonense), Luteranismo, Reformados/Presbiterianos (Confesión de Westminster 10.3), Bautistas reformados (Confesión de 1689, 10.3)}
                                                       - No: ?
@@ -213,7 +213,7 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                                                           - Sí: Salvación Bautismal
                                                           - No: ? {Metodismo/Arminianismo, Movimiento de Santidad (Nazarenos), Pentecostalismo, Bautistas no calvinistas (incl. Bautistas Libres), Adventismo, Anabaptismo}
                                                     - Conversionismo -> ¿El volver a pecar después de esa conversión remueve del humano el derecho a entrar al cielo? (¿La Salvación se puede perder?) { [[La Perdida de la Salvación]] }
-                                                      - No: [[Conclusión de la Pérdida de la Salvación|Perseverancia de los Santos]] {Reformados/Presbiterianos, Bautistas del Sur, Bautistas reformados}
+                                                      - No: [[Conclusión de la Pérdida de la Salvación|Perseverancia de los Santos]] {Reformados/Presbiterianos, Bautistas del Sur, Bautistas reformados} { [[evento:dort]] }
                                                       - Sí: Preservación Condicional de los Santos {Catolicismo, Ortodoxia (calcedonense), Luteranismo, Anglicanismo, Metodismo/Arminianismo, Movimiento de Santidad (Nazarenos), Pentecostalismo, Bautistas Libres, Adventismo, Anabaptismo}
                                                     - Conversionismo -> ¿Esa conversión es obra exclusiva de Dios, sin que el humano coopere en ella? (¿Dios produce la conversión sin ayuda del humano?)  { [[Monergismo.md]] }
                                                       - Sí: Monergismo {Reformados/Presbiterianos, Bautistas reformados, Luteranismo}
@@ -243,12 +243,12 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                         - Subordinacionismo -> ¿El Hijo es de una sustancia semejante (homoiousios), aunque no idéntica, a la del Padre? (¿Jesús es casi de la misma sustancia que Dios?)
                           - Sí: Homoiousianismo / Semi-Arrianismo
                           - No: ?
-                      - Sí: Consustancialismo
+                      - Sí: Consustancialismo { [[evento:nicea]] }
                         - Consustancialismo -> ¿Esa igualdad en sustancia con Dios es eterna —sin principio— y no adquirida a partir de algún momento (como su concepción, bautismo, resurrección o exaltación)? (¿Jesús siempre fue Dios?)
                           - Sí: Consustancialismo eterno*
                             - Consustancialismo eterno* -> ¿El Padre y el Hijo no son sujetos personalmente distintos, ni coexisten simultánea y eternamente, ni pueden relacionarse entre sí como un yo y un tú, pues son un único sujeto que se manifiesta sucesivamente bajo distintos modos o papeles? (¿Dios se transformó en Jesucristo y cuando habla con el Padre no habla con otra persona de la Trinidad, sino consigo mismo?) { [[Modalismo]], [[La Naturaleza de Dios — Posiciones sobre la Trinidad]] }
                               - Sí: Modalismo / Sabelianismo / Unicitarismo / Unicitarianismo {Pentecostalismo unicitario (Iglesia Pentecostal Unida)}
-                              - No -- Aunque sean 2 personas distintas, ambos comparten una misma e idéntica sustancia divina: Trinitarianismo/Trinitarismo
+                              - No -- Aunque sean 2 personas distintas, ambos comparten una misma e idéntica sustancia divina: Trinitarianismo/Trinitarismo { [[evento:concilio-de-constantinopla-381]] }
                                 - Trinitarianismo/Trinitarismo -> ¿Jesús tuvo un cuerpo y naturaleza humana real?
                                   - No (solo apariencia): Docetismo
                                   - Sí: ?
@@ -256,11 +256,11 @@ El visor se abre con doble clic en **[arbol-web/index.html](diagramas/arbol-web/
                                       - No: Apolinarismo
                                       - Sí: ?
                                         - ? -> ¿Las actividades atribuidas a la naturaleza divina (existir eternamente, hacer milagros, perdonar pecados) y aquellas atribuidas a la naturaleza humana (descansar, aprender, sufrir, morir) son atribuidas a una sola *hipóstasis* (sujeto personal), Jesucristo, sin que existan en él dos *hipóstasis* (sujetos personales) distintas que impliquen que lo que hace o padece la naturaleza humana no pueda atribuirse propiamente al sujeto divino, es decir, la misma *hipóstasis* (sujeto personal), Jesucristo, es quien perdona pecados y quien muere, aunque lo primero corresponda a su naturaleza divina y lo segundo a su naturaleza humana, y no a dos *hipóstasis* (sujetos personales) distintas? (¿Es la misma persona quien perdonó pecados y quien murió en la cruz?)
-                                          - No: Dualidad hipostática de Cristo* / Nestorianismo {Iglesia Asiria del Oriente (históricamente; hoy rechaza la etiqueta)}
+                                          - No: Dualidad hipostática de Cristo* / Nestorianismo {Iglesia Asiria del Oriente (históricamente; hoy rechaza la etiqueta)} { [[evento:concilio-de-efeso]] }
                                           - Sí: Monoprosopismo
                                             - Monoprosopismo -> ¿La naturaleza humana, al unirse con la divina, dejó de subsistir con sus propias propiedades —no por haber faltado, sino por haber sido transformada, absorbida o mezclada en el acto mismo de la unión—, de modo que el Cristo encarnado subsiste en una sola naturaleza, aun cuando provenga de dos? (¿la divinidad de Cristo anuló su humanidad?) { [[naturalezas-de-cristo]] }
-                                              - Sí -- subsiste en una sola naturaleza, en la que lo humano queda absorbido por lo divino: Monofisismo / Eutiquianismo
-                                              - No -- Cristo conserva su naturaleza humana, Cristo es plenamente Dios y plenamente hombre: Diofisismo / Calcedonianismo {Bautistas, Pentecostalismo trinitario, Adventismo, Anabaptismo}
+                                              - Sí -- subsiste en una sola naturaleza, en la que lo humano queda absorbido por lo divino: Monofisismo / Eutiquianismo { [[evento:concilio-de-calcedonia]] }
+                                              - No -- Cristo conserva su naturaleza humana, Cristo es plenamente Dios y plenamente hombre: Diofisismo / Calcedonianismo {Bautistas, Pentecostalismo trinitario, Adventismo, Anabaptismo} { [[evento:concilio-de-calcedonia]] }
                                                 - Diofisismo / Calcedonianismo -> En el Getsemaní Cristo pedía al Padre pasará la copa, tenía la voluntad de morir mientras no quería hacerlo, ¿Tenía Jesucristo dos voluntades? (¿Jesús podía querer como hombre algo distinto de lo que quería como Dios, y aun así obedecer?) { [[naturalezas-de-cristo]] }
                                                   - No -- el "querer" es acto de la persona— siendo Cristo una sola persona, quiere con un solo querer, y su humanidad no añade otro: Monotelitismo / monotelismo {Ortodoxia oriental (no calcedonense; una voluntad unida), Maronitas (históricamente)}
                                                   - Sí -- el "querer" es facultad de la naturaleza— una humanidad íntegra incluye su propio querer, que libremente se conforma al divino: [[diotelitismo#3-c-mo-operan-las-dos-voluntades-sin-entrar-en-conflicto|Diotelitismo]] {Ortodoxia (calcedonense), Catolicismo, Luteranismo, Anglicanismo, Reformados/Presbiterianos}

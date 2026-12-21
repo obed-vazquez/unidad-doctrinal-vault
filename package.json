@@ -1,0 +1,9 @@
+{
+  "name": "unidad-doctrinal-vault",
+  "private": true,
+  "description": "Herramientas de generación del vault (Argdown del análisis profundo).",
+  "devDependencies": {
+    "@argdown/cli": "2.0.0",
+    "@argdown/node": "2.0.3"
+  }
+}

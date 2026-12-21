@@ -1,0 +1,59 @@
+{
+  "_comentario": "Estilo compartido de los mapas Argdown del análisis profundo. Lo usa scripts/argdown_render.mjs para todos los documentos; cada bloque ```argdown solo lleva su title. Los nodos del mapa muestran solo su título (el texto completo queda en el globo del nodo y en las vistas Argdown y Markdown). Funciona sobre fondo claro y oscuro: fondo transparente, nodos con rellenos claros y poco saturados y texto casi negro (contraste de 11:1 o más), grupos translúcidos. Relaciones con colores de la paleta Okabe-Ito, que se distinguen con daltonismo: a favor en azul y en contra en naranja; los nodos a favor y en contra llevan tintes claros de esos mismos colores. Las cuatro posturas usan tonos que no se confunden con esos: dorado, menta, rosa y lavanda. argdown_render.mjs agrega además un trazo por tipo de relación (en contra, discontinua). Las claves de tagColors son las etiquetas que genera scripts/argdown_analisis.py.",
+  "model": {
+    "removeTagsFromText": true
+  },
+  "map": {
+    "statementLabelMode": "title",
+    "argumentLabelMode": "title"
+  },
+  "group": {
+    "groupDepth": 4
+  },
+  "dot": {
+    "mapBgColor": "transparent",
+    "graphVizSettings": { "rankdir": "RL", "ranksep": "0.8", "nodesep": "0.3" },
+    "edge": { "penWidth": 2, "arrowSize": 1 },
+    "group": { "font": "Georgia, Palatino, serif", "fontSize": 18, "bold": true, "margin": 16 },
+    "statement": {
+      "shape": "box",
+      "style": "filled,rounded,bold",
+      "margin": "0.2,0.15",
+      "title": { "font": "Georgia, Palatino, serif", "fontSize": 16, "bold": true },
+      "text": { "font": "Georgia, Palatino, serif", "fontSize": 13 }
+    },
+    "argument": {
+      "shape": "box",
+      "style": "filled,rounded",
+      "margin": "0.2,0.15",
+      "title": { "font": "Georgia, Palatino, serif", "fontSize": 15, "bold": true },
+      "text": { "font": "Georgia, Palatino, serif", "fontSize": 12 }
+    }
+  },
+  "color": {
+    "statementFontColor": "#16181f",
+    "argumentFontColor": "#16181f",
+    "groupFontColor": "#a8873c",
+    "groupColorScheme": ["#8a94a826", "#8a94a81c", "#8a94a814"],
+    "relationColors": {
+      "support": "#2b8ad6",
+      "attack": "#e2672a",
+      "undercut": "#b25fae",
+      "contrary": "#c9a227",
+      "contradictory": "#c9a227",
+      "entails": "#2b8ad6"
+    },
+    "tagColors": {
+      "postura-a": { "color": "#ecc977", "priority": 10 },
+      "postura-b": { "color": "#a3dccf", "priority": 10 },
+      "postura-c": { "color": "#e9b4cf", "priority": 10 },
+      "postura-d": { "color": "#c6cbec", "priority": 10 },
+      "resolucion": { "color": "#ddd3c4", "priority": 10 },
+      "replica": { "color": "#e2d5ee", "priority": 9 },
+      "favor": { "color": "#bcd9f4", "priority": 8 },
+      "contra": { "color": "#f7cdb2", "priority": 8 },
+      "versiculo": { "color": "#dde5ee", "priority": 1 },
+      "idea": { "color": "#f1e7c8", "priority": 1 }
+    }
+  }
+}

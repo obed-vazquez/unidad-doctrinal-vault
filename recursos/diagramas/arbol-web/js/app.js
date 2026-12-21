@@ -590,6 +590,12 @@
     dom.panel.classList.toggle('cerrado', !Estado.panelAbierto);
     dom.panel.classList.toggle('ancho',
       !!(Estado.panelAbierto && PESTANAS_ANCHAS[Estado.pestana]));
+    dom.panel.classList.toggle('ampliado',
+      !!(Estado.panelAbierto && Estado.pestana === 'analisis' && Estado.analisisAmpliado));
+    if (dom.pestanaAnalisis) {
+      dom.pestanaAnalisis.hidden = !(!Estado.panelAbierto && Estado.analisisContraido
+        && Estado.pestana === 'analisis' && Estado.divulgacion !== 'cuestionario');
+    }
     sincronizarAltoBarra();
     document.documentElement.style.setProperty('--panel-ancho', Estado.panelAncho + 'px');
     sincronizarMenuRecorrido();
@@ -1422,6 +1428,62 @@
     }
     pintarListaCreencias();
     pintarComparacion();
+    pintarAnalisisProfundo();
+  }
+
+  /* ------------------------------------------------ análisis profundo --- */
+
+  /* En el árbol se analiza el nodo seleccionado; en el modo Cuestionario, la
+     pregunta cuya tarjeta «Análisis de la pregunta» se abrió (o la actual). */
+  function sujetoAnalisis() {
+    if (!Arbol.Analisis) return null;
+    if (Estado.divulgacion === 'cuestionario') {
+      var pregunta = Estado.preguntaCuestionario && Estado.datos.questions[Estado.preguntaCuestionario];
+      return Arbol.Analisis.sujetoDePregunta(pregunta || null);
+    }
+    var nodo = Estado.seleccionado ? Estado.grafo.nodos.get(Estado.seleccionado) : null;
+    return Arbol.Analisis.sujetoDeNodo(nodo);
+  }
+
+  function pintarAnalisisProfundo() {
+    if (!Arbol.Analisis || !dom.cuerpoAnalisis) return;
+    Arbol.Analisis.pintar(dom.cuerpoAnalisis, sujetoAnalisis(), {
+      estado: Estado,
+      enCuestionario: Estado.divulgacion === 'cuestionario',
+      alAccion: accionAnalisis
+    });
+  }
+
+  function accionAnalisis(accion) {
+    if (accion === 'contraer') {
+      if (Estado.divulgacion === 'cuestionario') {
+        cerrarPanel();
+        return;
+      }
+      // «◀ Árbol»: el panel se guarda en la pestaña «Análisis» del borde; su
+      // contenido se conserva para volver a la misma forma y lectura.
+      Estado.analisisContraido = true;
+      Estado.panelAbierto = false;
+      Estado.emitir('panel');
+      return;
+    }
+    if (accion === 'ampliar') {
+      Estado.analisisAmpliado = !Estado.analisisAmpliado;
+      Estado.emitir('panel');
+    }
+  }
+
+  /* Modo Cuestionario: la tarjeta «Análisis de la pregunta» abre el panel. */
+  function abrirAnalisisDePregunta(preguntaId) {
+    Estado.preguntaCuestionario = preguntaId;
+    abrirPestana('analisis');
+  }
+
+  /* Al avanzar de pregunta con el panel abierto, el análisis la sigue. */
+  function alMostrarPreguntaCuestionario(preguntaId) {
+    if (Estado.preguntaCuestionario === preguntaId) return;
+    Estado.preguntaCuestionario = preguntaId;
+    if (Estado.panelAbierto && Estado.pestana === 'analisis') pintarAnalisisProfundo();
   }
 
   /* ----------------------------------------------------------- acciones -- */
@@ -1524,6 +1586,7 @@
         omitir[entrada.pregunta.id] = true;
       }
     }
+    var previas = copiarRutasPersistentes();
     persistirRutaExplorada(ruta.resolucion, true, omitir);
     if (Estado.divulgacion === 'cuestionario') {
       Estado.posturasExploradasCuestionario = [pid];
@@ -1533,12 +1596,48 @@
     expandirNodosExplorados(ruta.resolucion);
     limpiarSeleccionCreencias();
     Estado.seleccionado = ruta.nodoId;
+    marcarRutaTemporal(ruta.nodoId, previas);
     Estado.panelAbierto = false;
     Estado.vista = 'grafo';
     Estado.emitir('panel');
     global.setTimeout(function () {
       Vista.encuadrarNodoYDescendientes(ruta.nodoId, true);
     }, 120);
+  }
+
+  /* Fuera del Cuestionario, el camino de «Explorar» es temporal y va ligado a
+     la selección: mientras el nodo explorado siga seleccionado, el Cuestionario
+     lo toma como contestado; al deseleccionarlo (o seleccionar otro) se quita,
+     y el Cuestionario vuelve a la última pregunta de las respuestas propias del
+     usuario, que nunca se tocan. Tampoco se guarda al recargar. «Explorar»
+     dentro del Cuestionario no cambia: su camino sí se queda. */
+  /* Rutas que sí deben quedarse (las que había antes del camino temporal). */
+  function copiarRutasPersistentes() {
+    var fuente = Estado.rutaExploradaTemporal ? Estado.rutasPreviasTemporal : Estado.rutasExploradas;
+    var copia = {};
+    Object.keys(fuente || {}).forEach(function (qid) { copia[qid] = fuente[qid]; });
+    return copia;
+  }
+  function marcarRutaTemporal(nodoId, previas) {
+    if (Estado.divulgacion === 'cuestionario') {
+      Estado.rutaExploradaTemporal = null;
+      Estado.rutasPreviasTemporal = null;
+      return;
+    }
+    Estado.rutaExploradaTemporal = nodoId;
+    Estado.rutasPreviasTemporal = previas;
+  }
+  function soltarRutaTemporalSiCambio() {
+    var nodoId = Estado.rutaExploradaTemporal;
+    if (!nodoId || Estado.seleccionado === nodoId) return;
+    Estado.rutasExploradas = Estado.rutasPreviasTemporal || {};
+    Estado.rutaExploradaTemporal = null;
+    Estado.rutasPreviasTemporal = null;
+    // Las posturas que el Cuestionario tomó de ese camino se van con él,
+    // salvo que el usuario haya cambiado la selección de Creencias a mano.
+    soltarCreenciasDeNodo();
+    sincronizarHojasRecorrido();
+    Estado.guardar();
   }
 
   function explorarTodasPosturas() {
@@ -1548,6 +1647,7 @@
       return Busqueda.resolver(Estado.grafo, Estado.datos, sujeto);
     });
     var combinado = Busqueda.combinar(resoluciones);
+    var previas = copiarRutasPersistentes();
     Estado.rutasExploradas = {};
     Object.keys(combinado.respuestas).forEach(function (qid) {
       Estado.rutasExploradas[qid] = combinado.respuestas[qid];
@@ -1560,6 +1660,7 @@
     Estado.posturasExploradasCuestionario = [];
     limpiarSeleccionCreencias();
     Estado.seleccionado = ids[0];
+    marcarRutaTemporal(ids[0], previas);
     Estado.panelAbierto = false;
     Estado.vista = 'grafo';
     Estado.emitir('panel');
@@ -1656,9 +1757,30 @@
     }
   }
 
+  /* Selección de Creencias que puso un nodo al seleccionarlo (no el usuario a
+     mano en el panel). Al deseleccionar el nodo se quita, pero solo si sigue
+     igual: si el usuario la cambió en el panel, ya es suya y se conserva. */
+  var creenciasDeNodo = null;
+  function firmaCreencias() {
+    return (Estado.tradiciones || []).slice().sort().join('|') + '#'
+      + (Estado.posturasSueltas || []).slice().sort().join('|');
+  }
   function preseleccionarPosturaEnCreencias(nodo) {
     if (!nodo) return;
+    var antes = firmaCreencias();
     aplicarAporteCreencias(aporteCreenciasCercano(nodo));
+    var despues = firmaCreencias();
+    if (despues !== antes) creenciasDeNodo = despues;
+  }
+  /* Se compara por las posturas: las tradiciones las puede vaciar el propio
+     recorrido (el Cuestionario no las usa) sin que el usuario las toque. */
+  function posturasDeFirma(firma) {
+    return firma === null ? null : firma.slice(firma.indexOf('#') + 1);
+  }
+  function soltarCreenciasDeNodo() {
+    var mias = posturasDeFirma(creenciasDeNodo);
+    if (mias !== null && mias === posturasDeFirma(firmaCreencias())) limpiarSeleccionCreencias();
+    creenciasDeNodo = null;
   }
 
   function hojasDelRecorrido() {
@@ -1694,6 +1816,8 @@
       });
     });
     aplicarAporteCreencias({ tradiciones: tradiciones, posturasSueltas: posturasSueltas });
+    // Si vienen de un camino temporal de «Explorar», se van con él.
+    if (Estado.rutaExploradaTemporal) creenciasDeNodo = firmaCreencias();
   }
 
   function sincronizarCreenciasAlAbrir() {
@@ -1730,6 +1854,7 @@
     var abriendo = !Estado.panelAbierto;
     Estado.pestana = nombre;
     Estado.panelAbierto = true;
+    Estado.analisisContraido = false;
     // `vista` sigue siendo lo que viaja en el enlace; la pestaña la gobierna.
     Estado.vista = nombre === 'comparar' ? 'lista' : 'grafo';
     if (nombre === 'creencias'
@@ -2821,18 +2946,43 @@
     }, true);
   }
 
+  /* Los mismos límites que aplica el CSS: en las pestañas anchas (Comparar,
+     Análisis) el panel no baja de min(760px, 62vw). Si el arrastre guardara un
+     ancho menor, el panel no se movería pero el ancho guardado sí, y al volver
+     a ensanchar habría que recorrer esa distancia «fantasma» antes de que
+     creciera. */
+  function limitesPanel() {
+    var maximo = Math.max(360, Math.round(global.innerWidth * 0.72));
+    var minimo = dom.panel.classList.contains('ancho')
+      ? Math.max(300, Math.round(Math.min(760, global.innerWidth * 0.62)))
+      : 300;
+    return { minimo: Math.min(minimo, maximo), maximo: maximo };
+  }
+
   function registrarRedimensionPanel() {
     var arrastre = null;
     dom.panelAsa.addEventListener('pointerdown', function (evento) {
       evento.preventDefault();
-      arrastre = { inicioX: evento.clientX, inicioAncho: Estado.panelAncho };
+      // Ampliado, el ancho lo fija el CSS: arrastrar solo movería el guardado.
+      if (dom.panel.classList.contains('ampliado')) return;
+      // Se parte del ancho que se ve, no del guardado (pueden diferir en las
+      // pestañas anchas).
+      var visible = Math.round(dom.panel.getBoundingClientRect().width) || Estado.panelAncho;
+      arrastre = { inicioX: evento.clientX, inicioAncho: visible };
       try { dom.panelAsa.setPointerCapture(evento.pointerId); } catch (error) { /* nada */ }
     });
     dom.panelAsa.addEventListener('pointermove', function (evento) {
       if (!arrastre) return;
-      var delta = arrastre.inicioX - evento.clientX;
-      var maximo = Math.max(360, Math.round(global.innerWidth * 0.72));
-      Estado.panelAncho = Math.max(300, Math.min(maximo, arrastre.inicioAncho + delta));
+      var limites = limitesPanel();
+      var deseado = arrastre.inicioAncho + (arrastre.inicioX - evento.clientX);
+      var ancho = Math.max(limites.minimo, Math.min(limites.maximo, deseado));
+      // Al topar con un límite, el origen se mueve con el puntero: regresar
+      // responde de inmediato, sin distancia acumulada.
+      if (ancho !== deseado) {
+        arrastre.inicioX = evento.clientX;
+        arrastre.inicioAncho = ancho;
+      }
+      Estado.panelAncho = ancho;
       document.documentElement.style.setProperty('--panel-ancho', Estado.panelAncho + 'px');
     });
     function soltar() {
@@ -3127,7 +3277,7 @@
       abrirPestana('comparar');
     });
 
-    [dom.btnAnalizarDetalle, dom.btnAnalizarComparar].forEach(function (boton) {
+    [dom.btnAnalizarDetalle, dom.btnAnalizarComparar, dom.pestanaAnalisis].forEach(function (boton) {
       if (boton) boton.addEventListener('click', function () { abrirPestana('analisis'); });
     });
 
@@ -3295,6 +3445,8 @@
       btnIrComparar: document.getElementById('btn-ir-comparar'),
       btnAnalizarDetalle: document.getElementById('btn-analizar-detalle'),
       btnAnalizarComparar: document.getElementById('btn-analizar-comparar'),
+      cuerpoAnalisis: document.getElementById('cuerpo-analisis'),
+      pestanaAnalisis: document.getElementById('pestana-analisis'),
       btnCompacto: document.getElementById('btn-compacto'),
       panelAsa: document.getElementById('panel-asa'),
       btnCopiar: document.getElementById('btn-copiar'),
@@ -3347,7 +3499,9 @@
         explorarEnArbol: explorarSujetoEnArbol,
         abrirPreguntaEnEdicion: abrirPreguntaEnEdicion,
         urlMDRender: urlMDRender,
-        pintarDefiniciones: pintarDefinicionesEn
+        pintarDefiniciones: pintarDefinicionesEn,
+        abrirAnalisis: abrirAnalisisDePregunta,
+        alMostrarPregunta: alMostrarPreguntaCuestionario
       });
     }
 
@@ -3387,13 +3541,15 @@
       alSeleccionar: function (nodoId) {
         if (nodoId && !Estado.grafo.nodos.has(nodoId)) return;
         var nodo = nodoId ? Estado.grafo.nodos.get(nodoId) : null;
-        preseleccionarPosturaEnCreencias(nodo);
+        if (nodo) preseleccionarPosturaEnCreencias(nodo);
+        else soltarCreenciasDeNodo();
         Estado.seleccionar(nodoId);
       },
+      /* El doble clic solo abre el detalle: no marca tradiciones ni posturas en
+         Creencias (eso iluminaba sus caminos y cambiaba la pregunta del
+         Cuestionario). */
       alDobleClic: function (nodoId) {
         if (nodoId && !Estado.grafo.nodos.has(nodoId)) return;
-        var nodo = nodoId ? Estado.grafo.nodos.get(nodoId) : null;
-        preseleccionarPosturaEnCreencias(nodo);
         Estado.seleccionado = nodoId;
         Estado.panelAbierto = true;
         Estado.pestana = 'detalle';
@@ -3436,6 +3592,7 @@
     });
 
     Estado.suscribir(function (motivo) {
+      soltarRutaTemporalSiCambio();
       if (motivo === 'respuesta' || motivo === 'divulgacion') {
         sincronizarHojasRecorrido();
       }

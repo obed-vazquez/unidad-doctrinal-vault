@@ -41,3 +41,7 @@ __pycache__/
 # Credenciales temporales de google-github-actions/auth
 gha-creds-*.json
 scripts/sa.json
+# =========================
+# Node (herramientas de Argdown)
+# =========================
+node_modules/

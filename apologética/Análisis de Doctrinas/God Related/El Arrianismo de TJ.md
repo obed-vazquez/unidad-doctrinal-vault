@@ -278,3 +278,280 @@ En este documento se argumentará sobre las siguientes doctrinas; habiendo tanta
 	  
 	  
 	
+<!-- argdown:inicio (generado; no editar) -->
+## Árbol dialéctico en Argdown
+
+```argdown
+===
+title: "El Arrianismo"
+===
+
+# Arrianismo de TJ
+
+[Arrianismo de TJ]: Arrianismo de TJ #postura-a
+  >< [Trinitarismo]
+
+## A favor: Arrianismo de TJ
+
+### Versículos (a favor: Arrianismo de TJ) {isGroup: false}
+
+<Jn 20.31 — Observamos que en este versículo no se dice…>: [Jn 20.31](http://bible.com/149/jhn.20.31) “Pero éstas se han escrito para que creáis que Jesús es el Cristo, el Hijo de Dios, ...” ; Observamos que en este versículo no se dice que Jesús es Dios, sino el Hijo de Dios. #favor #versiculo
+  +> [Arrianismo de TJ]
+
+<R: Matriz de los nombres>: [Matriz de los nombres](https://docs.google.com/spreadsheets/d/1aCxdk--PNvbEf9FHNuDpuePiOSFka4vJsC_MJIXjU2c/pubhtml) #replica
+  -> <Jn 20.31 — Observamos que en este versículo no se dice…>
+
+<R: El libro de Juan busca mostrar a Jesucristo desde otro…>: El libro de Juan busca mostrar a Jesucristo desde otro enfoque y el hacer argumentos como este desecha el resto de los evangelios que lo enfocan de diferente manera #replica
+  -> <Jn 20.31 — Observamos que en este versículo no se dice…>
+
+<Mt 24.36 — Jesús dice que el Padre sabe más cosas que el…>: [Mt 24.36](http://bible.com/149/mat.24.36) “Pero del día y la hora nadie sabe, ni aun los ángeles de los cielos, sino sólo mi Padre” Jesús dice que el Padre sabe más cosas que el Hijo. Pero si Jesús formara parte del Dios todopoderoso, tendría que saber lo mismo que su Padre. De esta forma, vemos que el Hijo y el Padre no pueden ser iguales. #favor #versiculo
+  +> [Arrianismo de TJ]
+
+<R: Jesús tenía dos naturalezas: la divina y la humana, y aquí…>: Jesús tenía dos naturalezas: la divina y la humana, y aquí habló según su naturaleza humana #replica
+  -> <Mt 24.36 — Jesús dice que el Padre sabe más cosas que el…>
+
+<R: ¿qué sucede entonces con el espíritu santo? Si fuera verdad…>: ¿qué sucede entonces con el espíritu santo? Si fuera verdad la enseñanza de que forma parte del mismo Dios que el Padre, ¿por qué no indicó Jesús que el espíritu conocía esa información? Él dijo más bien que el único que la conocía era el Padre. #replica
+  -> <R: Jesús tenía dos naturalezas: la divina y la humana, y aquí…>
+
+<R: El E.S. y el Padre son uno. Es decir, solamente Él (el E.S…>: El E.S. y el Padre son uno. Es decir, solamente Él (el E.S. y e Padre) lo sabe. #replica
+  -> <R: ¿qué sucede entonces con el espíritu santo? Si fuera verdad…>
+
+<R: Si se asume que Jesús es uno con el Padre no se estaría…>: Si se asume que Jesús es uno con el Padre no se estaría excluyendo a sí mismo. #replica
+  -> <Mt 24.36 — Jesús dice que el Padre sabe más cosas que el…>
+
+<Sal 90.2 — fuente JW>: [Sal 90.2](http://bible.com/149/psa.90.2) “Antes que naciesen los montes Y formases la tierra y el mundo, Desde el siglo y hasta el siglo, tú eres Dios.” fuente [JW](http://www.jw.org/es/publicaciones/libros/ense%C3%B1a/la-verdad-acerca-del-padre-el-hijo-y-el-esp%C3%ADritu-santo/) #favor #versiculo
+  +> [Arrianismo de TJ]
+
+<R: El punto o argumento no parece entendible>: El punto o argumento no parece entendible. #replica
+  -> <Sal 90.2 — fuente JW>
+
+<Hch 7.55 — “Pero Esteban, lleno del Espíritu Santo…>: [Hch 7.55](http://bible.com/149/act.7.55) “Pero Esteban, lleno del Espíritu Santo, puestos los ojos en el cielo, vio la gloria de Dios, y a Jesús que estaba a la diestra de Dios,”; #favor #versiculo
+  +> [Arrianismo de TJ]
+
+<R: Esto simplemente confirma la coexistencia de las 3 personas…>: Esto simplemente confirma la coexistencia de las 3 personas de la trinidad pero no refuta su unidad. #replica
+  -> <Hch 7.55 — “Pero Esteban, lleno del Espíritu Santo…>
+
+<Col 1.15 — Él es la imagen del Dios invisible, el…>: [Col 1.15](http://bible.com/149/col.1.15) “Él es la imagen del Dios invisible, el primogénito de toda creación“;[Ro 8.29](http://bible.com/149/rom.8.29) Jesucristo es una creación (la primera) y primogénito, implicando que fue creado e inició su existencia en algún momento. Por lo tanto no puede ser el Dios todopoderoso. #favor #versiculo
+  +> [Arrianismo de TJ]
+
+<R: Existe una palabra griega para el “primer creado” = “proto”…>: Existe una palabra griega para el “primer creado” = “proto” con “ktizo” , la cual, estaba en uso en la época en que Pablo escribió esta carta, la cual no usó, sino (prwtovtokoß) [“proto” con](http://masfuertequeelhierro.com/bibliastrong/show_lex_entry.php?num=4416&word=firstborn) [“tikto”](http://masfuertequeelhierro.com/bibliastrong/show_lex_entry.php?num=5088), esta última además de \<\<El primer hijo nacido en una familia, [Lc 2:7](http://bible.com/149/luk.2.7)\>\>, puede también significar \<\<[preeminencia](http://dle.rae.es?w=preeminencia)\>\> [Col 1.18](http://bible.com/149/col.1.18) “... él que es ... el primogénito de entre los muertos...”, [Heb 12.23](http://bible.com/149/heb.12.23), [Ap 1.5](http://bible.com/149/Ap.1.5); [Sal 89:20,27](http://bible.com/149/psa.89.20,27) “... también le pondré por primogénito, El más excelso de los reyes de la tierra...”([bekowr](http://www.biblestudytools.com/lexicons/hebrew/kjv/bekowr.html)); y es también un título transferible. Obviamente este es el uso que se le está dando en este versículo. #replica
+  -> <Col 1.15 — Él es la imagen del Dios invisible, el…>
+
+#### Jesucristo es la Primera Creación de Dios
+
+<La Biblia también enseña que Jesús fue creado por Dios, de…>: [La Biblia también enseña que Jesús fue creado por Dios](http://www.jw.org/es/ense%C3%B1anzas-b%C3%ADblicas/preguntas/jes%C3%BAs-hijo-de-dios/), de modo que lo llama “Hijo de Dios” ([Juan 1:49](http://bible.com/149/jhn.1.49)). #favor #versiculo
+  +> [Arrianismo de TJ]
+
+<R: Lo llama Hijo porque fue engendrado por el E. S. que es…>: Lo llama Hijo porque fue engendrado por el E. S. que es Dios. [Lc 1.35](http://bible.com/149/luk.1.35) “...El Espíritu Santo ... te cubrirá con su sombra; por lo cual ... será llamado Hijo de Dios.”; #replica
+  -> <La Biblia también enseña que Jesús fue creado por Dios, de…>
+
+<El Hijo fue engendrado por Dios. Sal 2.7; Heb 1.5; Hch…>: El Hijo fue engendrado por Dios. [Sal 2.7](http://bible.com/149/psa.2.7); [Heb 1.5](http://bible.com/149/heb.1.5); [Hch 13.33](http://bible.com/149/act.13.33); [Heb 5.5](http://bible.com/149/heb.5.5) #favor #versiculo
+  +> [Arrianismo de TJ]
+
+<R: Es correcto, en Lc 1.35 explica el proceso; pero esto no…>: Es correcto, en [Lc 1.35](http://bible.com/149/luk.1.35) explica el proceso; pero esto no significa que haya sido creado como parece implicar. #replica
+  -> <El Hijo fue engendrado por Dios. Sal 2.7; Heb 1.5; Hch…>
+
+<R: Is 43.10 — Si Cristo fuese un dios no podría haber sido…>: [Is 43.10](http://bible.com/149/isa.43.10) “...antes de mí no fue formado dios, ni lo será después de mí.”; Si Cristo fuese un dios no podría haber sido formado “después” de Jehová. #replica
+  -> <El Hijo fue engendrado por Dios. Sal 2.7; Heb 1.5; Hch…>
+
+<Es evidente que Pablo no creía que Jesús era el…>: Es evidente que Pablo no creía que Jesús era el Todopoderoso. De lo contrario, [¿qué sentido tendría decir que Dios lo ensalzó a un puesto superior?](http://www.jw.org/es/ense%C3%B1anzas-b%C3%ADblicas/preguntas/es-jes%C3%BAs-el-todopoderoso/#?insight[search_id]=8c41be8b-8523-4eda-8acc-a0ab70a0f700&insight[search_result_index]=0) ([Filipenses 2:9](http://bible.com/149/fil.2.9) “...Dios lo ensalzó a un puesto superior...”;) #favor #versiculo
+  +> [Arrianismo de TJ]
+
+<R: El Padre es la persona de la trinidad en la cual está…>: El Padre es la persona de la trinidad en la cual está enfocada su gloria y a quién debemos dar alabanza. Jesucristo de hecho se hizo pecado (abominable a Dios), el Padre entonces lo “ensalzó hasta lo sumo”. #replica
+  -> <Es evidente que Pablo no creía que Jesús era el…>
+
+## En contra: Arrianismo de TJ
+
+### Versículos (en contra: Arrianismo de TJ) {isGroup: false}
+
+<Si Jesucristo no es Dios, no es salvador, y si es salvador…>: Si Jesucristo no es Dios, no es salvador, y si es salvador tiene que ser Dios pues [Sal 37.39](http://bible.com/149/psa.37.39) “...la salvación ... es de Jehová...”; [Sal 3.8](http://bible.com/149/psa.3.8) “La salvación es de Jehová...”; [Jonás 2.9](http://bible.com/149/jon.2.9) “...La salvación es de Jehová”; [Sal 28.20](http://bible.com/149/psa.28.20) “Dios, nuestro Dios ha de salvarnos...”; [Is 43.11](http://bible.com/149/isa.43.11) “...fuera de mí no hay quien salve.”; [Miq 7.9-10](http://bible.com/149/mic.7.9-10) declaran que es Dios quien salvaría a su pueblo. #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<La copa de la ira de Dios sólo podría haber sido soportada…>: La copa de la ira de Dios sólo podría haber sido soportada por el mismo Dios [Jer 25.15-17,27-32,35-38](http://bible.com/149/jer.25.15-17,27-32,35-38) “...Toma de mi mano la copa del vino de este furor, y da a beber de él a todas las naciones...”; [Sal 16.5](http://bible.com/149/psa.16.5) #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<Es Cristo la Cabeza de Dios? Col 2.10 “...él, que es la…>: Es Cristo la Cabeza de Dios? Col 2.10 “...él, que es la cabeza de todo principado y potestad.”; #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<Si Jesucristo no es Dios Todopoderoso entonces no puede ser…>: Si Jesucristo no es Dios Todopoderoso entonces no puede ser un dios verdadero debido a versículos como estos en los cuales Jehová se declara como el único Dios verdadero pues lo convertirían en un dios falso al igual que el resto: #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<Jn 17.3 — “...el único Dios verdadero...”>: [Jn 17.3](http://bible.com/149/jhn.17.3) “...el único Dios verdadero...”; #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<Dt 4.39 — “...y no hay otro.”>: [Dt 4.39](http://bible.com/149/deu.4.39) “...y no hay otro.”; #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<Is 43.10 — “...antes de mí no fue formado dios, ni lo…>: [Is 43.10](http://bible.com/149/isa.43.10) “...antes de mí no fue formado dios, ni lo será después de mí.”; #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<Is 44.6 — “...fuera de mí no hay Dios.”>: [Is 44.6](http://bible.com/149/isa.44.6) “...fuera de mí no hay Dios.”; #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<Is 44.8 — “...No hay Dios sino yo. No hay Fuerte; no…>: [Is 44.8](http://bible.com/149/isa.44.8) “...No hay Dios sino yo. No hay Fuerte; no conozco ninguno.”; #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<Isa 45.5 — “Yo soy Jehová, y ninguno más hay; no hay…>: [Isa 45.5](http://bible.com/149/isa.45.5) “Yo soy Jehová, y ninguno más hay; no hay Dios fuera de mí...”; #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<Is 45.21-22 — “...Y no hay más Dios que yo; ... ningún otro…>: [Is 45.21-22](http://bible.com/149/isa.45.21-22) “...Y no hay más Dios que yo; ... ningún otro fuera de mí... porque yo soy Dios, y no hay más.”; #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<Is 46.9 — “...porque yo soy Dios, y no hay otro Dios, y…>: [Is 46.9](http://bible.com/149/isa.46.9) “...porque yo soy Dios, y no hay otro Dios, y nada hay semejante a mí,”; #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<Jn 17.3 — “...el único Dios verdadero...” (2)>: [Jn 17.3](http://bible.com/149/jhn.17.3) “...el único Dios verdadero...”; #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<Mal 2.10 — “...¿No nos ha creado un mismo Dios? ...”>: [Mal 2.10](http://bible.com/149/mal.2.10) “...¿No nos ha creado un mismo Dios? ...”; #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<Dt 6.4-5 — “...Jehová nuestro Dios, Jehová uno es.”>: [Dt 6.4-5](http://bible.com/149/deu.6.4-5) “...Jehová nuestro Dios, Jehová uno es.”; #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<Mr 12.32 — “...verdad has dicho, que uno es Dios...”>: [Mr 12.32](http://bible.com/149/mr.12.32) “...verdad has dicho, que uno es Dios...”; #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<Sa 2.19 — “Tú crees que Dios es uno; bien haces...”>: [Sa 2.19](http://bible.com/149/san.2.19) “Tú crees que Dios es uno; bien haces...”; #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<Gal 3.20 — “...pero Dios es uno.”>: [Gal 3.20](http://bible.com/149/gal.3.20) “...pero Dios es uno.”; #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<1 Tim 2.5 — “Porque hay un solo Dios...”>: [1 Tim 2.5](http://bible.com/149/1ti.2.5) “Porque hay un solo Dios...”; #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<1 Corintios 8:4-5 — “...y que no hay más que un Dios...”>: [1 Corintios 8:4-5](http://bible.com/149/1co.8.4-5) “...y que no hay más que un Dios...”; #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<1 Co 8.5-6 — “Pues aunque haya algunos que se llamen…>: [1 Co 8.5-6](http://bible.com/149/1co.8.5-6) “Pues aunque haya algunos que se llamen dioses, sea en el cielo, o en la tierra (como hay muchos dioses y muchos señores) ... sólo hay un Dios, el Padre ...”; #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<Jesucristo no puede ser “un dios” fuera (a parte) del Padre…>: Jesucristo no puede ser “un dios” fuera (a parte) del Padre [Deu 32:39](http://bible.com/149/deu.32.39) “...Y no hay dioses conmigo...“; [\[local(IIA1a1g)](https://docs.google.com/document/d/1FuV2ZlZvgNfpZrhF-K5I-eg4GQs8ZT4jX0qZfcWmYRQ/pub#h.i7f5zm2qf83z), \] #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<Aún si lo fuera la Biblia lo condenaría>: Aún si lo fuera la Biblia lo condenaría #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<Ex 23.13 — “...Y nombre de otros dioses no mentaréis, ni…>: [Ex 23.13](http://bible.com/149/exo.23.13) “...Y nombre de otros dioses no mentaréis, ni se oirá de vuestra boca.”; #contra #versiculo
+  -> [Arrianismo de TJ]
+
+<1 Crónicas 16:26 — “Porque todos los dioses de los pueblos son…>: [1 Crónicas 16:26](http://bible.com/149/1ch.16.26) “Porque todos los dioses de los pueblos son ídolos”; #contra #versiculo
+  -> [Arrianismo de TJ]
+
+### Ideas o metáforas (en contra: Arrianismo de TJ) {isGroup: false}
+
+<Mt 1.21 — El pueblo de Dios a quien Jesucristo venía a…>: [Mt 1.21](http://bible.com/149/mat.1.21) El pueblo de Dios a quien Jesucristo venía a salvar es mencionado como el pueblo de Jesús #contra #idea
+  -> [Arrianismo de TJ]
+
+# Trinitarismo
+
+[Trinitarismo]: Trinitarismo #postura-b
+
+## A favor: Trinitarismo
+
+### Versículos (a favor: Trinitarismo) {isGroup: false}
+
+<Jn 1.1 — aclara que el Verbo era Dios y más adelante…>: [Jn 1.1](http://bible.com/149/jhn.1.1) “...y el Verbo era Dios.” aclara que el Verbo era Dios y más adelante en [Jn 1.14](http://bible.com/149/jhn.1.14) [explica que se refiere a Jesús implicando que Jesucristo es Dios (Padre) mismo](https://www.jw.org/es/publicaciones/libros/ense%C3%B1a/la-verdad-acerca-del-padre-el-hijo-y-el-esp%C3%ADritu-santo/#?insight[search_id]=5e9fdac6-953d-4ead-9f89-768adb3fd7f1&insight[search_result_index]=1). #favor #versiculo
+  +> [Trinitarismo]
+
+<R: Esta sección de la Biblia se escribió originalmente en…>: Esta sección de la Biblia se escribió originalmente en griego, y que luego se tradujo a otros idiomas ... para traducir más fielmente esa frase, deben emplearse otras expresiones. De acuerdo con estas traducciones, la Palabra no era Dios mismo, Más bien, el versículo muestra la posición elevada que ocupa la Palabra entre las criaturas de Jehová, y por eso dice que es un “dios”. En este texto, el nombre “dios”, con minúscula, se usa con el sentido de un “ser poderoso”: #replica
+  -> <Jn 1.1 — aclara que el Verbo era Dios y más adelante…>
+
+<“un ser divino era el Proyecto o la Palabra”>: “un ser divino era el Proyecto \[o la Palabra\]” #favor #versiculo
+  +> [Trinitarismo]
+
+<“la Palabra era divina”>: “la Palabra era divina” #favor #versiculo
+  +> [Trinitarismo]
+
+<“dios era la Palabra”>: “dios era la Palabra” #favor #versiculo
+  +> [Trinitarismo]
+
+<Lecturas>: Lecturas: #favor #versiculo
+  +> [Trinitarismo]
+
+<Lc 20.38>: [Lc 20.38](http://bible.com/149/luk.20.38) #favor #versiculo
+  +> [Trinitarismo]
+
+<Jn 1.6>: [Jn 1.6](http://bible.com/149/jhn.1.6) #favor #versiculo
+  +> [Trinitarismo]
+
+<Jn 1.12>: [Jn 1.12](http://bible.com/149/jhn.1.12) #favor #versiculo
+  +> [Trinitarismo]
+
+<1Jn 5.20 — “...en su Hijo Jesucristo. Éste es el…>: [1Jn 5.20](http://bible.com/149/1jn.5.20) “...en su Hijo Jesucristo. Éste es el verdadero Dios...” ; #favor #versiculo
+  +> [Trinitarismo]
+
+<Ro 9.5 — “...Cristo, el cual es Dios sobre todas las…>: [Ro 9.5](http://bible.com/149/rom.9.5) “...Cristo, el cual es Dios sobre todas las cosas...”; #favor #versiculo
+  +> [Trinitarismo]
+
+<Jn 10.33 — Jesucristo clamaba ser el Dios todopoderoso>: [Jn 10.33](http://bible.com/149/jhn.10.33) “...siendo hombre, te haces Dios.” ; Jesucristo clamaba ser el Dios todopoderoso. #favor #versiculo
+  +> [Trinitarismo]
+
+<Heb 1.3 — “el cual, siendo el resplandor de su gloria…>: [Heb 1.3](http://bible.com/149/heb.1.3) “el cual, siendo el resplandor de su gloria, y la imagen misma de su sustancia, y quien sustenta todas las cosas con la palabra de su poder...”; #favor #versiculo
+  +> [Trinitarismo]
+
+<Jn 10.30 — “Yo y el Padre uno somos.”>: [Jn 10.30](http://bible.com/149/jhn.10.30) “Yo y el Padre uno somos.”; #favor #versiculo
+  +> [Trinitarismo]
+
+<Mt 28.19 — Utiliza la palabra nombre en singular…>: [Mt 28.19](http://bible.com/149/mat.28.19) “...bautizándolos en el nombre del Padre, y del Hijo, y del Espíritu Santo;”; Utiliza la palabra nombre en singular intencionalmente, implicando que los 3 tienen el mismo nombre. #favor #versiculo
+  +> [Trinitarismo]
+
+<Ro 8.9 — El intentar argumentar que la definición de…>: [Ro 8.9](http://bible.com/149/rom.8.9) “...si es que el Espíritu de Dios mora en vosotros. Y si alguno no tiene el Espíritu de Cristo, no es de él.”; El intentar argumentar que la definición de espíritu dada por el Arrianismo de los TJ es la verdadera hace que este versículo carezca de sentido y lógica. Más bien está claramente implicando que el Espíritu de Dios y el Espíritu de Cristo es igual y el mismo. #favor #versiculo
+  +> [Trinitarismo]
+
+### Ideas o metáforas (a favor: Trinitarismo) {isGroup: false}
+
+<Muchas veces intentaron matar a Cristo precisamente porque…>: Muchas veces intentaron matar a Cristo precisamente porque se hacía igual a Dios. #favor #idea
+  +> [Trinitarismo]
+
+## En contra: Trinitarismo
+
+### Versículos (en contra: Trinitarismo) {isGroup: false}
+
+<Jn 1.18 — A Dios Todopoderoso ningún hombre lo ha…>: [Jn 1.18](http://bible.com/149/jhn.1.18) “A Dios nadie le vio jamás;...” “A Dios \[Todopoderoso\] ningún hombre lo ha visto jamás”. [Sin embargo, algunos seres humanos sí vieron al Hijo de Dios, Jesús](http://wol.jw.org/en/wol/d/r4/lp-s/1102005153) #contra #versiculo
+  -> [Trinitarismo]
+
+<R: el versículo continúa con “... el unigénito Hijo, que está…>: el versículo continúa con “... el unigénito Hijo, que está en el seno del Padre, él le ha dado a conocer.”; también [Jn 14.9](http://bible.com/149/jhn.14.9) “...El que me ha visto a mí, ha visto al Padre...”; #replica
+  -> <Jn 1.18 — A Dios Todopoderoso ningún hombre lo ha…>
+
+<Por ejemplo. Jueces 13:22 “Y dijo Manoa a su mujer…>: Por ejemplo. [Jueces 13:22](http://bible.com/149/jdg.13.22) “Y dijo Manoa a su mujer: Ciertamente moriremos, porque a Dios hemos visto.”; #contra #versiculo
+  -> [Trinitarismo]
+
+<Éxodo 33:11 — “Y hablaba Jehová a Moisés cara a cara, como…>: [Éxodo 33:11](http://bible.com/149/exo.33.11) “Y hablaba Jehová a Moisés cara a cara, como habla cualquiera a su compañero ...”; #contra #versiculo
+  -> [Trinitarismo]
+
+<Levítico 9:6 — 23-24 “”;>: [Levítico 9:6,23-24](http://bible.com/149/lev.9.6,23-24) “”; #contra #versiculo
+  -> [Trinitarismo]
+
+<en Jn 17:3 “... que te conozcan a ti, el único Dios…>: en [Jn 17:3](http://bible.com/149/jhn.17.3) “... que te conozcan a ti, el único Dios verdadero, y a Jesucristo, a quien has enviado.” [vemos](https://www.jw.org/es/publicaciones/revistas/wp20090401/es-jes%C3%BAs-Dios/#?insight[search_id]=5e9fdac6-953d-4ead-9f89-768adb3fd7f1&insight[search_result_index]=3) que Jesús establece una clara distinción entre él y su Padre celestial, al que llama “el único Dios verdadero”; #contra #versiculo
+  -> [Trinitarismo]
+
+<R: Jn 10:30 — Jn 1:1, 14; 2 Cor. 5:19;>: [Jn 10:30](http://bible.com/149/jhn.10.30); [Jn 1:1, 14](http://bible.com/149/jhn.1.1,14)[;](http://bible.com/149/jhn.1.1,14,2) [2 Cor. 5:19](http://bible.com/149/2co..5.19); #replica
+  -> <en Jn 17:3 “... que te conozcan a ti, el único Dios…>
+
+<Mat 28:19>: [Mat 28:19](http://bible.com/149/mat.28.19) #contra #versiculo
+  -> [Trinitarismo]
+
+<R: ?>: ? #replica
+  -> <Mat 28:19>
+
+### Ideas o metáforas (en contra: Trinitarismo) {isGroup: false}
+
+<“La doctrina trinitaria no se encuentra como tal en las…>: “[La doctrina trinitaria no se encuentra como tal en las Escrituras](http://www.jw.org/es/publicaciones/revistas/wp20090401/es-jes%C3%BAs-Dios/#?insight[search_id]=8c41be8b-8523-4eda-8acc-a0ab70a0f700&insight[search_result_index]=1)” (Diccionario crítico de Teología, ediciones Akal). Debido a ello, muchos de sus partidarios han buscado desesperadamente en la Biblia versículos con los que respaldar su teoría, aunque eso haya supuesto tergiversarlos. #contra #idea
+  -> [Trinitarismo]
+
+<R: Tampoco aparece la frase “El Padre, el Hijo y el E.S. son…>: Tampoco aparece la frase “El Padre, el Hijo y el E.S. son poderes diferentes,-hijo-y-primera-creación-de-dios-padre-y-el-e.s.-es-la-fuerza-activa-de-dios.)” u “omnipotencia” pero esto no las hace necesariamente mentira por sí mismas, se entiende que estos son términos que se les ha dado para explicar una doctrina que aparece en la Biblia, y este documento sirve también como desambiguación entre los términos en caso que se tengan conflictos en cuanto a sus significados. El hecho de que esta sea la posición pública las implicaciones la hacen calumniadora y agresiva. #replica
+  -> <“La doctrina trinitaria no se encuentra como tal en las…>
+
+<¿Cómo es posible que alguien esté junto a otro ser, y que a…>: ¿Cómo es posible que alguien esté junto a otro ser, y que a la vez sea ese mismo ser? #contra #idea
+  -> [Trinitarismo]
+
+<R: Parece que se tienen problemas con la definición misma de la…>: Parece que se tienen problemas con la definición misma de la doctrina de la trinidad. Pero es compleja al igual que el de la presencia de Dios. Por ejemplo: Cómo es posible que Dios siendo Santo no pudiendo estar frente al pecado sea omnipresente y estar con los pecadores? #replica
+  -> <¿Cómo es posible que alguien esté junto a otro ser, y que a…>
+
+# Resolución {isGroup: false}
+
+[Conclusión]: Todavía no hay resolución. #resolucion
+```
+<!-- argdown:fin -->

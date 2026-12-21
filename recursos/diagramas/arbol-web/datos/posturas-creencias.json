@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generated_at": "2026-12-13T15:23:33Z",
+  "generated_at": "2026-12-20T13:58:11Z",
   "source_document": "posturas-creencias.md",
   "root_questions": [
     "Q1"
@@ -23,6 +23,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -56,6 +57,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -89,6 +91,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -122,6 +125,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -162,6 +166,7 @@
           "vault_path": "apologética/Análisis de Doctrinas/Compilados de Idiologías/La Naturaleza de Dios — Posiciones sobre la Trinidad.md"
         }
       ],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -202,6 +207,7 @@
           "vault_path": "apologética/Análisis de Doctrinas/Otros Evangelios _ Religiones/JW/Jehovah Witnesses.md"
         }
       ],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -235,6 +241,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -268,6 +275,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -301,6 +309,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -334,6 +343,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -367,6 +377,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -400,6 +411,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -433,6 +445,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -466,6 +479,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -499,6 +513,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -532,6 +547,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -565,6 +581,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -598,6 +615,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -631,6 +649,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -664,6 +683,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -697,6 +717,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -730,6 +751,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -763,6 +785,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -796,6 +819,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -829,6 +853,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -869,6 +894,7 @@
           "vault_path": "apologética/Análisis de Doctrinas/La Biblia/Is The Bible Inspired/Is the Bible God’s Revelation_.md"
         }
       ],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -902,6 +928,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -935,6 +962,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -975,6 +1003,7 @@
           "vault_path": "recursos/definiciones/tipos-de-inspiracion-biblica.md"
         }
       ],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1008,6 +1037,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1048,6 +1078,7 @@
           "vault_path": "apologética/Análisis de Doctrinas/La Biblia/Is The Bible Inspired/Is the Bible God’s Revelation_.md"
         }
       ],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1100,6 +1131,7 @@
           "vault_path": "apologética/Análisis de Doctrinas/La Biblia/The Bible, Weapon of Desperate.md"
         }
       ],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1133,6 +1165,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1166,6 +1199,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1199,6 +1233,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1232,6 +1267,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1278,6 +1314,7 @@
           "vault_path": "apologética/Análisis de Doctrinas/Compilados de Idiologías/La Depravación Total del Hombre.md"
         }
       ],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1311,6 +1348,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1344,6 +1382,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1377,6 +1416,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1410,6 +1450,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1443,6 +1484,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1476,6 +1518,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1509,6 +1552,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1542,6 +1586,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1575,6 +1620,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1608,6 +1654,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1641,6 +1688,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1681,6 +1729,7 @@
           "vault_path": "apologética/Análisis de Doctrinas/Otros Evangelios _ Religiones/Calvinismo/Monergismo.md"
         }
       ],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1721,6 +1770,7 @@
           "vault_path": "apologética/Análisis de Doctrinas/Otros Evangelios _ Religiones/Calvinismo/La Predestinación.md"
         }
       ],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1754,6 +1804,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1794,6 +1845,7 @@
           "vault_path": "apologética/Análisis de Doctrinas/La Salvación Bautismal.md"
         }
       ],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1834,6 +1886,7 @@
           "vault_path": "apologética/Análisis de Doctrinas/Otros Evangelios _ Religiones/La Perdida de la Salvación.md"
         }
       ],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1874,6 +1927,7 @@
           "vault_path": "apologética/Análisis de Doctrinas/Otros Evangelios _ Religiones/Calvinismo/Monergismo.md"
         }
       ],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1914,6 +1968,7 @@
           "vault_path": "recursos/definiciones/tipos-de-inspiracion-biblica.md"
         }
       ],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1947,6 +2002,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -1995,6 +2051,7 @@
           "vault_path": "recursos/definiciones/tipos-de-inspiracion-biblica.md"
         }
       ],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -2035,6 +2092,7 @@
           "vault_path": "recursos/definiciones/tipos-de-inspiracion-biblica.md"
         }
       ],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -2072,6 +2130,7 @@
       ],
       "is_convergence": true,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -2105,6 +2164,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -2145,6 +2205,7 @@
           "vault_path": "apologética/Análisis de Doctrinas/Compilados de Idiologías/La Naturaleza de Dios — Posiciones sobre la Trinidad.md"
         }
       ],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -2178,6 +2239,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -2211,6 +2273,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -2257,6 +2320,7 @@
           "vault_path": "apologética/Análisis de Doctrinas/Compilados de Idiologías/La Naturaleza de Dios — Posiciones sobre la Trinidad.md"
         }
       ],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -2290,6 +2354,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -2323,6 +2388,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -2356,6 +2422,7 @@
       ],
       "is_convergence": false,
       "wikilinks": [],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -2396,6 +2463,7 @@
           "vault_path": "recursos/definiciones/naturalezas-de-cristo.md"
         }
       ],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -2436,6 +2504,7 @@
           "vault_path": "recursos/definiciones/naturalezas-de-cristo.md"
         }
       ],
+      "timeline_events": [],
       "answers": [
         {
           "key": "A",
@@ -2467,6 +2536,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P2": {
@@ -2479,6 +2549,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q2"
       ]
@@ -2493,6 +2564,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q3"
       ]
@@ -2559,6 +2631,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P5": {
@@ -2571,6 +2644,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q4"
       ]
@@ -2585,6 +2659,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q5"
       ]
@@ -2599,6 +2674,9 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [
+        "nicea"
+      ],
       "question_axes": [
         "Q6"
       ]
@@ -2620,6 +2698,7 @@
           "vault_path": "apologética/Análisis de Doctrinas/God Related/El Arrianismo de TJ.md"
         }
       ],
+      "timeline_events": [],
       "question_axes": []
     },
     "P9": {
@@ -2645,6 +2724,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P10": {
@@ -2657,6 +2737,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P11": {
@@ -2669,6 +2750,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q7"
       ]
@@ -2696,6 +2778,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P13": {
@@ -2708,6 +2791,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q8"
       ]
@@ -2722,6 +2806,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q9"
       ]
@@ -2773,6 +2858,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P16": {
@@ -2785,6 +2871,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P17": {
@@ -2797,6 +2884,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q10"
       ]
@@ -2824,6 +2912,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P19": {
@@ -2852,6 +2941,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P20": {
@@ -2864,6 +2954,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q11"
       ]
@@ -2878,6 +2969,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q12"
       ]
@@ -2892,6 +2984,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P23": {
@@ -2904,6 +2997,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q13"
       ]
@@ -2918,6 +3012,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P25": {
@@ -2930,6 +3025,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q14"
       ]
@@ -2944,6 +3040,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P27": {
@@ -2956,6 +3053,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q15"
       ]
@@ -2970,6 +3068,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P29": {
@@ -2982,6 +3081,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P30": {
@@ -2994,6 +3094,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q16"
       ]
@@ -3024,6 +3125,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P32": {
@@ -3036,6 +3138,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q17"
       ]
@@ -3050,6 +3153,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q18"
       ]
@@ -3064,6 +3168,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P35": {
@@ -3076,6 +3181,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q19"
       ]
@@ -3090,6 +3196,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P37": {
@@ -3102,6 +3209,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q20"
       ]
@@ -3116,6 +3224,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P39": {
@@ -3128,6 +3237,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q21"
       ]
@@ -3142,6 +3252,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q22"
       ]
@@ -3156,6 +3267,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q23"
       ]
@@ -3170,6 +3282,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P43": {
@@ -3182,6 +3295,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P44": {
@@ -3194,6 +3308,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P45": {
@@ -3206,6 +3321,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q24",
         "Q61"
@@ -3221,6 +3337,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q25"
       ]
@@ -3235,6 +3352,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P48": {
@@ -3260,6 +3378,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P49": {
@@ -3272,6 +3391,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q26"
       ]
@@ -3286,6 +3406,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P51": {
@@ -3298,6 +3419,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q27"
       ]
@@ -3312,6 +3434,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q28",
         "Q29"
@@ -3327,6 +3450,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P54": {
@@ -3339,6 +3463,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P55": {
@@ -3351,6 +3476,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P56": {
@@ -3363,6 +3489,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q30"
       ]
@@ -3377,6 +3504,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P58": {
@@ -3389,6 +3517,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q31"
       ]
@@ -3403,6 +3532,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P60": {
@@ -3415,6 +3545,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q32"
       ]
@@ -3429,6 +3560,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q33",
         "Q35",
@@ -3449,6 +3581,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q34"
       ]
@@ -3463,6 +3596,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P64": {
@@ -3515,6 +3649,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P65": {
@@ -3552,6 +3687,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P66": {
@@ -3637,6 +3773,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P67": {
@@ -3662,6 +3799,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P68": {
@@ -3711,6 +3849,9 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [
+        "concilio-vaticano-i"
+      ],
       "question_axes": []
     },
     "P69": {
@@ -3823,6 +3964,9 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [
+        "trento"
+      ],
       "question_axes": []
     },
     "P70": {
@@ -3835,6 +3979,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q38",
         "Q39"
@@ -3911,6 +4056,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P72": {
@@ -3923,6 +4069,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P73": {
@@ -3935,6 +4082,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q40"
       ]
@@ -3949,6 +4097,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P75": {
@@ -3961,6 +4110,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q41"
       ]
@@ -3975,6 +4125,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q42"
       ]
@@ -3989,6 +4140,9 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [
+        "concilio-de-efeso"
+      ],
       "question_axes": []
     },
     "P78": {
@@ -4001,6 +4155,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P79": {
@@ -4013,6 +4168,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P80": {
@@ -4025,6 +4181,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P81": {
@@ -4037,6 +4194,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q43",
         "Q47"
@@ -4065,6 +4223,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q44"
       ]
@@ -4116,6 +4275,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q45"
       ]
@@ -4143,6 +4303,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P85": {
@@ -4155,6 +4316,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q46"
       ]
@@ -4182,6 +4344,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P87": {
@@ -4194,6 +4357,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P88": {
@@ -4246,6 +4410,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P89": {
@@ -4258,6 +4423,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P90": {
@@ -4270,6 +4436,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q48"
       ]
@@ -4284,6 +4451,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P92": {
@@ -4309,6 +4477,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q49",
         "Q50",
@@ -4355,6 +4524,9 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [
+        "dort"
+      ],
       "question_axes": []
     },
     "P94": {
@@ -4479,6 +4651,9 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [
+        "remonstrantes"
+      ],
       "question_axes": []
     },
     "P95": {
@@ -4531,6 +4706,9 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [
+        "dort"
+      ],
       "question_axes": []
     },
     "P96": {
@@ -4631,6 +4809,9 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [
+        "remonstrantes"
+      ],
       "question_axes": []
     },
     "P97": {
@@ -4707,6 +4888,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P98": {
@@ -4719,6 +4901,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q52"
       ]
@@ -4733,6 +4916,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P100": {
@@ -4821,6 +5005,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P101": {
@@ -4879,6 +5064,9 @@
           "href": "../../../apologética/Conclusiónes/Conclusión de la Pérdida de la Salvación.md",
           "vault_path": "apologética/Conclusiónes/Conclusión de la Pérdida de la Salvación.md"
         }
+      ],
+      "timeline_events": [
+        "dort"
       ],
       "question_axes": []
     },
@@ -5016,6 +5204,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P103": {
@@ -5068,6 +5257,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P104": {
@@ -5180,6 +5370,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P105": {
@@ -5217,6 +5408,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q59"
       ]
@@ -5231,6 +5423,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q56"
       ]
@@ -5245,6 +5438,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P108": {
@@ -5257,6 +5451,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P109": {
@@ -5269,6 +5464,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P110": {
@@ -5281,6 +5477,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q59"
       ]
@@ -5310,6 +5507,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P112": {
@@ -5324,6 +5522,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P113": {
@@ -5364,6 +5563,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q59"
       ]
@@ -5439,6 +5639,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P115": {
@@ -5451,6 +5652,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P116": {
@@ -5463,6 +5665,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q60"
       ]
@@ -5477,6 +5680,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P118": {
@@ -5489,6 +5693,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q62"
       ]
@@ -5503,6 +5708,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P120": {
@@ -5515,6 +5721,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P121": {
@@ -5527,6 +5734,9 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [
+        "nicea"
+      ],
       "question_axes": [
         "Q63"
       ]
@@ -5541,6 +5751,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q64"
       ]
@@ -5568,6 +5779,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P124": {
@@ -5580,6 +5792,9 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [
+        "concilio-de-constantinopla-381"
+      ],
       "question_axes": [
         "Q65"
       ]
@@ -5594,6 +5809,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P126": {
@@ -5606,6 +5822,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q66"
       ]
@@ -5620,6 +5837,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P128": {
@@ -5632,6 +5850,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q67"
       ]
@@ -5659,6 +5878,9 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [
+        "concilio-de-efeso"
+      ],
       "question_axes": []
     },
     "P130": {
@@ -5671,6 +5893,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": [
         "Q68"
       ]
@@ -5685,6 +5908,9 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [
+        "concilio-de-calcedonia"
+      ],
       "question_axes": []
     },
     "P132": {
@@ -5746,6 +5972,9 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [
+        "concilio-de-calcedonia"
+      ],
       "question_axes": [
         "Q69"
       ]
@@ -5785,6 +6014,7 @@
       ],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "P134": {
@@ -5868,6 +6098,7 @@
           "vault_path": "recursos/definiciones/diotelitismo.md"
         }
       ],
+      "timeline_events": [],
       "question_axes": []
     },
     "P135": {
@@ -5880,6 +6111,7 @@
       "traditions": [],
       "notes": [],
       "wikilinks": [],
+      "timeline_events": [],
       "question_axes": []
     },
     "PR1": {

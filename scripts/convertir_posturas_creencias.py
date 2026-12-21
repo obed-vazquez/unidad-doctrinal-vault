@@ -44,6 +44,10 @@ LABEL_WIDTH = 30
 QUESTION_COLORS = ("#FFF3CD", "#8A6D3B", "#2F250D")
 POSTURE_COLORS = ("#E7F1FF", "#2E6DA4", "#102A43")
 WIKILINK = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
+# `{ [[evento:<id>]] }`: liga a un evento de la línea del tiempo (scripture-
+# timeline) por su id fijo. No es una nota ni una tradición: se guarda aparte
+# en `timeline_events` y scripts/eventos_timeline.py trae sus datos.
+EVENT_LINK = re.compile(r"\[\[\s*evento\s*:\s*([^\]|\s]+)\s*(?:\|[^\]]*)?\]\]", re.IGNORECASE)
 # El espacio tras el guion es opcional: el árbol trae aristas escritas como
 # `-No -- aclaración`. El (?!-) evita que una regla horizontal `---` entre.
 LIST_ITEM = re.compile(r"^(?P<indent>[ \t]*)-(?!-)\s*(?P<text>.+?)\s*$")
@@ -160,6 +164,7 @@ def display_text(value: str) -> str:
     def replace_wikilink(match: re.Match[str]) -> str:
         return match.group(2) or match.group(1)
 
+    value = EVENT_LINK.sub(" ", value)  # la liga a un evento no tiene texto visible
     value = WIKILINK.sub(replace_wikilink, value)
     # La marca `~` no forma parte del nombre: sin quitarla aquí, una postura
     # marcada en un lugar y citada sin marca en otro (`&`, `->`) dejaría de
@@ -862,6 +867,28 @@ def strip_groups(value: str) -> str:
     return " ".join(GROUP.sub(" ", value).split())
 
 
+def timeline_event_ids(*texts: str | None) -> list[str]:
+    """Ids de `[[evento:<id>]]` en el orden en que aparecen, sin repetir."""
+
+    ids: list[str] = []
+    for text in texts:
+        for match in EVENT_LINK.finditer(text or ""):
+            event_id = match.group(1).strip().lower()
+            if event_id and event_id not in ids:
+                ids.append(event_id)
+    return ids
+
+
+def strip_event_links(value: str) -> str:
+    """Quita las ligas a eventos y las comas que dejan sueltas en su grupo."""
+
+    value = EVENT_LINK.sub(" ", value or "")
+    value = re.sub(r"\{\s*[,\s]*\}", " ", value)
+    value = re.sub(r"\{\s*,\s*", "{", value)
+    value = re.sub(r",\s*\}", "}", value)
+    return value
+
+
 def capitalize_first(value: str) -> str:
     return value[:1].upper() + value[1:] if value else value
 
@@ -932,7 +959,7 @@ def parse_groups(raw_label: str) -> list[dict]:
 
     traditions: list[dict] = []
     seen: set[str] = set()
-    for match in GROUP.finditer(raw_label):
+    for match in GROUP.finditer(strip_event_links(raw_label)):
         inner = plain_text(match.group(1))
         if not inner:
             continue
@@ -1048,6 +1075,8 @@ def resolve_note_path(target: str, repository_root: Path) -> Path | None:
 def parse_wikilinks(raw_label: str, repository_root: Path, web_directory: Path) -> list[dict]:
     links: list[dict] = []
     for match in WIKILINK.finditer(raw_label):
+        if EVENT_LINK.fullmatch(match.group(0)):
+            continue  # liga a la línea del tiempo, no a una nota
         target = match.group(1).strip()
         label = (match.group(2) or match.group(1)).strip()
         note = resolve_note_path(target, repository_root)
@@ -1096,6 +1125,9 @@ def build_web_model(
             "traditions": traditions,
             "notes": [],
             "wikilinks": parse_wikilinks(posture.raw, repository_root, web_directory),
+            "timeline_events": timeline_event_ids(
+                posture.raw, *(raw for raw, _, _ in occurrences.get(posture_id, []))
+            ),
             "question_axes": list(posture.questions),
         }
 
@@ -1166,6 +1198,7 @@ def build_web_model(
             "wikilinks": parse_wikilinks(
                 question.raw or question.text, repository_root, web_directory
             ),
+            "timeline_events": timeline_event_ids(question.raw or question.text),
             "answers": answers,
         }
 
