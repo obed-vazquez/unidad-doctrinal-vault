@@ -638,7 +638,13 @@
     NIVELES_CERTEZA: 7,      // la barra es continua; por dentro se cuantiza a estos niveles
     ramasSinRespuesta: {},   // cuestionario: rama cerrada sin elegir respuesta { Q1: true }
     superpuestas: {},        // vista previa del cuestionario (solo ese recorrido)
-    rutasExploradas: {},   // respuestas fijadas al pulsar «Explorar»
+    rutasExploradas: {},   // respuestas fijadas al pulsar «Explorar» dentro del Cuestionario
+    /* Camino de «Explorar» fuera del Cuestionario: solo abre el árbol. No es
+       respuesta (el Cuestionario, el reporte y Creencias no lo ven), no se
+       guarda al recargar y se quita con otro «Explorar» o con el aviso
+       «Explorando: … ✕». Ver D-7 en specs/pruebas-creencias-opcionales.md. */
+    rutasSoloArbol: {},
+    exploradoSoloArbol: null, // nombre de lo explorado, para el aviso
     posturasExploradasCuestionario: [], // tras Explorar en cuestionario: solo su pregunta definitoria
     /* Lo que el panel abre mientras está desplegado: { respuestas, nodos }.
        Es de dibujado y efímero. No se guarda ni viaja en el enlace, así que
@@ -709,20 +715,42 @@
       return mezcla;
     },
 
+    /* Lo que dibuja el árbol: las respuestas efectivas más el camino que
+       «Explorar» abrió fuera del Cuestionario. Solo para visibilidad; lo que
+       cuenta como contestado sigue saliendo de respuestasEfectivas().
+
+       Historia (por qué hay dos): en el PR #18 el camino de «Explorar» fuera
+       del Cuestionario se volvió temporal (D-7) para que el Cuestionario no
+       diera por contestadas preguntas que el usuario solo exploró. Como el
+       árbol se dibuja con las mismas respuestas, soltarlo al deseleccionar
+       también cerraba el árbol hasta la raíz con cualquier clic, y «Explorar»
+       dejaba de servir. Separar las dos cosas resuelve ambas: el árbol
+       conserva lo explorado y el Cuestionario nunca lo ve. NO volver a meter
+       rutasSoloArbol en respuestasEfectivas(). */
+    respuestasDelArbol: function () {
+      var mezcla = this.respuestasEfectivas();
+      if (this.divulgacion === 'cuestionario') return mezcla;
+      var clave;
+      for (clave in this.rutasSoloArbol) {
+        if (mezcla[clave] == null) mezcla[clave] = this.rutasSoloArbol[clave];
+      }
+      return mezcla;
+    },
+
     visibles: function () {
-      return nodosVisibles(this.grafo, this.respuestasEfectivas(),
+      return nodosVisibles(this.grafo, this.respuestasDelArbol(),
         this.divulgacion, this.expandidos, this.aperturaCreencias, this.ramasSinRespuesta);
     },
 
     aristasDe: function (visibles) {
-      return aristasVisibles(this.grafo, visibles, this.respuestasEfectivas(),
+      return aristasVisibles(this.grafo, visibles, this.respuestasDelArbol(),
         this.divulgacion, this.aperturaCreencias);
     },
 
     /* Sin la apertura del panel a propósito: el camino elegido es el del
        usuario, y marcar creencias no lo reescribe. */
     caminoElegido: function () {
-      return nodosEnCaminoElegido(this.grafo, this.respuestasEfectivas(), this.ramasSinRespuesta);
+      return nodosEnCaminoElegido(this.grafo, this.respuestasDelArbol(), this.ramasSinRespuesta);
     },
 
     fijarDivulgacion: function (valor) {
@@ -768,7 +796,7 @@
     /* Al entrar en exploración libre, los nodos que ya tenían hijos a la vista
        quedan expandidos para no colapsar el árbol que el usuario construyó. */
     sembrarExpandidos: function (desdeModo) {
-      var visibles = nodosVisibles(this.grafo, this.respuestasEfectivas(),
+      var visibles = nodosVisibles(this.grafo, this.respuestasDelArbol(),
         desdeModo || 'indagatorio', this.expandidos);
       var sembrados = new Set();
       visibles.forEach(function (id) {
@@ -788,7 +816,7 @@
     olvidarExpandidosOcultos: function () {
       if (!this.grafo) return;
       var modo = this.divulgacion === 'edicion' ? 'edicion' : 'exploracion';
-      var visibles = nodosVisibles(this.grafo, this.respuestasEfectivas(),
+      var visibles = nodosVisibles(this.grafo, this.respuestasDelArbol(),
         modo, this.expandidos);
       var self = this;
       Array.from(this.expandidos).forEach(function (id) {
@@ -857,7 +885,7 @@
       delete this.certezas[preguntaId];
       this.ramasSinRespuesta[preguntaId] = true;
       podarInalcanzables(this.grafo, this.respuestas, this.ramasSinRespuesta,
-        this.respuestasEfectivas());
+        this.respuestasDelArbol());
       this.limpiarHuérfanos();
       this.emitir('respuesta');
     },
@@ -868,7 +896,7 @@
     responder: function (preguntaId, clave, certeza) {
       if (this.divulgacion === 'indagatorio' && this.grafo) {
         var anfitrion = this.grafo.anfitrionDePregunta(preguntaId);
-        var camino = nodosEnCaminoElegido(this.grafo, this.respuestasEfectivas(),
+        var camino = nodosEnCaminoElegido(this.grafo, this.respuestasDelArbol(),
           this.ramasSinRespuesta);
         if (anfitrion && !camino.has(anfitrion)) return;
       }
@@ -877,7 +905,7 @@
         delete this.respuestas[preguntaId];
         delete this.superpuestas[preguntaId];
         podarInalcanzables(this.grafo, this.respuestas, this.ramasSinRespuesta,
-          this.respuestasEfectivas());
+          this.respuestasDelArbol());
       }
       this.respuestas[preguntaId] = clave;
       var nivel = Math.round(Number(certeza));
@@ -909,17 +937,16 @@
        descendientes seguían guardadas y la rama entera reaparecía intacta al
        volver a responder la misma pregunta. Los nodos que siguen alcanzados
        por otra rama conservan su respuesta. */
-    /* Se cuentan las respuestas efectivas (propias + rama de «Explorar»), no
-       solo las propias. NO regresar a `this.respuestas`: fuera del
-       Cuestionario la rama de «Explorar» es temporal y se suelta en cuanto su
-       nodo deja de estar seleccionado (D-7, specs/pruebas-creencias-opcionales.md,
-       caso 13b.9). Contando solo las respuestas propias, responder una
-       pregunta de esa rama hacía que el nodo explorado pareciera huérfano: se
-       deseleccionaba, la rama se soltaba y el árbol entero se colapsaba hasta
-       la raíz. Lo comprueba prueba-creencias.js («Responder sobre la rama
-       temporal de «Explorar»»). */
+    /* Se cuentan las respuestas del árbol (propias + camino de «Explorar»),
+       no solo las propias. NO regresar a `this.respuestas`: contando solo
+       las propias, responder una pregunta del camino explorado hacía que el
+       nodo explorado pareciera huérfano y se deseleccionaba; con la rama
+       ligada a la selección (versión anterior de D-7) eso colapsaba el árbol
+       entero hasta la raíz. Caso 13b.9 de specs/pruebas-creencias-opcionales.md;
+       lo comprueba prueba-creencias.js («Camino de «Explorar» fuera del
+       Cuestionario»). */
     limpiarHuérfanos: function () {
-      var visibles = nodosVisibles(this.grafo, this.respuestasEfectivas(), false);
+      var visibles = nodosVisibles(this.grafo, this.respuestasDelArbol(), false);
       var self = this;
       Object.keys(this.fijados).forEach(function (id) {
         if (!visibles.has(id)) delete self.fijados[id];
@@ -955,7 +982,7 @@
       delete this.superpuestas[preguntaId];
       delete this.ramasSinRespuesta[preguntaId];
       podarInalcanzables(this.grafo, this.respuestas, this.ramasSinRespuesta,
-        this.respuestasEfectivas());
+        this.respuestasDelArbol());
       this.limpiarHuérfanos();
       this.emitir('respuesta');
     },
@@ -1006,6 +1033,8 @@
       this.superpuestas = {};
       this.aperturaCreencias = null;
       this.rutasExploradas = {};
+      this.rutasSoloArbol = {};
+      this.exploradoSoloArbol = null;
       this.posturasExploradasCuestionario = [];
       this.resaltados = new Set();
       this.resaltadosCreencias = new Set();
@@ -1039,8 +1068,8 @@
           respuestas: this.respuestas,
           certezas: this.certezas,
           ramasSinRespuesta: this.ramasSinRespuesta,
-          // El camino de «Explorar» fuera del Cuestionario es temporal: no se guarda.
-          rutasExploradas: this.rutaExploradaTemporal ? (this.rutasPreviasTemporal || {}) : this.rutasExploradas,
+          // rutasSoloArbol (el «Explorar» fuera del Cuestionario) no se guarda a propósito.
+          rutasExploradas: this.rutasExploradas,
           posturasExploradasCuestionario: this.posturasExploradasCuestionario,
           resaltados: Array.from(this.resaltados),
           fijados: this.fijados,
@@ -1155,6 +1184,9 @@
       });
       Object.keys(this.rutasExploradas).forEach(function (qid) {
         if (!self.datos.questions[qid]) delete self.rutasExploradas[qid];
+      });
+      Object.keys(this.rutasSoloArbol).forEach(function (qid) {
+        if (!self.datos.questions[qid]) delete self.rutasSoloArbol[qid];
       });
       if (!this.certezas) this.certezas = {};
       Object.keys(this.certezas).forEach(function (qid) {

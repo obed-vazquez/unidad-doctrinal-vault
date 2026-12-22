@@ -815,3 +815,10 @@ body.en-cuestionario .btn-volver {
   /* En celular la barra son dos renglones: la píldora completa se vería rara. */
   #barra { border-radius: 22px; padding: 8px; }
 }
+
+/* Aviso «Explorando: … ✕»: el árbol muestra un camino de «Explorar» que no
+   cuenta como respuesta; la ✕ lo cierra y vuelve al árbol propio. */
+#barra .boton.explorando, .boton.explorando { gap: 6px; cursor: default; background: var(--resalte-suave); border-color: var(--resalte); color: var(--resalte); max-width: 320px; }
+.boton.explorando .rotulo { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.explorando-cerrar { border: 0; background: transparent; color: inherit; cursor: pointer; font: inherit; padding: 0 2px; }
+.explorando-cerrar:hover { color: var(--texto); }

@@ -618,14 +618,14 @@ comprobar('marcar «Sin respuesta» elimina esa pregunta de las pendientes',
 comprobar('la pregunta ya respondida sigue fuera de las pendientes',
   despuesSinRespuesta.indexOf(entradaSN.pregunta.id) === -1);
 
-/* ------------------------- responder sobre la rama temporal (D-7) ------ */
+/* ------------------------- camino de «Explorar» solo en el árbol (D-7) -- */
 
-console.log('\n== Responder sobre la rama temporal de «Explorar» ==');
+console.log('\n== Camino de «Explorar» fuera del Cuestionario ==');
 
-/* Fuera del cuestionario, la rama de «Explorar» vive mientras su nodo siga
-   seleccionado. Responder una pregunta de esa rama no deselecciona el nodo:
-   si lo hiciera, la rama se soltaría y el árbol se cerraría hasta la raíz. */
-function prepararRamaTemporal() {
+/* Fuera del Cuestionario, el camino de «Explorar» abre el árbol hasta la
+   postura y se queda hasta que el usuario lo cierra; nunca cuenta como
+   respuesta para el Cuestionario ni se guarda. */
+function prepararCaminoSoloArbol() {
   Estado._oyentes = [];
   Estado.fijarDivulgacion('indagatorio');
   Estado.respuestas = {};
@@ -634,28 +634,36 @@ function prepararRamaTemporal() {
   Estado.ramasSinRespuesta = {};
   Estado.posturasExploradasCuestionario = [];
   Estado.rutasExploradas = {};
+  Estado.rutasSoloArbol = {};
   Object.keys(resolucionA.respuestas).forEach(function (qid) {
-    Estado.rutasExploradas[qid] = resolucionA.respuestas[qid];
+    Estado.rutasSoloArbol[qid] = resolucionA.respuestas[qid];
   });
+  Estado.exploradoSoloArbol = 'A';
   Estado.seleccionado = nodoDe(ID_A);
-  Estado.rutaExploradaTemporal = nodoDe(ID_A);
-  Estado.rutasPreviasTemporal = {};
 }
 
-prepararRamaTemporal();
+prepararCaminoSoloArbol();
+comprobar('el nodo explorado está a la vista', Estado.visibles().has(nodoDe(ID_A)));
+comprobar('el camino explorado no cuenta como respuesta del Cuestionario',
+  Estado.respuestasEfectivas()[PREGUNTA_ORIGEN] === undefined);
+Estado.seleccionado = null;
+comprobar('deseleccionar no cierra el árbol explorado', Estado.visibles().has(nodoDe(ID_A)));
+
+prepararCaminoSoloArbol();
 Estado.responder(PREGUNTA_AB.id, RESPUESTA_A.key);
-comprobar('responder «' + RESPUESTA_A.key + '» en la rama temporal conserva la selección del nodo explorado',
+comprobar('responder «' + RESPUESTA_A.key + '» en el camino explorado conserva la selección',
   Estado.seleccionado === nodoDe(ID_A), String(Estado.seleccionado));
 comprobar('tras responder, el nodo explorado sigue visible',
   Estado.visibles().has(nodoDe(ID_A)));
 
-prepararRamaTemporal();
-Estado.responder(PREGUNTA_ORIGEN, Estado.rutasExploradas[PREGUNTA_ORIGEN]);
-comprobar('responder una pregunta anterior de la rama temporal conserva la selección',
-  Estado.seleccionado === nodoDe(ID_A), String(Estado.seleccionado));
+prepararCaminoSoloArbol();
+Estado.fijarDivulgacion('cuestionario');
+comprobar('en el Cuestionario el camino explorado fuera de él no se dibuja',
+  Estado.respuestasDelArbol()[PREGUNTA_ORIGEN] === undefined);
+Estado.fijarDivulgacion('indagatorio');
 
-Estado.rutaExploradaTemporal = null;
-Estado.rutasPreviasTemporal = null;
+Estado.rutasSoloArbol = {};
+Estado.exploradoSoloArbol = null;
 Estado.rutasExploradas = {};
 Estado.respuestas = {};
 

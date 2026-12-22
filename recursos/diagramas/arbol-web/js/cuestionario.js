@@ -1834,7 +1834,12 @@
       return;
     }
     if (accion === 'arbol') {
-      if (deps.fijarRecorrido) deps.fijarRecorrido('indagatorio');
+      // Con una sola pregunta en pantalla, el árbol se abre encuadrado en ella.
+      var bloques = raiz.querySelectorAll('.quiz-bloque');
+      var qidArbol = raiz.dataset.pregunta
+        || (bloques.length === 1 ? bloques[0].id.replace(/^quiz-q-/, '') : null);
+      if (qidArbol && deps.verPreguntaEnArbol) deps.verPreguntaEnArbol(qidArbol);
+      else if (deps.fijarRecorrido) deps.fijarRecorrido('indagatorio');
       return;
     }
     if (accion === 'explorar-postura') {
@@ -1860,8 +1865,6 @@
       nombrePreguntadoEnCarga = false;
       estado.superpuestas = {};
       estado.rutasExploradas = {};
-      estado.rutaExploradaTemporal = null;
-      estado.rutasPreviasTemporal = null;
       estado.posturasExploradasCuestionario = [];
       estado.emitir('respuesta');
     }

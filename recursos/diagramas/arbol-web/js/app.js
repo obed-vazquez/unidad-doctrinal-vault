@@ -450,7 +450,9 @@
     var apertura = calcularAperturaCreencias();
     var exploracion = calcularExploracion();
     caminoActual = exploracion;
-    var respuestas = Estado.respuestasEfectivas();
+    // El lienzo dibuja también el camino de «Explorar» que no cuenta como
+    // respuesta (ver Estado.respuestasDelArbol).
+    var respuestas = Estado.respuestasDelArbol();
     var enEdicion = Estado.divulgacion === 'edicion';
     var grafoVista = (enEdicion && Arbol.grafoConControles)
       ? Arbol.grafoConControles(Estado.grafo) : Estado.grafo;
@@ -595,6 +597,11 @@
     dom.btnResaltados.hidden = cuantosResaltados === 0;
     dom.btnLimpiarResaltados.hidden = cuantosResaltados === 0;
     dom.sepResaltados.hidden = cuantosResaltados === 0;
+    var explorando = Estado.divulgacion !== 'cuestionario' && !!Estado.exploradoSoloArbol;
+    dom.avisoExplorando.hidden = !explorando;
+    dom.sepExplorando.hidden = !explorando;
+    dom.textoExplorando.textContent = explorando
+      ? t('explorando', { nombre: Estado.exploradoSoloArbol }) : '';
     dom.panel.classList.toggle('cerrado', !Estado.panelAbierto);
     dom.panel.classList.toggle('ancho',
       !!(Estado.panelAbierto && PESTANAS_ANCHAS[Estado.pestana]));
@@ -1612,6 +1619,30 @@
     return ids;
   }
 
+  /* Dentro del Cuestionario, «Explorar» fija el camino como parte de
+     contestar (rutasExploradas, se guarda). Fuera de él solo abre el árbol
+     (rutasSoloArbol): el Cuestionario, el reporte y Creencias no lo ven, no
+     se guarda al recargar y se quita con otro «Explorar» o con el aviso
+     «Explorando: … ✕». Ver la historia en Estado.respuestasDelArbol (js/state.js)
+     y D-7 en specs/pruebas-creencias-opcionales.md. */
+  function fijarCaminoExplorado(respuestas, omitir, nombre) {
+    if (Estado.divulgacion === 'cuestionario') {
+      persistirRutaExplorada({ respuestas: respuestas }, true, omitir);
+      return;
+    }
+    Estado.rutasSoloArbol = {};
+    Object.keys(respuestas).forEach(function (qid) {
+      Estado.rutasSoloArbol[qid] = respuestas[qid];
+    });
+    Estado.exploradoSoloArbol = nombre || null;
+  }
+
+  function cerrarCaminoExplorado() {
+    Estado.rutasSoloArbol = {};
+    Estado.exploradoSoloArbol = null;
+    Estado.emitir('respuesta');
+  }
+
   function explorarPostura(pid) {
     var ruta = resolverRutaPostura(pid);
     if (!ruta || !ruta.nodoId) return;
@@ -1625,8 +1656,8 @@
         omitir[entrada.pregunta.id] = true;
       }
     }
-    var previas = copiarRutasPersistentes();
-    persistirRutaExplorada(ruta.resolucion, true, omitir);
+    var postura = Estado.datos.postures[pid];
+    fijarCaminoExplorado(ruta.resolucion.respuestas, omitir, postura && postura.label);
     if (Estado.divulgacion === 'cuestionario') {
       Estado.posturasExploradasCuestionario = [pid];
     } else {
@@ -1635,78 +1666,12 @@
     expandirNodosExplorados(ruta.resolucion);
     limpiarSeleccionCreencias();
     Estado.seleccionado = ruta.nodoId;
-    marcarRutaTemporal(ruta.nodoId, previas);
     Estado.panelAbierto = false;
     Estado.vista = 'grafo';
     Estado.emitir('panel');
     global.setTimeout(function () {
       Vista.encuadrarNodoYDescendientes(ruta.nodoId, true);
     }, 120);
-  }
-
-  /* Fuera del Cuestionario, el camino de «Explorar» es temporal y va ligado a
-     la selección: mientras el nodo explorado siga seleccionado, el Cuestionario
-     lo toma como contestado; al deseleccionarlo (o seleccionar otro) se quita,
-     y el Cuestionario vuelve a la última pregunta de las respuestas propias del
-     usuario, que nunca se tocan. Tampoco se guarda al recargar. «Explorar»
-     dentro del Cuestionario no cambia: su camino sí se queda. */
-  /* Rutas que sí deben quedarse (las que había antes del camino temporal). */
-  function copiarRutasPersistentes() {
-    var fuente = Estado.rutaExploradaTemporal ? Estado.rutasPreviasTemporal : Estado.rutasExploradas;
-    var copia = {};
-    Object.keys(fuente || {}).forEach(function (qid) { copia[qid] = fuente[qid]; });
-    return copia;
-  }
-  function marcarRutaTemporal(nodoId, previas) {
-    if (Estado.divulgacion === 'cuestionario') {
-      Estado.rutaExploradaTemporal = null;
-      Estado.rutasPreviasTemporal = null;
-      return;
-    }
-    Estado.rutaExploradaTemporal = nodoId;
-    Estado.rutasPreviasTemporal = previas;
-  }
-  /* ¿El nodo solo está a la vista gracias a la rama temporal? */
-  function nodoDeRutaTemporal(nodoId) {
-    if (!nodoId) return false;
-    var actuales = Estado.rutasExploradas;
-    var conRama = Estado.visibles();
-    Estado.rutasExploradas = Estado.rutasPreviasTemporal || {};
-    var sinRama = Estado.visibles();
-    Estado.rutasExploradas = actuales;
-    return conRama.has(nodoId) && !sinRama.has(nodoId);
-  }
-
-  /* La rama temporal se suelta al deseleccionar o al seleccionar un nodo que
-     no depende de ella. Seleccionar (con clic o doble clic) un nodo que solo
-     se ve gracias a la rama la conserva.
-
-     Historia (por qué está así; leer antes de cambiarlo):
-     1. En el PR #18 la rama de «Explorar» fuera del Cuestionario se volvió
-        temporal: se soltaba en cuanto el nodo explorado dejaba de estar
-        seleccionado (D-7 de specs/pruebas-creencias-opcionales.md).
-     2. En indagatorio y limpio el árbol se dibuja con las respuestas, así que
-        soltar la rama deja solo lo que el usuario contestó, a veces solo la
-        raíz.
-     3. Efecto: tras explorar «Perseverancia de los Santos», un doble clic en
-        su hermana «Preservación Condicional de los Santos» (atenuada, pero a
-        la vista por la rama) abría su detalle y colapsaba todo el árbol hasta
-        la raíz. Se reportó en producción el 2026-12-21.
-     4. Corrección: la rama se conserva mientras lo seleccionado sea un nodo
-        que depende de ella (caso 13b.11). Si se vuelve a soltar con cualquier
-        cambio de selección, vuelve el colapso del punto 3. */
-  function soltarRutaTemporalSiCambio() {
-    var nodoId = Estado.rutaExploradaTemporal;
-    if (!nodoId || Estado.seleccionado === nodoId) return;
-    if (nodoDeRutaTemporal(Estado.seleccionado)) return;
-    Estado.rutasExploradas = Estado.rutasPreviasTemporal || {};
-    Estado.rutaExploradaTemporal = null;
-    Estado.rutasPreviasTemporal = null;
-    // Las posturas que el Cuestionario tomó de ese camino se van con él,
-    // salvo que el usuario haya cambiado la selección de Creencias a mano.
-    soltarCreenciasDeNodo();
-    sincronizarHojasRecorrido();
-    Estado.guardar();
   }
 
   function explorarTodasPosturas() {
@@ -1716,20 +1681,16 @@
       return Busqueda.resolver(Estado.grafo, Estado.datos, sujeto);
     });
     var combinado = Busqueda.combinar(resoluciones);
-    var previas = copiarRutasPersistentes();
-    Estado.rutasExploradas = {};
-    Object.keys(combinado.respuestas).forEach(function (qid) {
-      Estado.rutasExploradas[qid] = combinado.respuestas[qid];
-    });
-    expandirNodosExplorados(combinado);
     var ids = sujetos.map(function (sujeto) {
       return Estado.grafo.idDePostura(sujeto.posturaIds[0]);
     }).filter(Boolean);
     if (!ids.length) return;
+    fijarCaminoExplorado(combinado.respuestas, null,
+      sujetos.map(function (sujeto) { return sujeto.nombre; }).join(', '));
+    expandirNodosExplorados(combinado);
     Estado.posturasExploradasCuestionario = [];
     limpiarSeleccionCreencias();
     Estado.seleccionado = ids[0];
-    marcarRutaTemporal(ids[0], previas);
     Estado.panelAbierto = false;
     Estado.vista = 'grafo';
     Estado.emitir('panel');
@@ -1885,8 +1846,6 @@
       });
     });
     aplicarAporteCreencias({ tradiciones: tradiciones, posturasSueltas: posturasSueltas });
-    // Si vienen de un camino temporal de «Explorar», se van con él.
-    if (Estado.rutaExploradaTemporal) creenciasDeNodo = firmaCreencias();
   }
 
   function sincronizarCreenciasAlAbrir() {
@@ -2150,6 +2109,24 @@
     global.setTimeout(function () {
       if (nodoId) Vista.encuadrarNodoYDescendientes(nodoId, true);
       else Vista.encuadrar(null, true);
+    }, 120);
+  }
+
+  /* «Ver en el árbol» desde una pregunta del Cuestionario: pasa a Indagatorio
+     con esa pregunta seleccionada y encuadrada. No responde nada: la pregunta
+     ya está en el camino de las respuestas del usuario. */
+  function verPreguntaEnArbol(preguntaId) {
+    fijarRecorrido('indagatorio');
+    // La pregunta se dibuja dentro de la tarjeta de su postura (anfitrión).
+    var nodoId = Estado.grafo.anfitrionDePregunta(preguntaId);
+    if (!nodoId || !Estado.visibles().has(nodoId)) {
+      global.setTimeout(function () { Vista.encuadrar(null, true); }, 120);
+      return;
+    }
+    Estado.seleccionado = nodoId;
+    Estado.emitir('seleccion');
+    global.setTimeout(function () {
+      Vista.encuadrarNodoYDescendientes(nodoId, true);
     }, 120);
   }
 
@@ -3164,6 +3141,8 @@
       Estado.limpiarResaltados();
     });
 
+    dom.btnCerrarExplorando.addEventListener('click', cerrarCaminoExplorado);
+
     function exportar(tipo) {
       if (tipo === 'url') {
         copiar(Router.enlace(Estado));
@@ -3509,6 +3488,10 @@
       btnLimpiarResaltados: document.getElementById('btn-limpiar-resaltados'),
       conteoResaltados: document.getElementById('conteo-resaltados'),
       sepResaltados: document.getElementById('sep-resaltados'),
+      sepExplorando: document.getElementById('sep-explorando'),
+      avisoExplorando: document.getElementById('aviso-explorando'),
+      textoExplorando: document.getElementById('texto-explorando'),
+      btnCerrarExplorando: document.getElementById('btn-cerrar-explorando'),
       btnLimpiarCreencias: document.getElementById('btn-limpiar-creencias'),
       btnExplorarTodas: document.getElementById('btn-explorar-todas'),
       btnIrComparar: document.getElementById('btn-ir-comparar'),
@@ -3565,6 +3548,7 @@
       Arbol.Cuestionario.montar({
         estado: Estado,
         fijarRecorrido: fijarRecorrido,
+        verPreguntaEnArbol: verPreguntaEnArbol,
         explorarEnArbol: explorarSujetoEnArbol,
         abrirPreguntaEnEdicion: abrirPreguntaEnEdicion,
         urlMDRender: urlMDRender,
@@ -3661,7 +3645,6 @@
     });
 
     Estado.suscribir(function (motivo) {
-      soltarRutaTemporalSiCambio();
       if (motivo === 'respuesta' || motivo === 'divulgacion') {
         sincronizarHojasRecorrido();
       }
