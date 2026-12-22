@@ -627,6 +627,38 @@
     };
   }
 
+  /* Camino desde la raíz hasta un nodo visible, solo con nodos visibles.
+     Donde el nodo tiene varios padres, se prefiere el que esté en el primer
+     conjunto de `preferidos` que lo contenga (por ejemplo, el camino dorado
+     de Creencias y luego el camino del usuario). Devuelve { nodos, aristas }
+     o null si el nodo no está a la vista. Lo usa el visor para dibujar el
+     camino hasta el nodo seleccionado (caminoHastaSeleccion en js/app.js). */
+  function caminoHastaNodo(grafo, id, visibles, preferidos) {
+    if (!grafo || !id || !visibles.has(id)) return null;
+    var criterios = (preferidos || []).filter(Boolean).map(function (conjunto) {
+      return function (arista) { return conjunto.has(arista.desde); };
+    });
+    criterios.push(function () { return true; });
+    var nodos = new Set();
+    var aristas = new Set();
+    var actual = grafo.nodos.get(id);
+    while (actual && !nodos.has(actual.id)) {
+      nodos.add(actual.id);
+      var entradas = (actual.entradas || []).filter(function (arista) {
+        return visibles.has(arista.desde);
+      });
+      var elegida = null;
+      criterios.some(function (criterio) {
+        elegida = entradas.filter(criterio)[0] || null;
+        return !!elegida;
+      });
+      if (!elegida) break;
+      aristas.add(elegida.id);
+      actual = grafo.nodos.get(elegida.desde);
+    }
+    return { nodos: nodos, aristas: aristas };
+  }
+
   /* ------------------------------------------------------------ estado --- */
 
   var Estado = {
@@ -655,6 +687,7 @@
     resaltadosCoincidentesCreencias: new Set(), // tarjetas exactas: blanco en panel
     fijados: {},             // { idNodo: {x, y} }
     seleccionado: null,
+    seleccionPorClic: null,  // nodo seleccionado con clic o doble clic (ver nodoConCamino)
 
     camara: { x: 0, y: 0, k: 1 },
     camaraRestaurada: false,
@@ -1011,9 +1044,33 @@
       this.emitir('resaltado');
     },
 
+    /* Clic, doble clic o deselección en el árbol. */
     seleccionar: function (nodoId) {
-      this.seleccionado = nodoId;
+      this.marcarPorClic(nodoId);
       this.emitir('seleccion');
+    },
+
+    marcarPorClic: function (nodoId) {
+      this.seleccionado = nodoId;
+      this.seleccionPorClic = nodoId;
+    },
+
+    marcarPorExplorar: function (nodoId) {
+      this.seleccionado = nodoId;
+      this.seleccionPorClic = null;
+    },
+
+    /* Nodo hasta el que se dibuja el camino de selección, o null.
+
+       Historia (leer antes de usar `seleccionado` aquí): «Explorar» deja su
+       nodo seleccionado, y responder no lo deselecciona (caso 13b.9 de
+       specs/pruebas-creencias-opcionales.md). Con solo `seleccionado`, tras
+       explorar Arrianismo, responder otra rama y abrir Creencias salían dos
+       caminos dorados: el de Creencias y el de Arrianismo. Por eso el camino
+       solo se dibuja si el nodo se seleccionó con clic o doble clic (PR #20). */
+    nodoConCamino: function () {
+      return this.seleccionado && this.seleccionado === this.seleccionPorClic
+        ? this.seleccionado : null;
     },
 
     fijar: function (nodoId, punto) {
@@ -1237,6 +1294,7 @@
   Arbol.pesoDeRespuestas = pesoDeRespuestas;
   Arbol.tradicionesDeRespuestas = tradicionesDeRespuestas;
   Arbol.nodosVisibles = nodosVisibles;
+  Arbol.caminoHastaNodo = caminoHastaNodo;
   Arbol.aristasVisibles = aristasVisibles;
   Arbol.nodosEnCaminoElegido = nodosEnCaminoElegido;
   Arbol.nodosDeshabilitados = nodosDeshabilitados;

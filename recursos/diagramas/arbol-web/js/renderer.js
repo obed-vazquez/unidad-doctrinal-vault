@@ -555,8 +555,11 @@
       if (resaltadoReligion) clases.push('resaltado-religion');
       if (Object.prototype.hasOwnProperty.call(estado.fijados, nodo.id)) clases.push('fijado');
       var resaltado = resaltadoCtrl || resaltadoCoincidente || resaltadoReligion;
+      // El camino hasta el nodo seleccionado se dibuja como camino y no se
+      // atenúa (ver caminoHastaSeleccion en js/app.js).
+      var enSeleccion = !!(contexto.caminoSeleccion && contexto.caminoSeleccion.nodos.has(nodo.id));
       if (camino && !nodo.esControl) {
-        if (camino.nodos.has(nodo.id)) {
+        if (camino.nodos.has(nodo.id) || enSeleccion) {
           clases.push('camino');
           if (camino.destinosTentativos && camino.destinosTentativos.has(nodo.id)) {
             clases.push('tentativa');
@@ -564,6 +567,9 @@
         } else if (!resaltado) {
           clases.push('atenuado');
         }
+      } else if (enSeleccion && !nodo.esControl) {
+        // Sin nada marcado en Creencias también se dibuja el camino.
+        clases.push('camino');
       } else if (!nodo.esControl && !resaltado && this.debeAtenuarRecorrido() && contexto.caminoUsuario
         && contexto.caminoUsuario.size > 1 && !contexto.caminoUsuario.has(nodo.id)
         && !(contexto.deshabilitados && contexto.deshabilitados.has(nodo.id))) {
@@ -573,6 +579,12 @@
       if (nodo.postura && nodo.postura.is_local) clases.push('borrador');
       if (contexto.deshabilitados && contexto.deshabilitados.has(nodo.id)) {
         clases.push('deshabilitado');
+        /* Historia (leer antes de quitarlo): el nodo seleccionado de una rama
+           no elegida (Adopcionismo tras responder «No») seguía opaco aunque
+           fuera parte del camino. Conserva `deshabilitado` para que sus
+           respuestas sigan sin aceptar clic; css/nodes.css solo le quita la
+           opacidad (PR #20). */
+        if (enSeleccion) clases.push('en-seleccion');
       }
       /* R7 de specs/convergencias.md: una postura cuyo eje lleva a una
          pregunta compartida debe reconocerse sin seleccionar nada. */
@@ -1074,11 +1086,13 @@
           && contexto.respuestas[arista.preguntaId] === arista.clave;
         var deshab = contexto.deshabilitados;
         var ramaOpaca = deshab && deshab.has(arista.hasta);
-        if (ramaOpaca) {
+        var aristaSeleccion = !!(contexto.caminoSeleccion
+          && contexto.caminoSeleccion.aristas.has(aristaId));
+        if (ramaOpaca && !aristaSeleccion) {
           clases.push('deshabilitada');
           clasesTrazo.push('deshabilitada');
         } else if (contexto.camino && arista.tipo !== 'control') {
-          if (contexto.camino.aristas.has(aristaId)) {
+          if (contexto.camino.aristas.has(aristaId) || aristaSeleccion) {
             clases.push('camino');
             clasesTrazo.push('camino');
             if (contexto.camino.aristasTentativas.has(aristaId)) clasesTrazo.push('tentativa');
@@ -1086,6 +1100,9 @@
             clases.push('atenuada');
             clasesTrazo.push('atenuada');
           }
+        } else if (aristaSeleccion) {
+          clases.push('camino');
+          clasesTrazo.push('camino');
         } else if (elegida) {
           clases.push('elegida');
           clasesTrazo.push('elegida');
@@ -1260,7 +1277,8 @@
         var clase = '';
         var nodo = contexto.grafo.nodos.get(id);
         if (nodo && (nodo.tipo === 'pregunta' || nodo.tipo === 'postura')) clase = 'eje';
-        if (contexto.camino && contexto.camino.nodos.has(id)) clase = 'camino';
+        if ((contexto.camino && contexto.camino.nodos.has(id))
+          || (contexto.caminoSeleccion && contexto.caminoSeleccion.nodos.has(id))) clase = 'camino';
         if (contexto.estado.seleccionado === id) clase = 'seleccionado';
         if (contexto.estado.resaltados.has(id)) {
           clase = 'resaltado';

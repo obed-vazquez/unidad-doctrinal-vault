@@ -667,6 +667,80 @@ Estado.exploradoSoloArbol = null;
 Estado.rutasExploradas = {};
 Estado.respuestas = {};
 
+/* ------------------------- camino hasta el nodo seleccionado ---------- */
+
+console.log('\n== Camino dorado hasta el nodo seleccionado ==');
+
+/* Seleccionar un nodo (también una postura sin nombre o atenuada) dibuja el
+   camino desde la raíz hasta él. Es solo dibujo: no toca respuestas ni
+   Creencias. */
+(function () {
+  Estado._oyentes = [];
+  Estado.fijarDivulgacion('indagatorio');
+  Estado.respuestas = {};
+  Estado.rutasExploradas = {};
+  Estado.rutasSoloArbol = {};
+  Estado.tradiciones = [];
+  Estado.posturasSueltas = [];
+  Object.keys(resolucionA.respuestas).forEach(function (qid) {
+    Estado.respuestas[qid] = resolucionA.respuestas[qid];
+  });
+  const visibles = Estado.visibles();
+  const caminoUsuario = Estado.caminoElegido();
+  const fuera = Array.from(visibles).filter(function (id) { return !caminoUsuario.has(id); });
+  comprobar('hay nodos a la vista fuera del camino del usuario (los que se atenúan)', fuera.length > 0);
+  const antesResp = JSON.stringify(Estado.respuestas);
+  const antesCre = JSON.stringify([Estado.tradiciones, Estado.posturasSueltas]);
+  let bien = true;
+  fuera.concat(Array.from(caminoUsuario)).forEach(function (id) {
+    const camino = Arbol.caminoHastaNodo(grafo, id, visibles, [caminoUsuario]);
+    if (!camino || !camino.nodos.has(id)) { bien = false; return; }
+    const tocaRaiz = grafo.raices.some(function (r) { return camino.nodos.has(r); });
+    const todoVisible = Array.from(camino.nodos).every(function (n) { return visibles.has(n); });
+    const aristasBien = Array.from(camino.aristas).every(function (aid) {
+      const a = grafo.aristas.get(aid);
+      return a && camino.nodos.has(a.desde) && camino.nodos.has(a.hasta);
+    });
+    if (!tocaRaiz || !todoVisible || !aristasBien || camino.aristas.size !== camino.nodos.size - 1) bien = false;
+  });
+  comprobar('el camino de cada nodo visible llega a la raíz solo por nodos visibles', bien);
+  const enCamino = Array.from(caminoUsuario).filter(function (id) { return id !== nodoDe(ID_A); })[0];
+  const caminoA = Arbol.caminoHastaNodo(grafo, nodoDe(ID_A), visibles, [caminoUsuario]);
+  comprobar('para un nodo del camino del usuario, se sigue ese mismo camino',
+    Array.from(caminoA.nodos).every(function (id) { return caminoUsuario.has(id); }), String(enCamino));
+  comprobar('un nodo que no está a la vista no tiene camino',
+    Arbol.caminoHastaNodo(grafo, 'no-existe', visibles, [caminoUsuario]) === null);
+  comprobar('calcular el camino no cambia respuestas ni Creencias',
+    JSON.stringify(Estado.respuestas) === antesResp
+    && JSON.stringify([Estado.tradiciones, Estado.posturasSueltas]) === antesCre);
+
+  /* El camino se dibuja solo para lo seleccionado con clic o doble clic; lo
+     que selecciona «Explorar» sigue seleccionado, sin camino. */
+  const nodoA = nodoDe(ID_A);
+  Estado.seleccionar(nodoA);
+  comprobar('un nodo seleccionado con clic tiene camino', Estado.nodoConCamino() === nodoA);
+  Estado.marcarPorExplorar(nodoA);
+  comprobar('«Explorar» deja el nodo seleccionado, pero sin camino, aunque antes tuviera clic',
+    Estado.seleccionado === nodoA && Estado.nodoConCamino() === null);
+  const qid = Object.keys(resolucionA.respuestas)[0];
+  Estado.responder(qid, resolucionA.respuestas[qid]);
+  comprobar('responder tras «Explorar» conserva la selección y no dibuja el camino',
+    Estado.seleccionado === nodoA && Estado.nodoConCamino() === null);
+  Estado.marcarPorClic(nodoA);
+  comprobar('un clic en el nodo explorado sí dibuja su camino', Estado.nodoConCamino() === nodoA);
+  Estado.seleccionar(null);
+  comprobar('al deseleccionar no queda camino', Estado.nodoConCamino() === null);
+
+  /* Rama no elegida: tiene camino, y sigue deshabilitada para responder. */
+  const deshabilitados = Arbol.nodosDeshabilitados(grafo, Estado.respuestasDelArbol(), Estado.visibles());
+  const rechazado = Array.from(deshabilitados)[0];
+  const caminoRechazado = rechazado
+    && Arbol.caminoHastaNodo(grafo, rechazado, Estado.visibles(), [Estado.caminoElegido()]);
+  comprobar('un nodo de una rama no elegida tiene camino y sigue deshabilitado',
+    !!caminoRechazado && caminoRechazado.nodos.has(rechazado) && caminoRechazado.aristas.size > 0);
+  Estado.respuestas = {};
+})();
+
 console.log('\n' + (fallos.length
   ? fallos.length + ' comprobación(es) fallidas: ' + fallos.join(' | ')
   : 'Todas las comprobaciones pasaron.') + '\n');

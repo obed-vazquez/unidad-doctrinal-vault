@@ -90,6 +90,10 @@
 .nodo.atenuado.resaltado-religion { opacity: 1; }
 .nodo.deshabilitado { opacity: 0.38; filter: grayscale(0.45); transition: opacity 280ms ease, filter 280ms ease; }
 .nodo.deshabilitado .nodo-caja { fill-opacity: 0.72; }
+/* En el camino hasta el nodo seleccionado no se atenúa, pero sus respuestas
+   siguen deshabilitadas (regla de pointer-events, abajo). */
+.nodo.deshabilitado.en-seleccion { opacity: 1; filter: none; }
+.nodo.deshabilitado.en-seleccion .nodo-caja { fill-opacity: 1; }
 /* El transform CSS va en .nodo-cuerpo, no en .nodo: un transform en el
    grupo exterior pisa el translate(x,y) del SVG y el nodo nace en el origen. */
 .nodo.deshabilitado.entrando .nodo-cuerpo {

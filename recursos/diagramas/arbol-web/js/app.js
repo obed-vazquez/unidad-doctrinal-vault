@@ -382,6 +382,29 @@
     };
   }
 
+  /* Camino desde la raíz hasta el nodo seleccionado, solo para dibujarlo:
+     sus nodos y aristas se pintan como camino dorado, haya o no algo marcado
+     en Creencias, y nunca se atenúan. No toca Creencias, las respuestas ni el
+     camino de Creencias (exploracion), que otras funciones usan para encuadrar
+     y comparar.
+
+     Historia (leer antes de quitarlo): al hacer clic o doble clic en una
+     postura sin nombre, Creencias marca la postura con nombre más cercana
+     hacia arriba, porque las posturas sin nombre no se pueden marcar. Tras
+     llegar a Psilantropismo y seguir respondiendo, cualquier postura sin
+     nombre de debajo volvía a marcar Psilantropismo: el camino dorado se
+     quedaba ahí y el nodo seleccionado seguía atenuado, como si el clic se
+     ignorara. Se reportó el 2026-12-22 (PR #20).
+
+     No se dibuja para el nodo que seleccionó «Explorar»: ver la historia en
+     Estado.nodoConCamino (js/state.js). */
+  function caminoHastaSeleccion(visibles, exploracion, caminoUsuario) {
+    var id = Estado.nodoConCamino();
+    if (!id || Estado.divulgacion === 'edicion' || Estado.divulgacion === 'cuestionario') return null;
+    return Arbol.caminoHastaNodo(Estado.grafo, id, visibles,
+      [exploracion && exploracion.nodos, caminoUsuario]);
+  }
+
   /* ------------------------------------------------------------ refresco - */
 
   var caminoActual = null;
@@ -493,6 +516,7 @@
 
     var destacadas = new Set(Estado.tradiciones);
     var caminoUsuario = Estado.caminoElegido();
+    var caminoSeleccion = caminoHastaSeleccion(visibles, exploracion, caminoUsuario);
 
     Vista.render({
       grafo: grafoVista,
@@ -506,6 +530,7 @@
       respuestasUsuario: Estado.respuestas,
       camino: exploracion,
       caminoUsuario: caminoUsuario,
+      caminoSeleccion: caminoSeleccion,
       grupoConvergencia: Estado.divulgacion === 'edicion'
         ? Arbol.grupoConvergenciaDeSeleccion(Estado.grafo, Estado.datos, Estado.seleccionado)
         : null,
@@ -1665,7 +1690,7 @@
     }
     expandirNodosExplorados(ruta.resolucion);
     limpiarSeleccionCreencias();
-    Estado.seleccionado = ruta.nodoId;
+    Estado.marcarPorExplorar(ruta.nodoId);
     Estado.panelAbierto = false;
     Estado.vista = 'grafo';
     Estado.emitir('panel');
@@ -1690,7 +1715,7 @@
     expandirNodosExplorados(combinado);
     Estado.posturasExploradasCuestionario = [];
     limpiarSeleccionCreencias();
-    Estado.seleccionado = ids[0];
+    Estado.marcarPorExplorar(ids[0]);
     Estado.panelAbierto = false;
     Estado.vista = 'grafo';
     Estado.emitir('panel');
@@ -3603,7 +3628,7 @@
          Cuestionario). */
       alDobleClic: function (nodoId) {
         if (nodoId && !Estado.grafo.nodos.has(nodoId)) return;
-        Estado.seleccionado = nodoId;
+        Estado.marcarPorClic(nodoId);
         Estado.panelAbierto = true;
         Estado.pestana = 'detalle';
         Estado.vista = 'grafo';
