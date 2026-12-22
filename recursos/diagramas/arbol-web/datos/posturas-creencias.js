@@ -2,7 +2,7 @@
 /* Copia ejecutable de posturas-creencias.json para abrir el visor con file://. */
 window.__ARBOL_POSTURAS__ = {
   "version": "1.0.0",
-  "generated_at": "2026-12-20T13:58:11Z",
+  "generated_at": "2026-12-22T01:27:54Z",
   "source_document": "posturas-creencias.md",
   "root_questions": [
     "Q1"

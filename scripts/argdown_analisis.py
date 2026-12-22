@@ -72,7 +72,12 @@ SECCIONES = {
     "argumento": "agrupador",
     "a favor": "favor",
     "en contra": "contra",
+    "argumento a favor": "favor",
+    "argumento en contra": "contra",
     "versiculo": "versiculos",
+    "biblico": "versiculos",
+    "versiculo biblico": "versiculos",
+    "argumento biblico": "versiculos",
     "idea o metafora": "ideas",
     "idea y metafora": "ideas",
     "idea": "ideas",
@@ -87,7 +92,13 @@ SECCIONES = {
     "argument": "agrupador",
     "in favor": "favor",
     "against": "contra",
+    "argument in favor": "favor",
+    "argument against": "contra",
     "verse": "versiculos",
+    "biblical": "versiculos",
+    "biblical verse": "versiculos",
+    "bible verse": "versiculos",
+    "biblical argument": "versiculos",
     "idea or metaphor": "ideas",
     "idea and metaphor": "ideas",
     "metaphor": "ideas",
@@ -1114,6 +1125,8 @@ class Resultado:
     motivo: str | None = None
     advertencias: list[str] = field(default_factory=list)
     argdown_en: str | None = None   # el mismo análisis, generado de la traducción
+    # Fallo del sistema (no del documento): la generación termina con error.
+    error: str | None = None
 
 
 def convertir_documento(ruta: str, repo: Path = REPO,
@@ -1175,6 +1188,65 @@ SUFIJO_EN = "|en"   # clave del Argdown en inglés al dibujar
 ARGDOWN_CACHE = REPO / "recursos" / "diagramas" / "arbol-web" / "datos" / "argdown.cache.js"
 
 
+# node_modules/ no va en git, así que un clon o worktree nuevo no trae @argdown.
+# Antes eso solo imprimía un aviso y la generación terminaba con código 0: los
+# documentos nuevos se quedaban sin diagrama y el visor culpaba al documento
+# («no sigue la estructura de la plantilla»). Por eso aquí se instala lo que
+# falte y, si no se puede, la generación termina con error (RF-37 a RF-39).
+
+def dependencias_al_dia(repo: Path = REPO) -> bool:
+    """¿node_modules/ tiene @argdown y las versiones que fija package-lock.json?"""
+
+    if not (repo / "node_modules" / "@argdown" / "node").is_dir():
+        return False
+    try:
+        fijadas = json.loads((repo / "package-lock.json").read_text(encoding="utf-8"))["packages"]
+        # Copia del lock que npm deja con lo que realmente instaló.
+        instaladas = json.loads((repo / "node_modules" / ".package-lock.json")
+                                .read_text(encoding="utf-8"))["packages"]
+    except (OSError, ValueError, KeyError):
+        return False
+    for nombre, paquete in fijadas.items():
+        if not nombre:  # el propio proyecto
+            continue
+        instalado = instaladas.get(nombre)
+        if instalado is None:
+            if paquete.get("optional"):  # npm lo omite si no es para esta plataforma
+                continue
+            return False
+        if (instalado.get("version"), instalado.get("integrity")) != (
+                paquete.get("version"), paquete.get("integrity")):
+            return False
+    return True
+
+
+def asegurar_argdown(repo: Path = REPO) -> str | None:
+    """Instala @argdown si falta o si cambiaron las versiones fijadas. Devuelve
+    el motivo si no quedó disponible, o None si todo está listo."""
+
+    import shutil
+    import subprocess
+
+    if not shutil.which("node"):
+        return "no se encontró Node; instálalo desde https://nodejs.org y vuelve a correr"
+    if dependencias_al_dia(repo):
+        return None
+    npm = shutil.which("npm")
+    if not npm:
+        return "no se encontró npm (viene con Node); reinstala Node desde https://nodejs.org"
+    print("Instalando @argdown en node_modules/ (solo la primera vez o si cambian las versiones)…",
+          flush=True)
+    # «ci» instala exactamente lo que fija package-lock.json, sin modificarlo.
+    proceso = subprocess.run([npm, "ci", "--ignore-scripts", "--no-audit", "--no-fund"], cwd=repo,
+                             capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if proceso.returncode != 0:
+        detalle = (proceso.stderr or proceso.stdout or "").strip()
+        return f"no se pudo instalar @argdown («npm ci», código {proceso.returncode}): {detalle[-600:]}"
+    if not dependencias_al_dia(repo):
+        return "«npm ci» terminó, pero node_modules/ no coincide con package-lock.json"
+    return None
+
+
 def renderizar(resultados: list[Resultado], repo: Path = REPO) -> dict[str, dict] | None:
     """Valida y dibuja cada Argdown con @argdown (Node). Devuelve
     {ruta: {svg, resaltado, html}} o None si Node o @argdown no están disponibles.
@@ -1213,6 +1285,7 @@ def renderizar(resultados: list[Resultado], repo: Path = REPO) -> dict[str, dict
             if item["errores"]:
                 resultado.argdown = None
                 resultado.motivo = "Argdown inválido: " + "; ".join(item["errores"][:3])
+                resultado.error = "se detectó, pero no se pudo dibujar: " + resultado.motivo
                 continue
         salida[clave_item] = {"svg": item["svg"], "resaltado": item["resaltado"],
                               "html": item.get("html")}
@@ -1247,17 +1320,18 @@ def convertir(rutas: list[str], repo: Path = REPO, escribir: bool = True,
             resultado = convertir_documento(ruta, repo, plantilla,
                                             (traducciones or {}).get(ruta))
         except Exception as error:  # RF-18: un documento no detiene a los demás
-            resultado = Resultado(ruta, None, f"error al convertir: {error}")
+            resultado = Resultado(ruta, None, f"error al convertir: {error}",
+                                  error=f"error al convertir: {error}")
         resultados.append(resultado)
 
-    render = None
     if dibujar:
         render = renderizar(resultados, repo)
         if render is None:
-            print("Aviso: no se encontró Node o @argdown (corre «npm install» en la raíz del repo). "
-                  "Se conserva el diagrama anterior.")
-        else:
-            escribir_cache(render, resultados)
+            raise RuntimeError("no se encontró Node o @argdown")
+        for resultado in resultados:
+            if resultado.argdown and not (render.get(resultado.ruta) or {}).get("svg"):
+                resultado.error = "se detectó, pero se quedó sin diagrama"
+        escribir_cache(render, resultados)
 
     for resultado in resultados:
         ruta = resultado.ruta
@@ -1301,9 +1375,15 @@ def main(argv: list[str] | None = None) -> int:
         # nuevo): escribe datos/notas-en.cache.js y alimenta el Argdown en inglés.
         from traducir_docs_en import traducir
         traducciones = traducir(rutas, remoto=not args.sin_traductor)
-    resultados = convertir(rutas, escribir=not args.sin_escribir, salida_argdown=args.argdown_dir,
-                           dibujar=not args.sin_dibujar, traducciones=traducciones)
-    con = [r for r in resultados if r.argdown]
+    opciones = dict(escribir=not args.sin_escribir, salida_argdown=args.argdown_dir,
+                    traducciones=traducciones)
+    sin_diagramas = None if args.sin_dibujar else asegurar_argdown()
+    try:
+        resultados = convertir(rutas, dibujar=not args.sin_dibujar and not sin_diagramas, **opciones)
+    except RuntimeError as error:  # el dibujo falló completo: al menos queda el Argdown
+        sin_diagramas = str(error)
+        resultados = convertir(rutas, **opciones)
+    con =[r for r in resultados if r.argdown]
     print(f"Argdown: {len(con)} de {len(resultados)} documentos de análisis vinculados.")
     for r in resultados:
         if r.argdown:
@@ -1315,7 +1395,12 @@ def main(argv: list[str] | None = None) -> int:
     for r in resultados:
         for aviso in r.advertencias:
             print(f"  Advertencia: {r.ruta} — {aviso}")
-    return 0
+    errores = [f"{r.ruta} — {r.error}" for r in resultados if r.error]
+    if sin_diagramas:
+        errores.append(f"no se generaron los diagramas: {sin_diagramas}")
+    for error in errores:
+        print(f"  ERROR: {error}")
+    return 1 if errores else 0
 
 
 if __name__ == "__main__":

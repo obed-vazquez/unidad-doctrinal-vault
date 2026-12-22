@@ -909,8 +909,17 @@
        descendientes seguían guardadas y la rama entera reaparecía intacta al
        volver a responder la misma pregunta. Los nodos que siguen alcanzados
        por otra rama conservan su respuesta. */
+    /* Se cuentan las respuestas efectivas (propias + rama de «Explorar»), no
+       solo las propias. NO regresar a `this.respuestas`: fuera del
+       Cuestionario la rama de «Explorar» es temporal y se suelta en cuanto su
+       nodo deja de estar seleccionado (D-7, specs/pruebas-creencias-opcionales.md,
+       caso 13b.9). Contando solo las respuestas propias, responder una
+       pregunta de esa rama hacía que el nodo explorado pareciera huérfano: se
+       deseleccionaba, la rama se soltaba y el árbol entero se colapsaba hasta
+       la raíz. Lo comprueba prueba-creencias.js («Responder sobre la rama
+       temporal de «Explorar»»). */
     limpiarHuérfanos: function () {
-      var visibles = nodosVisibles(this.grafo, this.respuestas, false);
+      var visibles = nodosVisibles(this.grafo, this.respuestasEfectivas(), false);
       var self = this;
       Object.keys(this.fijados).forEach(function (id) {
         if (!visibles.has(id)) delete self.fijados[id];

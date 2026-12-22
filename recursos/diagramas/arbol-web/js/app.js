@@ -252,18 +252,26 @@
 
   /* --------------------------------------------------------- explorador -- */
 
-  function sujetosPosturasSeleccionados() {
-    return Estado.posturasSueltas.map(function (pid) {
+  function sujetosDePosturas(posturaIds) {
+    return (posturaIds || []).map(function (pid) {
       return listaPosturasSueltas.filter(function (p) {
         return p.posturaIds[0] === pid;
       })[0];
     }).filter(Boolean);
   }
 
-  function sujetosTradicionesSeleccionados() {
-    return Estado.tradiciones.map(function (nombre) {
+  function sujetosDeTradiciones(nombres) {
+    return (nombres || []).map(function (nombre) {
       return listaTradiciones.filter(function (t) { return t.nombre === nombre; })[0];
     }).filter(Boolean);
+  }
+
+  function sujetosPosturasSeleccionados() {
+    return sujetosDePosturas(Estado.posturasSueltas);
+  }
+
+  function sujetosTradicionesSeleccionados() {
+    return sujetosDeTradiciones(Estado.tradiciones);
   }
 
   function sujetosSeleccionados() {
@@ -1284,8 +1292,39 @@
 
   /* -------------------------------------------- panel: razonar y comparar */
 
+  /* Lo que el nodo seleccionado aportaría a Creencias con un clic sencillo,
+     sin marcarlo ahí. */
+  function sujetosDeNodoSeleccionado() {
+    var nodo = Estado.seleccionado ? Estado.grafo.nodos.get(Estado.seleccionado) : null;
+    var aporte = nodo ? aporteCreenciasCercano(nodo) : null;
+    if (!aporte) return [];
+    return sujetosDeTradiciones(aporte.tradiciones).concat(sujetosDePosturas(aporte.posturasSueltas));
+  }
+
   function pintarComparacion() {
     var sujetos = sujetosSeleccionados();
+    /* Respaldo: sin nada marcado en Creencias, Comparar usa el nodo
+       seleccionado.
+
+       Historia (por qué está así; leer antes de quitarlo o cambiarlo):
+       1. Comparar se arma con lo marcado en Creencias. Antes, tanto el clic
+          sencillo como el doble clic marcaban en Creencias la postura del
+          nodo, así que Comparar siempre tenía qué comparar.
+       2. En el PR #18 (análisis profundo) el doble clic dejó de marcar
+          Creencias (caso 13b.8 de specs/pruebas-creencias-opcionales.md),
+          porque marcarla iluminaba sus caminos y cambiaba la pregunta del
+          Cuestionario.
+       3. Efecto secundario: tras un doble clic, Comparar salía vacío (solo
+          «Tu recorrido») hasta hacer un clic sencillo en otro nodo y
+          regresar. Se reportó en producción el 2026-12-21 con «Arrianismo de
+          los JW (Testigos de Jehová)».
+       4. Corrección: en vez de volver a marcar Creencias en el doble clic,
+          Comparar toma aquí lo que el nodo aportaría con un clic sencillo, sin
+          escribirlo en Creencias (caso 13b.10).
+       Si se quita este respaldo, vuelve la tabla vacía. Si se resuelve
+       volviendo a marcar Creencias en el doble clic, vuelve el problema del
+       punto 2. */
+    if (!sujetos.length) sujetos = sujetosDeNodoSeleccionado();
     var resoluciones;
 
     if (sujetos.length) {
