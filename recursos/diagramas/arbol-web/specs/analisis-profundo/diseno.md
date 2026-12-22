@@ -47,7 +47,7 @@ Todo lo que el visor publicado necesita sale de `recursos/diagramas/arbol-web/da
 | Agrupador de posturas | Árbol Dialéctico, Argumentos |
 | A favor | A favor, Argumentos a favor |
 | En contra | En contra, Argumentos en contra |
-| Origen | Versículos / Versiculos, Bíblicos, Versículos bíblicos, Argumentos bíblicos; Ideas o metáforas |
+| Origen | Versículos / Versiculos, Bíblicos, Versículos bíblicos, Argumentos bíblicos; Ideas o metáforas, Ideas y metáforas, Otros argumentos |
 | Conclusiones | Conclusiones, Conclusiones del Análisis, Conclusiones Provisionales del Análisis |
 | Réplica | elemento que empieza con `R:` (con o sin negritas) |
 

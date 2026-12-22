@@ -669,12 +669,15 @@ class Lectura(unittest.TestCase):
         for nombre in ("En contra", "Argumentos en Contra", "argumentos en contra", "ARGUMENTOS EN CONTRA",
                        "Argumento en contra", "Arguments against"):
             self.assertEqual(a.rol_seccion(nombre), "contra", nombre)
-        for nombre in ("Ideas", "Metáforas", "Ideas o metáforas", "Ideas y Metáforas"):
-            self.assertEqual(a.rol_seccion(nombre), "ideas")
+        for nombre in ("Ideas", "Metáforas", "Ideas o metáforas", "Ideas y Metáforas",
+                       "Otros Argumentos", "OTROS ARGUMENTOS", "Otro argumento", "Other arguments"):
+            self.assertEqual(a.rol_seccion(nombre), "ideas", nombre)
 
     def test_variantes_dan_el_mismo_analisis(self):  # RF-3
         variante = (DOCUMENTO.replace("A Favor", "Argumentos a Favor").replace("En Contra", "ARGUMENTOS EN CONTRA")
-                    .replace("Versiculos", "Bíblicos").replace("Versículos", "Argumentos bíblicos"))
+                    .replace("Versiculos", "Bíblicos").replace("Versículos", "Argumentos bíblicos")
+                    .replace("Ideas y Metáforas", "Otros Argumentos"))
+        self.assertIn("Otros Argumentos", variante)
         self.assertNotEqual(variante, DOCUMENTO)
         self.assertEqual(a.analizar(variante), a.analizar(DOCUMENTO))
 
