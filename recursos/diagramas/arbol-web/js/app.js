@@ -1666,9 +1666,39 @@
     Estado.rutaExploradaTemporal = nodoId;
     Estado.rutasPreviasTemporal = previas;
   }
+  /* ¿El nodo solo está a la vista gracias a la rama temporal? */
+  function nodoDeRutaTemporal(nodoId) {
+    if (!nodoId) return false;
+    var actuales = Estado.rutasExploradas;
+    var conRama = Estado.visibles();
+    Estado.rutasExploradas = Estado.rutasPreviasTemporal || {};
+    var sinRama = Estado.visibles();
+    Estado.rutasExploradas = actuales;
+    return conRama.has(nodoId) && !sinRama.has(nodoId);
+  }
+
+  /* La rama temporal se suelta al deseleccionar o al seleccionar un nodo que
+     no depende de ella. Seleccionar (con clic o doble clic) un nodo que solo
+     se ve gracias a la rama la conserva.
+
+     Historia (por qué está así; leer antes de cambiarlo):
+     1. En el PR #18 la rama de «Explorar» fuera del Cuestionario se volvió
+        temporal: se soltaba en cuanto el nodo explorado dejaba de estar
+        seleccionado (D-7 de specs/pruebas-creencias-opcionales.md).
+     2. En indagatorio y limpio el árbol se dibuja con las respuestas, así que
+        soltar la rama deja solo lo que el usuario contestó, a veces solo la
+        raíz.
+     3. Efecto: tras explorar «Perseverancia de los Santos», un doble clic en
+        su hermana «Preservación Condicional de los Santos» (atenuada, pero a
+        la vista por la rama) abría su detalle y colapsaba todo el árbol hasta
+        la raíz. Se reportó en producción el 2026-12-21.
+     4. Corrección: la rama se conserva mientras lo seleccionado sea un nodo
+        que depende de ella (caso 13b.11). Si se vuelve a soltar con cualquier
+        cambio de selección, vuelve el colapso del punto 3. */
   function soltarRutaTemporalSiCambio() {
     var nodoId = Estado.rutaExploradaTemporal;
     if (!nodoId || Estado.seleccionado === nodoId) return;
+    if (nodoDeRutaTemporal(Estado.seleccionado)) return;
     Estado.rutasExploradas = Estado.rutasPreviasTemporal || {};
     Estado.rutaExploradaTemporal = null;
     Estado.rutasPreviasTemporal = null;
