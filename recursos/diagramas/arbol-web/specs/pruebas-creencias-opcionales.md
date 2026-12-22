@@ -308,6 +308,8 @@ Reproduce el reporte del dueño del 2026-12-20.
 | 13b.6 | Repetir 13b.2 y recargar la página sin deseleccionar. | Tras recargar no queda ninguna rama guardada; la respuesta propia sigue. |
 | 13b.7 | En `cuestionario`, pulsar `Explorar` sobre Monergismo y deseleccionar. | Sin cambio respecto al comportamiento previo: la rama se queda y se guarda. |
 | 13b.8 | Hacer doble clic en una postura. | Solo abre el detalle: no marca tradiciones ni posturas en Creencias ni ilumina caminos. Un clic sencillo sí las marca, y un clic en vacío las quita si el usuario no cambió la selección a mano en el panel. |
+| 13b.9 | En `indagatorio`, pulsar `Explorar` sobre una postura y, sin deseleccionarla, responder una pregunta de su rama (incluida la que ya tenía esa respuesta). | El nodo explorado sigue seleccionado y su rama sigue a la vista: responder no suelta la rama ni colapsa el árbol. **(auto)** |
+| 13b.10 | Sin nada marcado en Creencias, hacer doble clic en una postura y abrir `Comparar`. | `Comparar` muestra el recorrido de esa postura (o de su tradición), el mismo que tras un clic sencillo, y Creencias sigue sin nada marcado. Con algo marcado en Creencias, `Comparar` usa lo marcado. |
 
 ---
 
@@ -375,7 +377,7 @@ Reproduce el reporte del dueño del 2026-12-20.
 - **D-4. La vista previa del cuestionario es intencional.** El cuestionario no cambia de formato: muestra el nodo-pregunta cuyos ancestros estarían desplegados en las demás vistas. Casos 5.4, 6.2 y 13.
 - **D-5. «Reiniciar» no borra las ramas fijadas.** Borra las respuestas del usuario; lo fijado con `Explorar` es una decisión de navegación aparte. Caso 13.5.
 - **D-6. La ficha muestra la respuesta escueta** —«Sí» o «No»— y no la etiqueta larga con su matiz. Es suficiente para identificar la rama.
-- **D-7. Fuera del cuestionario, la rama de `Explorar` es temporal y va ligada a la selección** (decisión del dueño, 2026-12-20). Mientras el nodo explorado siga seleccionado, el cuestionario la toma como contestada. Al deseleccionarlo, o al seleccionar otro, se suelta, igual que el árbol, y el cuestionario vuelve a la última pregunta de las respuestas propias del usuario, que nunca se tocan. No se guarda al recargar. Si había una rama de un `Explorar` hecho en el cuestionario, se restaura. `Explorar` dentro del cuestionario no cambia: su rama sigue siendo permanente. En `limpio`, que se dibuja por respuestas, la rama deja de verse al soltarse. Casos 13.6 y 13 bis.
+- **D-7. Fuera del cuestionario, la rama de `Explorar` es temporal y va ligada a la selección** (decisión del dueño, 2026-12-20). Mientras el nodo explorado siga seleccionado, el cuestionario la toma como contestada. Al deseleccionarlo, o al seleccionar otro, se suelta, igual que el árbol, y el cuestionario vuelve a la última pregunta de las respuestas propias del usuario, que nunca se tocan. No se guarda al recargar. Si había una rama de un `Explorar` hecho en el cuestionario, se restaura. `Explorar` dentro del cuestionario no cambia: su rama sigue siendo permanente. En `limpio`, que se dibuja por respuestas, la rama deja de verse al soltarse. Responder una pregunta de la rama temporal no la suelta mientras su nodo siga seleccionado. Casos 13.6 y 13 bis.
 
 ---
 

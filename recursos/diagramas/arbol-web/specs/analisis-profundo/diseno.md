@@ -45,9 +45,9 @@ Todo lo que el visor publicado necesita sale de `recursos/diagramas/arbol-web/da
 |---|---|
 | Definiciones | Definición, Definiciones, Definiciónes |
 | Agrupador de posturas | Árbol Dialéctico, Argumentos |
-| A favor | A favor |
-| En contra | En contra |
-| Origen | Versículos / Versiculos, Ideas o metáforas |
+| A favor | A favor, Argumentos a favor |
+| En contra | En contra, Argumentos en contra |
+| Origen | Versículos / Versiculos, Bíblicos, Versículos bíblicos, Argumentos bíblicos; Ideas o metáforas |
 | Conclusiones | Conclusiones, Conclusiones del Análisis, Conclusiones Provisionales del Análisis |
 | Réplica | elemento que empieza con `R:` (con o sin negritas) |
 
@@ -149,12 +149,13 @@ Como `apologética/` se reemplaza completa en cada sincronización, la generaci�
 ## 4. Render del Argdown (Node)
 
 - Se agrega un `package.json` en la raíz con `@argdown/cli` como dependencia de desarrollo; `node_modules/` va al `.gitignore`. Node ya está instalado porque las pruebas del visor corren con él.
+- `scripts/argdown_analisis.py` compara `package-lock.json` con `node_modules/.package-lock.json` y corre `npm ci` si falta algo o cambió una versión (RF-37). Si no se puede, termina con código 1 (RF-38).
 - `scripts/argdown_render.mjs` recibe los `.argdown` temporales y, con `@argdown/cli`, produce por cada uno y por idioma:
   - el **SVG** del mapa,
   - el **código Argdown resaltado** (HTML),
   - la **vista HTML** de Argdown (RF-31), con el exportador oficial (`export-html` de `@argdown/node`, el mismo de la pestaña HTML del sandbox) en modo `headless`: solo el fragmento `<div class="argdown">`, sin `<head>`, sin la hoja `argdown.css` y sin el encabezado del frontmatter. `limpiarHtml` quita `data-line` y `has-line`, que el visor no usa, y cierra el `<span class="inference-rules">` que el exportador deja abierto en las inferencias,
   - la lista de errores del analizador.
-- Si el analizador reporta un error, ese documento se queda sin Argdown, la salida lo informa y la generación sigue (RF-18, RNF-1). La prueba automática falla si algún Argdown tiene errores.
+- Si el analizador reporta un error, ese documento se queda sin Argdown, la generación sigue con los demás y al final termina con error nombrándolo (RF-18, RF-39, RNF-1). La prueba automática falla si algún Argdown tiene errores.
 - El resultado se guarda en `datos/argdown.cache.js` como `window.__ARBOL_ARGDOWN__ = { "<ruta>": { es: { fuente, resaltado, html, svg }, en: {…} } }`.
 - Se probó con `@argdown/cli` 2.0.0: el comando `web-component` produce el SVG y el código resaltado de un archivo de prueba sin problemas.
 

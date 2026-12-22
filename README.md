@@ -90,6 +90,13 @@ Cualquiera de estos comandos ejecuta en orden la sincronización de Google Drive
 fuente de verdad y **reemplaza** esa carpeta) y la regeneración del visor a partir
 de `recursos/posturas-creencias.md`.
 
+Los diagramas del análisis profundo necesitan [Node](https://nodejs.org). La primera vez en cada clon,
+`run` (o `arbol`, que regenera el visor sin sincronizar Drive) instala Argdown en `node_modules/`, que no
+va en git; después solo lo reinstala si cambian las versiones de `package-lock.json`. Si no puede
+instalarlo, termina con error. Los diagramas quedan en
+`recursos/diagramas/arbol-web/datos/argdown.cache.js`: hay que incluir ese archivo en el commit para que
+aparezcan en el sitio publicado, que no instala nada.
+
 El visor se abre con doble clic en [recursos/diagramas/arbol-web/index.html](recursos/diagramas/arbol-web/index.html).
 
 Aquí se pueden ver los [resultados del cuestionario público](https://docs.google.com/spreadsheets/d/1xZlXdyDa671cO5tWL6k5aR-DOukEYwwO0Er3h8QDJPM/edit?gid=1281006472#gid=1281006472).

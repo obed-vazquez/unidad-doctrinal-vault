@@ -6,12 +6,17 @@ Las pruebas de validez (RNF-1) usan @argdown (Node); se omiten si no está insta
 («npm install» en la raíz del repo).
 """
 
+import contextlib
+import io
+import json
 import re
 import shutil
+import subprocess
 import tempfile
 import textwrap
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import argdown_analisis as a
 
@@ -574,14 +579,104 @@ class Restricciones(unittest.TestCase):
         self.assertEqual(archivo.read_bytes(), primero)
 
 
+class Dependencias(unittest.TestCase):  # RF-37 a RF-39
+    def setUp(self):
+        self.repo = Repo({"apologética/dos.md": DOCUMENTO})
+        self.addCleanup(self.repo.cerrar)
+        self.raiz = self.repo.raiz
+        self.lock("package-lock.json", "2.0.3")
+
+    def lock(self, ruta, version):
+        archivo = self.raiz / ruta
+        archivo.parent.mkdir(parents=True, exist_ok=True)
+        archivo.write_text(json.dumps({"packages": {
+            "": {"name": "x"} if ruta == "package-lock.json" else {},
+            "node_modules/@argdown/node": {"version": version, "integrity": version},
+        }}), encoding="utf-8")
+
+    def instalar(self, version="2.0.3"):
+        (self.raiz / "node_modules" / "@argdown" / "node").mkdir(parents=True, exist_ok=True)
+        self.lock("node_modules/.package-lock.json", version)
+
+    def asegurar(self, npm_ci, programas=("node", "npm")):
+        """Corre asegurar_argdown sin tocar la red: npm_ci hace de «npm ci»."""
+        with mock.patch("shutil.which", lambda p: p if p in programas else None), \
+                mock.patch("subprocess.run", side_effect=npm_ci) as corrida, \
+                contextlib.redirect_stdout(io.StringIO()):
+            return a.asegurar_argdown(self.raiz), corrida.call_count
+
+    def test_instala_si_falta(self):
+        def npm_ci(orden, **_):
+            self.assertEqual(orden[:2], ["npm", "ci"])
+            self.instalar()
+            return subprocess.CompletedProcess(orden, 0, "", "")
+        self.assertEqual(self.asegurar(npm_ci), (None, 1))
+        self.assertEqual(self.asegurar(npm_ci), (None, 0))  # ya instalado: no se repite
+
+    def test_reinstala_si_cambian_las_versiones(self):
+        self.instalar("2.0.2")
+        self.assertFalse(a.dependencias_al_dia(self.raiz))
+        self.instalar("2.0.3")
+        self.assertTrue(a.dependencias_al_dia(self.raiz))
+
+    def test_instalacion_fallida(self):
+        motivo, _ = self.asegurar(lambda orden, **_: subprocess.CompletedProcess(orden, 1, "", "sin red"))
+        self.assertIn("sin red", motivo)
+
+    def test_sin_node(self):
+        motivo, veces = self.asegurar(None, programas=())
+        self.assertIn("Node", motivo)
+        self.assertEqual(veces, 0)
+
+    def correr_main(self, **parches):
+        salida = io.StringIO()
+        convertir = a.convertir
+        with mock.patch.object(a, "convertir", lambda rutas, **k: convertir(rutas, self.raiz, **k)), \
+                mock.patch.object(a, "escribir_cache"), contextlib.redirect_stdout(salida):
+            with contextlib.ExitStack() as pila:
+                for nombre, valor in parches.items():
+                    pila.enter_context(mock.patch.object(a, nombre, lambda *_, _v=valor: _v))
+                codigo = a.main(["--sin-ingles", "apologética/dos.md"])
+        return codigo, salida.getvalue()
+
+    def test_main_termina_con_error_sin_argdown(self):
+        codigo, salida = self.correr_main(asegurar_argdown="no se pudo instalar")
+        self.assertEqual(codigo, 1)
+        self.assertIn("ERROR: no se generaron los diagramas: no se pudo instalar", salida)
+
+    def test_main_nombra_el_documento_sin_diagrama(self):
+        codigo, salida = self.correr_main(asegurar_argdown=None, renderizar={})
+        self.assertEqual(codigo, 1)
+        self.assertIn("ERROR: apologética/dos.md — se detectó, pero se quedó sin diagrama", salida)
+
+    def test_main_correcto(self):
+        codigo, salida = self.correr_main(asegurar_argdown=None,
+                                          renderizar={"apologética/dos.md": {"svg": "<svg/>"}})
+        self.assertEqual(codigo, 0, salida)
+        self.assertNotIn("ERROR", salida)
+
+
 class Lectura(unittest.TestCase):
     def test_nombres_de_seccion(self):  # RF-3
         for nombre in ("Definiciónes", "Definiciones", "Definición"):
             self.assertEqual(a.rol_seccion(nombre), "definiciones")
-        for nombre in ("Versiculos", "Versículos"):
-            self.assertEqual(a.rol_seccion(nombre), "versiculos")
+        for nombre in ("Versiculos", "Versículos", "Bíblicos", "BIBLICOS", "Versículos bíblicos",
+                       "Argumentos Bíblicos", "Biblical", "Biblical verses", "Bible verses", "Biblical arguments"):
+            self.assertEqual(a.rol_seccion(nombre), "versiculos", nombre)
+        for nombre in ("A favor", "Argumentos a Favor", "argumentos a favor", "ARGUMENTOS A FAVOR",
+                       "Argumento a favor", "Arguments in favor"):
+            self.assertEqual(a.rol_seccion(nombre), "favor", nombre)
+        for nombre in ("En contra", "Argumentos en Contra", "argumentos en contra", "ARGUMENTOS EN CONTRA",
+                       "Argumento en contra", "Arguments against"):
+            self.assertEqual(a.rol_seccion(nombre), "contra", nombre)
         for nombre in ("Ideas", "Metáforas", "Ideas o metáforas", "Ideas y Metáforas"):
             self.assertEqual(a.rol_seccion(nombre), "ideas")
+
+    def test_variantes_dan_el_mismo_analisis(self):  # RF-3
+        variante = (DOCUMENTO.replace("A Favor", "Argumentos a Favor").replace("En Contra", "ARGUMENTOS EN CONTRA")
+                    .replace("Versiculos", "Bíblicos").replace("Versículos", "Argumentos bíblicos"))
+        self.assertNotEqual(variante, DOCUMENTO)
+        self.assertEqual(a.analizar(variante), a.analizar(DOCUMENTO))
 
     def test_marca(self):
         casos = {

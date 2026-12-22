@@ -40,6 +40,9 @@ No incluye corregir los documentos que no siguen la plantilla, ni la forma en qu
 - **RF-18.** Si un documento no se puede convertir, la generación debe continuar con los demás.
 - **RF-19.** La conversión debe correr como parte de la generación del árbol, desde `arbol.ps1` y `run.ps1`, junto con el convertidor actual.
 - **RF-36.** La generación debe producir, en español y en inglés, la vista HTML de cada Argdown con el exportador HTML oficial de Argdown, para la forma Argdown del visor. Solo el fragmento del documento, sin la hoja de estilos de Argdown, bien formado, y con sus enlaces internos apuntando a enunciados y argumentos del mismo fragmento.
+- **RF-37.** La generación debe instalar por sí misma las dependencias de Argdown cuando falten o cuando no coincidan con las versiones fijadas en el proyecto, y no debe reinstalarlas en los demás casos.
+- **RF-38.** Si las dependencias no se pueden instalar o falta Node, la generación debe terminar con código de error e indicar el motivo. Los datos del árbol y el texto Argdown sí se generan, y los diagramas anteriores se conservan.
+- **RF-39.** Si un documento cumple RF-5 pero se queda sin diagrama, la generación debe terminar con código de error y nombrar el documento.
 - **RF-24.** Si el mismo argumento aparece en más de un lugar del documento (por ejemplo, en «A favor» de una postura y en «En contra» de la otra), la generación debe advertirlo indicando dónde aparece, sin fusionarlos. Dos argumentos son el mismo cuando su texto completo coincide sin tomar en cuenta formato, acentos, mayúsculas ni espacios repetidos.
 - **RF-25.** La conversión debe ignorar todo texto idéntico al contenido de ejemplo de la plantilla vigente (el versículo de ejemplo con su argumentación, réplica y contrarréplica, los enlaces de ejemplo, el título agrupador de ejemplo y los nombres «Idea1» e «Idea 2»). Una postura que solo tenga ese contenido no cuenta como postura.
 
@@ -90,6 +93,8 @@ El diagrama muestra un título corto por nodo. El texto completo queda en las vi
 - Si un documento contiene varios análisis (o varias pestañas publicadas), se convierten los análisis que cumplan RF-5 y se advierte de los demás.
 - Un encabezado de más de 90 caracteres, o más adentro que su «A favor» o «En contra», es un argumento y nunca el nombre de una postura.
 - «Ideas», «Metáforas», «Ideas o metáforas» e «Ideas y metáforas» son la misma sección.
+- «A favor» y «Argumentos a favor» son la misma sección, igual que «En contra» y «Argumentos en contra» (en inglés, «In favor» y «Arguments in favor», «Against» y «Arguments against»).
+- «Versículos», «Bíblicos», «Versículos bíblicos» y «Argumentos bíblicos» son la misma sección (en inglés, «Verses», «Biblical», «Biblical verses», «Bible verses» y «Biblical arguments»).
 - Sin marca, cada elemento hijo de un argumento se convierte como argumento propio (ver RF-31 y RF-32 para las marcas).
 - El Argdown en inglés (RF-21) se genera de la traducción línea por línea del documento, pero la estructura (secciones, posturas, réplicas, agrupadores, marcas) se decide con la línea original; así tiene exactamente la forma del Argdown en español. Si la traducción no tiene las mismas líneas o pestañas que el original, ese documento se queda sin Argdown en inglés y se informa como advertencia.
 - Un documento escrito originalmente en inglés también se convierte, con los nombres de sección de la plantilla en inglés (`_Template_.md`): «In favor», «Against», «Verses», «Ideas or metaphors» / «Ideas and metaphors», «Definition», «Conclusion», «Pending». Su Argdown sale con rótulos en inglés y no se traduce al español: el visor muestra el original en los dos idiomas, igual que su Markdown. El título del bloque en el Markdown es «Dialectical tree in Argdown». (Decisión del dueño del proyecto, 19 de diciembre de 2026.)
@@ -101,6 +106,7 @@ El diagrama muestra un título corto por nodo. El texto completo queda en las vi
 
 - **(RF-1, RF-2)** Un documento con las posturas bajo «Árbol Dialéctico» y otro con ellas en el primer nivel producen la misma estructura de Argdown.
 - **(RF-3)** «Definiciónes», «Definiciones» y «Definición» se reconocen igual; «Versiculos» igual que «Versículos».
+- **(RF-3)** Un documento con «Argumentos a favor», «ARGUMENTOS EN CONTRA» y «Bíblicos» produce el mismo análisis que con «A favor», «En contra» y «Versículos».
 - **(RF-4)** Un documento con sangría irregular y numeración mixta produce el mismo Argdown que su versión limpia.
 - **(RF-5)** Un documento con dos posturas, una de ellas solo con «En contra», produce Argdown. Uno con una sola postura, o con tres, no produce Argdown y la salida lo advierte.
 - **(RF-6, RF-7)** El Argdown de un documento de prueba con dos posturas contiene dos enunciados con su nombre y el texto de su definición, marcados como contrarios.
@@ -132,4 +138,7 @@ El diagrama muestra un título corto por nodo. El texto completo queda en las vi
 - **(RF-29)** Al sincronizar sin consola, la pestaña nueva no se pregunta, el archivo no cambia, se publica solo la primera pestaña y la salida nombra las pendientes.
 - **(RF-30)** Un documento con dos pestañas publicadas, cada una con un análisis de dos posturas, produce un Argdown con los dos análisis.
 - **(RF-36)** Cada documento con Argdown trae su vista HTML en los dos idiomas: empieza con `<div class="argdown">`, no contiene `<head>`, `<link>`, `<style>` ni `<script>`, cada etiqueta se cierra en orden y todo enlace `#id` apunta a un id del fragmento.
+- **(RF-37)** En un clon nuevo con Node, la primera generación instala las dependencias y produce los diagramas; la segunda no instala nada. Si cambian las versiones fijadas, la siguiente generación las vuelve a instalar.
+- **(RF-38)** Sin Node, o sin conexión y sin las dependencias, `arbol.ps1` y `run.ps1` terminan con código distinto de 0, muestran el motivo y no muestran «Listo».
+- **(RF-39)** Un documento con dos posturas cuyo diagrama no se produce hace que la generación termine con código distinto de 0 y aparece nombrado en una línea de error.
 - **(RNF-1)** Todos los Argdown generados pasan el analizador de Argdown sin errores.

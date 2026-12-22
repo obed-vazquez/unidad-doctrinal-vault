@@ -34,9 +34,10 @@
     análisis y su versión en inglés), que por omisión corre después.
 
 .NOTES
-    El análisis profundo necesita Node y las dependencias de @argdown
-    («npm install» en la raíz del repo) para validar y dibujar los mapas; sin
-    ellas conserva los mapas anteriores y lo avisa.
+    El análisis profundo necesita Node para validar y dibujar los mapas. Si
+    @argdown falta en node_modules\ o cambiaron sus versiones, lo instala con
+    «npm ci». Si no puede, o si un documento detectado se queda sin mapa,
+    termina con código de error.
 
     Si falta Graphviz (el programa `dot`) y se pide una imagen, este script
     intenta instalarlo solo con winget. Puede aparecer un aviso de Windows
@@ -234,15 +235,15 @@ $exitCode = $LASTEXITCODE
 
 # Análisis profundo: Argdown de los documentos de análisis vinculados desde el
 # árbol y su versión en inglés (caché de traducciones; MyMemory solo para lo
-# nuevo). Lee los vínculos de posturas-creencias.json, así que va después.
+# nuevo). Lee los vínculos de posturas-creencias.json, así que va después. Si
+# falla, lo demás se termina de generar, pero el script sale con error.
+$analisisExitCode = 0
 if ($exitCode -eq 0 -and -not $NoJson -and -not $SinAnalisis) {
     $analisis = Join-Path $PSScriptRoot 'argdown_analisis.py'
     Write-Host ''
     Write-Host '== Análisis profundo: Argdown y versión en inglés ==' -ForegroundColor Cyan
     & $python.Source $analisis
-    if ($LASTEXITCODE -ne 0) {
-        Write-Warning "El análisis profundo terminó con código $LASTEXITCODE; el árbol sí se regeneró."
-    }
+    $analisisExitCode = $LASTEXITCODE
 }
 
 # Eventos de la línea del tiempo ligados desde el árbol ({ [[evento:<id>]] }):
@@ -255,6 +256,11 @@ if ($exitCode -eq 0 -and -not $NoJson) {
     if ($LASTEXITCODE -ne 0) {
         Write-Warning "Los eventos de la línea del tiempo terminaron con código $LASTEXITCODE; el árbol sí se regeneró."
     }
+}
+
+if ($analisisExitCode -ne 0) {
+    Write-Host ''
+    Write-Host "El análisis profundo falló (código $analisisExitCode): revisa las líneas «ERROR» de arriba. El árbol sí se regeneró, pero faltan diagramas." -ForegroundColor Red
 }
 
 if ($Interactive) {
@@ -274,4 +280,7 @@ if ($Interactive) {
     Read-Host 'Presiona Enter para cerrar esta ventana' | Out-Null
 }
 
+if ($exitCode -eq 0) {
+    exit $analisisExitCode
+}
 exit $exitCode

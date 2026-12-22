@@ -618,6 +618,47 @@ comprobar('marcar «Sin respuesta» elimina esa pregunta de las pendientes',
 comprobar('la pregunta ya respondida sigue fuera de las pendientes',
   despuesSinRespuesta.indexOf(entradaSN.pregunta.id) === -1);
 
+/* ------------------------- responder sobre la rama temporal (D-7) ------ */
+
+console.log('\n== Responder sobre la rama temporal de «Explorar» ==');
+
+/* Fuera del cuestionario, la rama de «Explorar» vive mientras su nodo siga
+   seleccionado. Responder una pregunta de esa rama no deselecciona el nodo:
+   si lo hiciera, la rama se soltaría y el árbol se cerraría hasta la raíz. */
+function prepararRamaTemporal() {
+  Estado._oyentes = [];
+  Estado.fijarDivulgacion('indagatorio');
+  Estado.respuestas = {};
+  Estado.certezas = {};
+  Estado.superpuestas = {};
+  Estado.ramasSinRespuesta = {};
+  Estado.posturasExploradasCuestionario = [];
+  Estado.rutasExploradas = {};
+  Object.keys(resolucionA.respuestas).forEach(function (qid) {
+    Estado.rutasExploradas[qid] = resolucionA.respuestas[qid];
+  });
+  Estado.seleccionado = nodoDe(ID_A);
+  Estado.rutaExploradaTemporal = nodoDe(ID_A);
+  Estado.rutasPreviasTemporal = {};
+}
+
+prepararRamaTemporal();
+Estado.responder(PREGUNTA_AB.id, RESPUESTA_A.key);
+comprobar('responder «' + RESPUESTA_A.key + '» en la rama temporal conserva la selección del nodo explorado',
+  Estado.seleccionado === nodoDe(ID_A), String(Estado.seleccionado));
+comprobar('tras responder, el nodo explorado sigue visible',
+  Estado.visibles().has(nodoDe(ID_A)));
+
+prepararRamaTemporal();
+Estado.responder(PREGUNTA_ORIGEN, Estado.rutasExploradas[PREGUNTA_ORIGEN]);
+comprobar('responder una pregunta anterior de la rama temporal conserva la selección',
+  Estado.seleccionado === nodoDe(ID_A), String(Estado.seleccionado));
+
+Estado.rutaExploradaTemporal = null;
+Estado.rutasPreviasTemporal = null;
+Estado.rutasExploradas = {};
+Estado.respuestas = {};
+
 console.log('\n' + (fallos.length
   ? fallos.length + ' comprobación(es) fallidas: ' + fallos.join(' | ')
   : 'Todas las comprobaciones pasaron.') + '\n');
