@@ -16,6 +16,7 @@ Al final, las decisiones que se tomaron sobre los puntos que la definición deja
 | **Camino dorado** | El camino destacado desde la raíz hasta una postura marcada. También temporal. |
 | **Apertura del panel** | Lo que el panel deja abierto mientras está desplegado. No son respuestas del usuario: se suman a las reglas del recorrido solo para dibujar, no se guardan y desaparecen al cerrar el panel. |
 | **Rama fijada** | La rama que queda abierta tras pulsar `Explorar` o `Explorar todas`. Sobrevive al cierre del panel y a los cambios de recorrido. Fuera del cuestionario es **temporal**: dura mientras el nodo explorado siga seleccionado y no se guarda al recargar (decisión D-7). Dentro del cuestionario es permanente. |
+| ↳ **Cambio (PR #20)** | La rama que queda abierta tras pulsar `Explorar` o `Explorar todas`. Sobrevive al cierre del panel y a los cambios de selección. Dentro del cuestionario cuenta como contestada y se guarda. Fuera del cuestionario solo abre el árbol: no cuenta como respuesta, no se guarda al recargar y se cierra con el aviso «Explorando: … ✕» o con otro `Explorar` (decisión D-7). *Justificación:* ligar la rama a la selección hacía que un clic en un espacio vacío, un doble clic o seleccionar otro nodo colapsaran el árbol hasta la raíz, y `Explorar` dejaba de servir para abrir el árbol. La regla existía para que el cuestionario no diera por contestado lo que el usuario solo exploró; separar lo que dibuja el árbol de lo que cuenta el cuestionario mantiene esa protección sin cerrar el árbol. |
 | **Vista previa del cuestionario** | El nodo-pregunta que el cuestionario muestra cuando hay posturas marcadas y el panel está abierto: aquel cuyos ancestros estarían desplegados en las demás vistas. |
 | **Estado base** | El estado de un recorrido con el panel cerrado, sin resaltado, sin camino dorado y sin apertura del panel. Las ramas fijadas sí forman parte del estado base. |
 
@@ -65,7 +66,11 @@ Las religiones no participan: sus controles están deshabilitados y su selecció
 4. El nodo de la postura queda seleccionado y enfocado.
 5. El botón solo aparece junto a posturas de «Selección activa»; nunca junto a religiones ni en el listado general.
 6. Funciona en todos los recorridos, incluido el cuestionario, y la rama queda fijada aunque el usuario no hubiera respondido esas preguntas.
-7. Fuera del cuestionario, la rama va ligada a la selección (D-7): al deseleccionar el nodo explorado o seleccionar otro, la rama se suelta. El cuestionario vuelve entonces a la última pregunta de las respuestas propias del usuario, que no se tocan. Tampoco se guarda al recargar. Los nodos que `Explorar` dejó expandidos en `indagatorio` y `exploracion` siguen expandidos.
+7. Fuera del cuestionario, la rama va ligada a la selección (D-7): al deseleccionar el nodo explorado o seleccionar un nodo que no depende de la rama, la rama se suelta; seleccionar un nodo que solo se ve gracias a ella la conserva. El cuestionario vuelve entonces a la última pregunta de las respuestas propias del usuario, que no se tocan. Tampoco se guarda al recargar. Los nodos que `Explorar` dejó expandidos en `indagatorio` y `exploracion` siguen expandidos.
+
+   **Cambio (PR #20):** Fuera del cuestionario, la rama solo abre el árbol (D-7): no cuenta como respuesta para el cuestionario, el reporte ni Creencias. Se mantiene al seleccionar, deseleccionar, hacer doble clic, responder o hacer clic en un espacio vacío. La barra superior muestra el aviso «Explorando: [postura] ✕»; la ✕ cierra la rama y el árbol vuelve a dibujarse solo con las respuestas propias del usuario. Otro `Explorar` reemplaza la rama. No se guarda al recargar.
+
+   *Justificación:* ligar la rama a la selección hacía que un clic en un espacio vacío, un doble clic o seleccionar otro nodo colapsaran el árbol hasta la raíz, y `Explorar` dejaba de servir para abrir el árbol. La regla existía para que el cuestionario no diera por contestado lo que el usuario solo exploró; separar lo que dibuja el árbol de lo que cuenta el cuestionario mantiene esa protección sin cerrar el árbol.
 
 ### Pulsar `Explorar todas`
 
@@ -275,6 +280,7 @@ Los caminos de las dos religiones comparten sus **cuatro** primeras respuestas y
 |---|---|---|
 | 12.1 | En `cuestionario`, responder las dos primeras preguntas. Panel cerrado. | Cuestionario en progreso según las respuestas reales. |
 | 12.2 | Pulsar «Ver en el árbol». | Cambia a `indagatorio` con el panel cerrado. Quedan abiertos al menos los nodos-pregunta que el cuestionario tenía, y esa apertura viene de las respuestas del usuario, no del panel. |
+| 12.2 · Cambio (PR #20) | Pulsar «Ver en el árbol». | Cambia a `indagatorio` con el panel cerrado. Quedan abiertos al menos los nodos-pregunta que el cuestionario tenía, y esa apertura viene de las respuestas del usuario, no del panel. Si el cuestionario mostraba una sola pregunta, la tarjeta que la contiene queda seleccionada y encuadrada. No se responde nada. *Justificación:* «Ver en el árbol» solo cambiaba de recorrido y el usuario tenía que buscar en el árbol la pregunta que estaba respondiendo. |
 | 12.3 | Abrir el panel y marcar la **Religión B**. Revisar «Selección activa». | Resaltado amarillo sobre su camino. Su ficha **no** ofrece `Explorar`. |
 | 12.4 | Marcar la **Postura A**. Revisar «Selección activa». | Camino dorado hasta «Diotelitismo». Su ficha **sí** ofrece `Explorar`. En el listado general, ninguna tarjeta lo ofrece. |
 | 12.5 | Pulsar `Explorar` junto a la postura. | Panel cerrado, sin resaltado ni camino dorado. «Diotelitismo» enfocado y su rama fijada. Las respuestas del cuestionario **siguen** registradas. |
@@ -283,18 +289,28 @@ Los caminos de las dos religiones comparten sus **cuatro** primeras respuestas y
 
 ## Caso 13: la rama fijada sobrevive al cuestionario
 
+**Cambio (PR #20):** el caso pasa a ser «Caso 13: la rama de `Explorar` fuera del cuestionario no cuenta como respuesta». Fuera del cuestionario, la rama de `Explorar` ya no cuenta como respuesta, así que el cuestionario no parte de ella. *Justificación:* ligar la rama a la selección hacía que un clic en un espacio vacío, un doble clic o seleccionar otro nodo colapsaran el árbol hasta la raíz, y `Explorar` dejaba de servir para abrir el árbol. La regla existía para que el cuestionario no diera por contestado lo que el usuario solo exploró; separar lo que dibuja el árbol de lo que cuenta el cuestionario mantiene esa protección sin cerrar el árbol.
+
 | Paso | Acción | Estado esperado |
 |---|---|---|
 | 13.1 | En `indagatorio`, abrir el panel, marcar la **Postura A** y pulsar `Explorar`. | Panel cerrado y rama fijada. |
+| 13.1 · Cambio (PR #20) | En `indagatorio`, abrir el panel, marcar la **Postura A** y pulsar `Explorar`. | Panel cerrado, rama abierta y aviso «Explorando: Postura A ✕» en la barra superior. *Justificación:* ver D-7. |
 | 13.2 | Cambiar a `cuestionario`. | Las preguntas pendientes son las que quedan **después** de esa rama. La pregunta en foco no es la inicial y el contador ya refleja las respuestas de la ruta fijada. **(auto)** |
+| 13.2 · Cambio (PR #20) | Cambiar a `cuestionario`. | La pregunta en foco y el contador corresponden solo a las respuestas propias del usuario; la rama explorada no cuenta. El aviso no se muestra en el cuestionario. **(auto)** *Justificación:* ver D-7. |
 | 13.3 | Abrir el panel. | Las opciones no aceptan clic. La vista previa coincide con la rama ya fijada, así que el recorrido mostrado no cambia. |
+| 13.3 · Cambio (PR #20) | Volver a `indagatorio`. | La rama sigue abierta y el aviso vuelve a mostrarse. *Justificación:* ver D-7. |
 | 13.4 | Cerrar el panel. | La vista previa desaparece, pero la rama fijada permanece: la pregunta en foco sigue siendo la posterior a esa rama. Un `Explorar` previo forma parte del estado base del cuestionario. **(auto)** |
+| 13.4 · Cambio (PR #20) | Pulsar la ✕ del aviso. | El aviso desaparece y el árbol se dibuja solo con las respuestas propias del usuario. *Justificación:* ver D-7. |
 | 13.5 | Pulsar «Reiniciar» en el cuestionario. | Las respuestas del usuario se borran. Las ramas fijadas se conservan; véase la decisión D-5. |
+| 13.5 · Cambio (PR #20) | En `cuestionario`, pulsar `Explorar` sobre una postura y después «Reiniciar». | Las respuestas del usuario se borran. La rama fijada dentro del cuestionario se conserva; véase la decisión D-5. *Justificación:* tras D-7 solo `Explorar` dentro del cuestionario fija una rama que «Reiniciar» pueda conservar. |
 | 13.6 | Volver a `indagatorio` y deseleccionar el nodo de la **Postura A** (clic en un espacio vacío). Cambiar a `cuestionario`. | La rama se soltó (D-7): la pregunta en foco vuelve a la última de las respuestas propias del usuario. |
+| 13.6 · Cambio (PR #20) | En el reporte del cuestionario, pulsar «Explorar esta postura en el árbol». | Cambia a `indagatorio` y se comporta como 13.1. *Justificación:* deseleccionar ya no suelta la rama (D-7); se comprueba en cambio que el reporte del cuestionario abra el árbol con el mismo comportamiento. |
 
 ---
 
 ## Caso 13 bis: la rama de `Explorar` fuera del cuestionario es temporal
+
+**Cambio (PR #20):** el caso pasa a ser «Caso 13 bis: la rama de `Explorar` fuera del cuestionario se mantiene hasta cerrarla». *Justificación:* ligar la rama a la selección hacía que un clic en un espacio vacío, un doble clic o seleccionar otro nodo colapsaran el árbol hasta la raíz, y `Explorar` dejaba de servir para abrir el árbol. La regla existía para que el cuestionario no diera por contestado lo que el usuario solo exploró; separar lo que dibuja el árbol de lo que cuenta el cuestionario mantiene esa protección sin cerrar el árbol.
 
 Reproduce el reporte del dueño del 2026-12-20.
 
@@ -302,14 +318,24 @@ Reproduce el reporte del dueño del 2026-12-20.
 |---|---|---|
 | 13b.1 | En `cuestionario`, contestar la primera pregunta. | Una respuesta propia; la pregunta en foco es la siguiente. |
 | 13b.2 | Cambiar a `exploracion`, abrir el panel, buscar «monergismo», marcarla y pulsar `Explorar`. | Monergismo seleccionado, con su rama fijada. |
+| 13b.2 · Cambio (PR #20) | Cambiar a `exploracion`, abrir el panel, buscar «monergismo», marcarla y pulsar `Explorar`. | Monergismo seleccionado, con su rama abierta y el aviso «Explorando: Monergismo ✕». *Justificación:* ver D-7. |
 | 13b.3 | Cambiar a `cuestionario` sin deseleccionar. | El cuestionario toma la rama como contestada. |
+| 13b.3 · Cambio (PR #20) | Hacer clic en un espacio vacío. | Nodo deseleccionado; la rama y el aviso se mantienen. *Justificación:* ver D-7. |
 | 13b.4 | Volver a `exploracion` y hacer clic en un espacio vacío. | Nodo deseleccionado; la rama se suelta y Creencias no se queda con las posturas que puso esa rama. |
+| 13b.4 · Cambio (PR #20) | Cambiar a `cuestionario`. | La pregunta en foco es la siguiente de la respuesta del paso 13b.1; la rama no cuenta como contestada. *Justificación:* ver D-7. |
 | 13b.5 | Cambiar a `cuestionario`. | La pregunta en foco vuelve a la siguiente de la respuesta del paso 13b.1, que se conserva. |
+| 13b.5 · Cambio (PR #20) | Volver a `exploracion` y pulsar la ✕ del aviso. | La rama se cierra; la respuesta del paso 13b.1 se conserva. *Justificación:* ver D-7. |
 | 13b.6 | Repetir 13b.2 y recargar la página sin deseleccionar. | Tras recargar no queda ninguna rama guardada; la respuesta propia sigue. |
+| 13b.6 · Cambio (PR #20) | Repetir 13b.2 y recargar la página. | Tras recargar no queda ninguna rama abierta por `Explorar` ni aviso; la respuesta propia sigue. *Justificación:* ver D-7. |
 | 13b.7 | En `cuestionario`, pulsar `Explorar` sobre Monergismo y deseleccionar. | Sin cambio respecto al comportamiento previo: la rama se queda y se guarda. |
+| 13b.7 · Cambio (PR #20) | En `cuestionario`, pulsar `Explorar` sobre Monergismo y deseleccionar. | La rama se queda, cuenta como contestada y se guarda. No se muestra el aviso. *Justificación:* ver D-7. |
 | 13b.8 | Hacer doble clic en una postura. | Solo abre el detalle: no marca tradiciones ni posturas en Creencias ni ilumina caminos. Un clic sencillo sí las marca, y un clic en vacío las quita si el usuario no cambió la selección a mano en el panel. |
+| 13b.8 · Cambio (PR #20) | Hacer clic o doble clic en un nodo visible, incluida una postura sin nombre o atenuada, y después clic en un espacio vacío. | Mientras el nodo está seleccionado, el camino desde la raíz hasta él se dibuja como camino dorado y ni el nodo ni ese camino se atenúan. Creencias, las respuestas y el camino de `Explorar` no cambian. Al deseleccionar, el árbol vuelve a dibujarse exactamente como antes de seleccionar. *Justificación:* las posturas sin nombre no se pueden marcar en Creencias; al seleccionar una, Creencias marcaba la postura con nombre más cercana hacia arriba (por ejemplo, Psilantropismo), así que el camino dorado no cambiaba, el nodo seguía atenuado y parecía que el clic se ignoraba. Esto incluye las posturas de una rama no elegida: tampoco se atenúan, ni ellas ni su flecha, pero sus respuestas siguen sin aceptar clic. El nodo que selecciona `Explorar` no dibuja este camino hasta que se le haga clic o doble clic, y responder lo conserva seleccionado (13b.9). Todo esto aplica solo mientras se dibuja un camino dorado de Creencias: sin nada marcado, o con el panel cerrado, el clic y el doble clic no pintan ningún camino dorado ni cambian la opacidad. **(auto, salvo colores, opacidad y esta última condición)** *Justificación:* `Explorar` deja su nodo seleccionado; al responder otra rama y abrir Creencias aparecían dos caminos dorados, el de Creencias y el del nodo explorado. |
 | 13b.9 | En `indagatorio`, pulsar `Explorar` sobre una postura y, sin deseleccionarla, responder una pregunta de su rama (incluida la que ya tenía esa respuesta). | El nodo explorado sigue seleccionado y su rama sigue a la vista: responder no suelta la rama ni colapsa el árbol. **(auto)** |
+| 13b.9 · Cambio (PR #20) | En `indagatorio`, pulsar `Explorar` sobre una postura y responder una pregunta de su rama (incluida la que ya tenía esa respuesta). | El nodo explorado sigue seleccionado y su rama sigue a la vista: responder no cierra la rama ni colapsa el árbol. **(auto)** *Justificación:* ver D-7. |
 | 13b.10 | Sin nada marcado en Creencias, hacer doble clic en una postura y abrir `Comparar`. | `Comparar` muestra el recorrido de esa postura (o de su tradición), el mismo que tras un clic sencillo, y Creencias sigue sin nada marcado. Con algo marcado en Creencias, `Comparar` usa lo marcado. |
+| 13b.11 | En `indagatorio`, pulsar `Explorar` sobre «Perseverancia de los Santos» y hacer doble clic en su hermana atenuada «Preservación Condicional de los Santos». | Se abre el detalle de «Preservación Condicional de los Santos» y el árbol sigue igual: la rama no se suelta mientras lo seleccionado dependa de ella. Un clic en un espacio vacío sí la suelta. |
+| 13b.11 · Cambio (PR #20) | En `indagatorio`, pulsar `Explorar` sobre «Perseverancia de los Santos», hacer doble clic en su hermana atenuada «Preservación Condicional de los Santos» y después clic en un espacio vacío. | Se abre el detalle de «Preservación Condicional de los Santos» y el árbol sigue igual en ambos pasos; solo la ✕ del aviso cierra la rama. *Justificación:* ver D-7. |
 
 ---
 
@@ -377,7 +403,8 @@ Reproduce el reporte del dueño del 2026-12-20.
 - **D-4. La vista previa del cuestionario es intencional.** El cuestionario no cambia de formato: muestra el nodo-pregunta cuyos ancestros estarían desplegados en las demás vistas. Casos 5.4, 6.2 y 13.
 - **D-5. «Reiniciar» no borra las ramas fijadas.** Borra las respuestas del usuario; lo fijado con `Explorar` es una decisión de navegación aparte. Caso 13.5.
 - **D-6. La ficha muestra la respuesta escueta** —«Sí» o «No»— y no la etiqueta larga con su matiz. Es suficiente para identificar la rama.
-- **D-7. Fuera del cuestionario, la rama de `Explorar` es temporal y va ligada a la selección** (decisión del dueño, 2026-12-20). Mientras el nodo explorado siga seleccionado, el cuestionario la toma como contestada. Al deseleccionarlo, o al seleccionar otro, se suelta, igual que el árbol, y el cuestionario vuelve a la última pregunta de las respuestas propias del usuario, que nunca se tocan. No se guarda al recargar. Si había una rama de un `Explorar` hecho en el cuestionario, se restaura. `Explorar` dentro del cuestionario no cambia: su rama sigue siendo permanente. En `limpio`, que se dibuja por respuestas, la rama deja de verse al soltarse. Responder una pregunta de la rama temporal no la suelta mientras su nodo siga seleccionado. Casos 13.6 y 13 bis.
+- **D-7. Fuera del cuestionario, la rama de `Explorar` es temporal y va ligada a la selección** (decisión del dueño, 2026-12-20). Mientras el nodo explorado siga seleccionado, el cuestionario la toma como contestada. Al deseleccionarlo, o al seleccionar un nodo que no depende de esa rama, se suelta, igual que el árbol; seleccionar con clic o doble clic un nodo que solo se ve gracias a la rama la conserva, y el cuestionario vuelve a la última pregunta de las respuestas propias del usuario, que nunca se tocan. No se guarda al recargar. Si había una rama de un `Explorar` hecho en el cuestionario, se restaura. `Explorar` dentro del cuestionario no cambia: su rama sigue siendo permanente. En `limpio`, que se dibuja por respuestas, la rama deja de verse al soltarse. Responder una pregunta de la rama temporal no la suelta mientras su nodo siga seleccionado. Casos 13.6 y 13 bis.
+  - **Cambio (PR #20):** **D-7. Fuera del cuestionario, `Explorar` solo abre el árbol y no cuenta como respuesta** (decisión del dueño, PR #20). Dentro del cuestionario, `Explorar` fija la rama como contestada y se guarda. En los demás recorridos la rama abre el árbol hasta la postura y se mantiene ante cualquier cambio de selección, clic en vacío o respuesta; el cuestionario, el reporte y Creencias no la ven. Se cierra con la ✕ del aviso «Explorando: [postura] ✕» de la barra superior o se reemplaza con otro `Explorar`. No se guarda al recargar. El aviso no aparece en el cuestionario. Casos 13 y 13 bis. *Justificación:* ligar la rama a la selección hacía que un clic en un espacio vacío, un doble clic o seleccionar otro nodo colapsaran el árbol hasta la raíz, y `Explorar` dejaba de servir para abrir el árbol. La regla existía para que el cuestionario no diera por contestado lo que el usuario solo exploró; separar lo que dibuja el árbol de lo que cuenta el cuestionario mantiene esa protección sin cerrar el árbol.
 
 ---
 

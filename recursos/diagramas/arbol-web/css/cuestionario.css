@@ -30,6 +30,8 @@ body.en-cuestionario #pista {
 body.en-cuestionario #btn-ajustar,
 body.en-cuestionario #btn-reorganizar,
 body.en-cuestionario #sep-resaltados,
+body.en-cuestionario #sep-explorando,
+body.en-cuestionario #aviso-explorando,
 body.en-cuestionario #btn-resaltados,
 body.en-cuestionario #btn-limpiar-resaltados {
   display: none !important;

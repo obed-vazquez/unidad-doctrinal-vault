@@ -618,14 +618,14 @@ comprobar('marcar «Sin respuesta» elimina esa pregunta de las pendientes',
 comprobar('la pregunta ya respondida sigue fuera de las pendientes',
   despuesSinRespuesta.indexOf(entradaSN.pregunta.id) === -1);
 
-/* ------------------------- responder sobre la rama temporal (D-7) ------ */
+/* ------------------------- camino de «Explorar» solo en el árbol (D-7) -- */
 
-console.log('\n== Responder sobre la rama temporal de «Explorar» ==');
+console.log('\n== Camino de «Explorar» fuera del Cuestionario ==');
 
-/* Fuera del cuestionario, la rama de «Explorar» vive mientras su nodo siga
-   seleccionado. Responder una pregunta de esa rama no deselecciona el nodo:
-   si lo hiciera, la rama se soltaría y el árbol se cerraría hasta la raíz. */
-function prepararRamaTemporal() {
+/* Fuera del Cuestionario, el camino de «Explorar» abre el árbol hasta la
+   postura y se queda hasta que el usuario lo cierra; nunca cuenta como
+   respuesta para el Cuestionario ni se guarda. */
+function prepararCaminoSoloArbol() {
   Estado._oyentes = [];
   Estado.fijarDivulgacion('indagatorio');
   Estado.respuestas = {};
@@ -634,30 +634,127 @@ function prepararRamaTemporal() {
   Estado.ramasSinRespuesta = {};
   Estado.posturasExploradasCuestionario = [];
   Estado.rutasExploradas = {};
+  Estado.rutasSoloArbol = {};
   Object.keys(resolucionA.respuestas).forEach(function (qid) {
-    Estado.rutasExploradas[qid] = resolucionA.respuestas[qid];
+    Estado.rutasSoloArbol[qid] = resolucionA.respuestas[qid];
   });
+  Estado.exploradoSoloArbol = 'A';
   Estado.seleccionado = nodoDe(ID_A);
-  Estado.rutaExploradaTemporal = nodoDe(ID_A);
-  Estado.rutasPreviasTemporal = {};
 }
 
-prepararRamaTemporal();
+prepararCaminoSoloArbol();
+comprobar('el nodo explorado está a la vista', Estado.visibles().has(nodoDe(ID_A)));
+comprobar('el camino explorado no cuenta como respuesta del Cuestionario',
+  Estado.respuestasEfectivas()[PREGUNTA_ORIGEN] === undefined);
+Estado.seleccionado = null;
+comprobar('deseleccionar no cierra el árbol explorado', Estado.visibles().has(nodoDe(ID_A)));
+
+prepararCaminoSoloArbol();
 Estado.responder(PREGUNTA_AB.id, RESPUESTA_A.key);
-comprobar('responder «' + RESPUESTA_A.key + '» en la rama temporal conserva la selección del nodo explorado',
+comprobar('responder «' + RESPUESTA_A.key + '» en el camino explorado conserva la selección',
   Estado.seleccionado === nodoDe(ID_A), String(Estado.seleccionado));
 comprobar('tras responder, el nodo explorado sigue visible',
   Estado.visibles().has(nodoDe(ID_A)));
 
-prepararRamaTemporal();
-Estado.responder(PREGUNTA_ORIGEN, Estado.rutasExploradas[PREGUNTA_ORIGEN]);
-comprobar('responder una pregunta anterior de la rama temporal conserva la selección',
-  Estado.seleccionado === nodoDe(ID_A), String(Estado.seleccionado));
+prepararCaminoSoloArbol();
+Estado.fijarDivulgacion('cuestionario');
+comprobar('en el Cuestionario el camino explorado fuera de él no se dibuja',
+  Estado.respuestasDelArbol()[PREGUNTA_ORIGEN] === undefined);
+Estado.fijarDivulgacion('indagatorio');
 
-Estado.rutaExploradaTemporal = null;
-Estado.rutasPreviasTemporal = null;
+Estado.rutasSoloArbol = {};
+Estado.exploradoSoloArbol = null;
 Estado.rutasExploradas = {};
 Estado.respuestas = {};
+
+/* ------------------------- camino hasta el nodo seleccionado ---------- */
+
+console.log('\n== Camino dorado hasta el nodo seleccionado ==');
+
+/* Seleccionar un nodo (también una postura sin nombre o atenuada) dibuja el
+   camino desde la raíz hasta él. Es solo dibujo: no toca respuestas ni
+   Creencias. */
+(function () {
+  Estado._oyentes = [];
+  Estado.fijarDivulgacion('indagatorio');
+  Estado.respuestas = {};
+  Estado.rutasExploradas = {};
+  Estado.rutasSoloArbol = {};
+  Estado.tradiciones = [];
+  Estado.posturasSueltas = [];
+  Object.keys(resolucionA.respuestas).forEach(function (qid) {
+    Estado.respuestas[qid] = resolucionA.respuestas[qid];
+  });
+  const visibles = Estado.visibles();
+  const caminoUsuario = Estado.caminoElegido();
+  const fuera = Array.from(visibles).filter(function (id) { return !caminoUsuario.has(id); });
+  comprobar('hay nodos a la vista fuera del camino del usuario (los que se atenúan)', fuera.length > 0);
+  const antesResp = JSON.stringify(Estado.respuestas);
+  const antesCre = JSON.stringify([Estado.tradiciones, Estado.posturasSueltas]);
+  let bien = true;
+  fuera.concat(Array.from(caminoUsuario)).forEach(function (id) {
+    const camino = Arbol.caminoHastaNodo(grafo, id, visibles, [caminoUsuario]);
+    if (!camino || !camino.nodos.has(id)) { bien = false; return; }
+    const tocaRaiz = grafo.raices.some(function (r) { return camino.nodos.has(r); });
+    const todoVisible = Array.from(camino.nodos).every(function (n) { return visibles.has(n); });
+    const aristasBien = Array.from(camino.aristas).every(function (aid) {
+      const a = grafo.aristas.get(aid);
+      return a && camino.nodos.has(a.desde) && camino.nodos.has(a.hasta);
+    });
+    if (!tocaRaiz || !todoVisible || !aristasBien || camino.aristas.size !== camino.nodos.size - 1) bien = false;
+  });
+  comprobar('el camino de cada nodo visible llega a la raíz solo por nodos visibles', bien);
+  const enCamino = Array.from(caminoUsuario).filter(function (id) { return id !== nodoDe(ID_A); })[0];
+  const caminoA = Arbol.caminoHastaNodo(grafo, nodoDe(ID_A), visibles, [caminoUsuario]);
+  comprobar('para un nodo del camino del usuario, se sigue ese mismo camino',
+    Array.from(caminoA.nodos).every(function (id) { return caminoUsuario.has(id); }), String(enCamino));
+  comprobar('un nodo que no está a la vista no tiene camino',
+    Arbol.caminoHastaNodo(grafo, 'no-existe', visibles, [caminoUsuario]) === null);
+  comprobar('calcular el camino no cambia respuestas ni Creencias',
+    JSON.stringify(Estado.respuestas) === antesResp
+    && JSON.stringify([Estado.tradiciones, Estado.posturasSueltas]) === antesCre);
+
+  /* El camino se dibuja solo para lo seleccionado con clic o doble clic; lo
+     que selecciona «Explorar» sigue seleccionado, sin camino. */
+  const nodoA = nodoDe(ID_A);
+  Estado.seleccionar(nodoA);
+  comprobar('un nodo seleccionado con clic tiene camino', Estado.nodoConCamino() === nodoA);
+  Estado.marcarPorExplorar(nodoA);
+  comprobar('«Explorar» deja el nodo seleccionado, pero sin camino, aunque antes tuviera clic',
+    Estado.seleccionado === nodoA && Estado.nodoConCamino() === null);
+  const qid = Object.keys(resolucionA.respuestas)[0];
+  Estado.responder(qid, resolucionA.respuestas[qid]);
+  comprobar('responder tras «Explorar» conserva la selección y no dibuja el camino',
+    Estado.seleccionado === nodoA && Estado.nodoConCamino() === null);
+  Estado.marcarPorClic(nodoA);
+  comprobar('un clic en el nodo explorado sí dibuja su camino', Estado.nodoConCamino() === nodoA);
+  Estado.seleccionar(null);
+  comprobar('al deseleccionar no queda camino', Estado.nodoConCamino() === null);
+
+  /* Marcar la selección es solo dibujo: lo marcado en Creencias se conserva. */
+  Estado.posturasSueltas = [ID_A];
+  const marcadas = JSON.stringify([Estado.tradiciones, Estado.posturasSueltas]);
+  const conserva = [
+    function () { Estado.marcarPorClic(nodoA); },
+    function () { Estado.marcarPorExplorar(nodoA); },
+    function () { Estado.seleccionar(nodoA); },
+    function () { Estado.seleccionar(null); }
+  ].every(function (accion) {
+    accion();
+    return JSON.stringify([Estado.tradiciones, Estado.posturasSueltas]) === marcadas;
+  });
+  comprobar('marcar o quitar la selección no cambia lo marcado en Creencias', conserva);
+  Estado.posturasSueltas = [];
+
+  /* Rama no elegida: tiene camino, y sigue deshabilitada para responder. */
+  const deshabilitados = Arbol.nodosDeshabilitados(grafo, Estado.respuestasDelArbol(), Estado.visibles());
+  const rechazado = Array.from(deshabilitados)[0];
+  const caminoRechazado = rechazado
+    && Arbol.caminoHastaNodo(grafo, rechazado, Estado.visibles(), [Estado.caminoElegido()]);
+  comprobar('un nodo de una rama no elegida tiene camino y sigue deshabilitado',
+    !!caminoRechazado && caminoRechazado.nodos.has(rechazado) && caminoRechazado.aristas.size > 0);
+  Estado.respuestas = {};
+})();
 
 console.log('\n' + (fallos.length
   ? fallos.length + ' comprobación(es) fallidas: ' + fallos.join(' | ')

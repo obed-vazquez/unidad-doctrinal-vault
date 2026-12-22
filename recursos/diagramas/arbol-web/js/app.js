@@ -382,6 +382,31 @@
     };
   }
 
+  /* Camino desde la raíz hasta el nodo seleccionado, solo para dibujarlo:
+     sus nodos y aristas se pintan como camino dorado y no se atenúan. Solo
+     existe mientras se dibuja el camino dorado de Creencias (exploracion): sin
+     él, seleccionar un nodo no cambia ni colores ni opacidad. No toca
+     Creencias, las respuestas ni `exploracion`, que otras funciones usan para
+     encuadrar y comparar.
+
+     Historia (leer antes de quitarlo): al hacer clic o doble clic en una
+     postura sin nombre, Creencias marca la postura con nombre más cercana
+     hacia arriba, porque las posturas sin nombre no se pueden marcar. Tras
+     llegar a Psilantropismo y seguir respondiendo, cualquier postura sin
+     nombre de debajo volvía a marcar Psilantropismo: el camino dorado se
+     quedaba ahí y el nodo seleccionado seguía atenuado, como si el clic se
+     ignorara. Se reportó el 2026-12-22 (PR #20).
+
+     No se dibuja para el nodo que seleccionó «Explorar»: ver la historia en
+     Estado.nodoConCamino (js/state.js). */
+  function caminoHastaSeleccion(visibles, exploracion, caminoUsuario) {
+    var id = Estado.nodoConCamino();
+    if (!id || !exploracion) return null;
+    if (Estado.divulgacion === 'edicion' || Estado.divulgacion === 'cuestionario') return null;
+    return Arbol.caminoHastaNodo(Estado.grafo, id, visibles,
+      [exploracion.nodos, caminoUsuario]);
+  }
+
   /* ------------------------------------------------------------ refresco - */
 
   var caminoActual = null;
@@ -450,7 +475,9 @@
     var apertura = calcularAperturaCreencias();
     var exploracion = calcularExploracion();
     caminoActual = exploracion;
-    var respuestas = Estado.respuestasEfectivas();
+    // El lienzo dibuja también el camino de «Explorar» que no cuenta como
+    // respuesta (ver Estado.respuestasDelArbol).
+    var respuestas = Estado.respuestasDelArbol();
     var enEdicion = Estado.divulgacion === 'edicion';
     var grafoVista = (enEdicion && Arbol.grafoConControles)
       ? Arbol.grafoConControles(Estado.grafo) : Estado.grafo;
@@ -491,6 +518,7 @@
 
     var destacadas = new Set(Estado.tradiciones);
     var caminoUsuario = Estado.caminoElegido();
+    var caminoSeleccion = caminoHastaSeleccion(visibles, exploracion, caminoUsuario);
 
     Vista.render({
       grafo: grafoVista,
@@ -504,6 +532,7 @@
       respuestasUsuario: Estado.respuestas,
       camino: exploracion,
       caminoUsuario: caminoUsuario,
+      caminoSeleccion: caminoSeleccion,
       grupoConvergencia: Estado.divulgacion === 'edicion'
         ? Arbol.grupoConvergenciaDeSeleccion(Estado.grafo, Estado.datos, Estado.seleccionado)
         : null,
@@ -595,6 +624,11 @@
     dom.btnResaltados.hidden = cuantosResaltados === 0;
     dom.btnLimpiarResaltados.hidden = cuantosResaltados === 0;
     dom.sepResaltados.hidden = cuantosResaltados === 0;
+    var explorando = Estado.divulgacion !== 'cuestionario' && !!Estado.exploradoSoloArbol;
+    dom.avisoExplorando.hidden = !explorando;
+    dom.sepExplorando.hidden = !explorando;
+    dom.textoExplorando.textContent = explorando
+      ? t('explorando', { nombre: Estado.exploradoSoloArbol }) : '';
     dom.panel.classList.toggle('cerrado', !Estado.panelAbierto);
     dom.panel.classList.toggle('ancho',
       !!(Estado.panelAbierto && PESTANAS_ANCHAS[Estado.pestana]));
@@ -1612,6 +1646,30 @@
     return ids;
   }
 
+  /* Dentro del Cuestionario, «Explorar» fija el camino como parte de
+     contestar (rutasExploradas, se guarda). Fuera de él solo abre el árbol
+     (rutasSoloArbol): el Cuestionario, el reporte y Creencias no lo ven, no
+     se guarda al recargar y se quita con otro «Explorar» o con el aviso
+     «Explorando: … ✕». Ver la historia en Estado.respuestasDelArbol (js/state.js)
+     y D-7 en specs/pruebas-creencias-opcionales.md. */
+  function fijarCaminoExplorado(respuestas, omitir, nombre) {
+    if (Estado.divulgacion === 'cuestionario') {
+      persistirRutaExplorada({ respuestas: respuestas }, true, omitir);
+      return;
+    }
+    Estado.rutasSoloArbol = {};
+    Object.keys(respuestas).forEach(function (qid) {
+      Estado.rutasSoloArbol[qid] = respuestas[qid];
+    });
+    Estado.exploradoSoloArbol = nombre || null;
+  }
+
+  function cerrarCaminoExplorado() {
+    Estado.rutasSoloArbol = {};
+    Estado.exploradoSoloArbol = null;
+    Estado.emitir('respuesta');
+  }
+
   function explorarPostura(pid) {
     var ruta = resolverRutaPostura(pid);
     if (!ruta || !ruta.nodoId) return;
@@ -1625,8 +1683,8 @@
         omitir[entrada.pregunta.id] = true;
       }
     }
-    var previas = copiarRutasPersistentes();
-    persistirRutaExplorada(ruta.resolucion, true, omitir);
+    var postura = Estado.datos.postures[pid];
+    fijarCaminoExplorado(ruta.resolucion.respuestas, omitir, postura && postura.label);
     if (Estado.divulgacion === 'cuestionario') {
       Estado.posturasExploradasCuestionario = [pid];
     } else {
@@ -1634,49 +1692,13 @@
     }
     expandirNodosExplorados(ruta.resolucion);
     limpiarSeleccionCreencias();
-    Estado.seleccionado = ruta.nodoId;
-    marcarRutaTemporal(ruta.nodoId, previas);
+    Estado.marcarPorExplorar(ruta.nodoId);
     Estado.panelAbierto = false;
     Estado.vista = 'grafo';
     Estado.emitir('panel');
     global.setTimeout(function () {
       Vista.encuadrarNodoYDescendientes(ruta.nodoId, true);
     }, 120);
-  }
-
-  /* Fuera del Cuestionario, el camino de «Explorar» es temporal y va ligado a
-     la selección: mientras el nodo explorado siga seleccionado, el Cuestionario
-     lo toma como contestado; al deseleccionarlo (o seleccionar otro) se quita,
-     y el Cuestionario vuelve a la última pregunta de las respuestas propias del
-     usuario, que nunca se tocan. Tampoco se guarda al recargar. «Explorar»
-     dentro del Cuestionario no cambia: su camino sí se queda. */
-  /* Rutas que sí deben quedarse (las que había antes del camino temporal). */
-  function copiarRutasPersistentes() {
-    var fuente = Estado.rutaExploradaTemporal ? Estado.rutasPreviasTemporal : Estado.rutasExploradas;
-    var copia = {};
-    Object.keys(fuente || {}).forEach(function (qid) { copia[qid] = fuente[qid]; });
-    return copia;
-  }
-  function marcarRutaTemporal(nodoId, previas) {
-    if (Estado.divulgacion === 'cuestionario') {
-      Estado.rutaExploradaTemporal = null;
-      Estado.rutasPreviasTemporal = null;
-      return;
-    }
-    Estado.rutaExploradaTemporal = nodoId;
-    Estado.rutasPreviasTemporal = previas;
-  }
-  function soltarRutaTemporalSiCambio() {
-    var nodoId = Estado.rutaExploradaTemporal;
-    if (!nodoId || Estado.seleccionado === nodoId) return;
-    Estado.rutasExploradas = Estado.rutasPreviasTemporal || {};
-    Estado.rutaExploradaTemporal = null;
-    Estado.rutasPreviasTemporal = null;
-    // Las posturas que el Cuestionario tomó de ese camino se van con él,
-    // salvo que el usuario haya cambiado la selección de Creencias a mano.
-    soltarCreenciasDeNodo();
-    sincronizarHojasRecorrido();
-    Estado.guardar();
   }
 
   function explorarTodasPosturas() {
@@ -1686,20 +1708,16 @@
       return Busqueda.resolver(Estado.grafo, Estado.datos, sujeto);
     });
     var combinado = Busqueda.combinar(resoluciones);
-    var previas = copiarRutasPersistentes();
-    Estado.rutasExploradas = {};
-    Object.keys(combinado.respuestas).forEach(function (qid) {
-      Estado.rutasExploradas[qid] = combinado.respuestas[qid];
-    });
-    expandirNodosExplorados(combinado);
     var ids = sujetos.map(function (sujeto) {
       return Estado.grafo.idDePostura(sujeto.posturaIds[0]);
     }).filter(Boolean);
     if (!ids.length) return;
+    fijarCaminoExplorado(combinado.respuestas, null,
+      sujetos.map(function (sujeto) { return sujeto.nombre; }).join(', '));
+    expandirNodosExplorados(combinado);
     Estado.posturasExploradasCuestionario = [];
     limpiarSeleccionCreencias();
-    Estado.seleccionado = ids[0];
-    marcarRutaTemporal(ids[0], previas);
+    Estado.marcarPorExplorar(ids[0]);
     Estado.panelAbierto = false;
     Estado.vista = 'grafo';
     Estado.emitir('panel');
@@ -1855,8 +1873,6 @@
       });
     });
     aplicarAporteCreencias({ tradiciones: tradiciones, posturasSueltas: posturasSueltas });
-    // Si vienen de un camino temporal de «Explorar», se van con él.
-    if (Estado.rutaExploradaTemporal) creenciasDeNodo = firmaCreencias();
   }
 
   function sincronizarCreenciasAlAbrir() {
@@ -2120,6 +2136,24 @@
     global.setTimeout(function () {
       if (nodoId) Vista.encuadrarNodoYDescendientes(nodoId, true);
       else Vista.encuadrar(null, true);
+    }, 120);
+  }
+
+  /* «Ver en el árbol» desde una pregunta del Cuestionario: pasa a Indagatorio
+     con esa pregunta seleccionada y encuadrada. No responde nada: la pregunta
+     ya está en el camino de las respuestas del usuario. */
+  function verPreguntaEnArbol(preguntaId) {
+    fijarRecorrido('indagatorio');
+    // La pregunta se dibuja dentro de la tarjeta de su postura (anfitrión).
+    var nodoId = Estado.grafo.anfitrionDePregunta(preguntaId);
+    if (!nodoId || !Estado.visibles().has(nodoId)) {
+      global.setTimeout(function () { Vista.encuadrar(null, true); }, 120);
+      return;
+    }
+    Estado.seleccionado = nodoId;
+    Estado.emitir('seleccion');
+    global.setTimeout(function () {
+      Vista.encuadrarNodoYDescendientes(nodoId, true);
     }, 120);
   }
 
@@ -3134,6 +3168,8 @@
       Estado.limpiarResaltados();
     });
 
+    dom.btnCerrarExplorando.addEventListener('click', cerrarCaminoExplorado);
+
     function exportar(tipo) {
       if (tipo === 'url') {
         copiar(Router.enlace(Estado));
@@ -3479,6 +3515,10 @@
       btnLimpiarResaltados: document.getElementById('btn-limpiar-resaltados'),
       conteoResaltados: document.getElementById('conteo-resaltados'),
       sepResaltados: document.getElementById('sep-resaltados'),
+      sepExplorando: document.getElementById('sep-explorando'),
+      avisoExplorando: document.getElementById('aviso-explorando'),
+      textoExplorando: document.getElementById('texto-explorando'),
+      btnCerrarExplorando: document.getElementById('btn-cerrar-explorando'),
       btnLimpiarCreencias: document.getElementById('btn-limpiar-creencias'),
       btnExplorarTodas: document.getElementById('btn-explorar-todas'),
       btnIrComparar: document.getElementById('btn-ir-comparar'),
@@ -3535,6 +3575,7 @@
       Arbol.Cuestionario.montar({
         estado: Estado,
         fijarRecorrido: fijarRecorrido,
+        verPreguntaEnArbol: verPreguntaEnArbol,
         explorarEnArbol: explorarSujetoEnArbol,
         abrirPreguntaEnEdicion: abrirPreguntaEnEdicion,
         urlMDRender: urlMDRender,
@@ -3589,7 +3630,7 @@
          Cuestionario). */
       alDobleClic: function (nodoId) {
         if (nodoId && !Estado.grafo.nodos.has(nodoId)) return;
-        Estado.seleccionado = nodoId;
+        Estado.marcarPorClic(nodoId);
         Estado.panelAbierto = true;
         Estado.pestana = 'detalle';
         Estado.vista = 'grafo';
@@ -3631,7 +3672,6 @@
     });
 
     Estado.suscribir(function (motivo) {
-      soltarRutaTemporalSiCambio();
       if (motivo === 'respuesta' || motivo === 'divulgacion') {
         sincronizarHojasRecorrido();
       }
