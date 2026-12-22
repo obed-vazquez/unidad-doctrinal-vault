@@ -567,9 +567,6 @@
         } else if (!resaltado) {
           clases.push('atenuado');
         }
-      } else if (enSeleccion && !nodo.esControl) {
-        // Sin nada marcado en Creencias también se dibuja el camino.
-        clases.push('camino');
       } else if (!nodo.esControl && !resaltado && this.debeAtenuarRecorrido() && contexto.caminoUsuario
         && contexto.caminoUsuario.size > 1 && !contexto.caminoUsuario.has(nodo.id)
         && !(contexto.deshabilitados && contexto.deshabilitados.has(nodo.id))) {
@@ -1100,9 +1097,6 @@
             clases.push('atenuada');
             clasesTrazo.push('atenuada');
           }
-        } else if (aristaSeleccion) {
-          clases.push('camino');
-          clasesTrazo.push('camino');
         } else if (elegida) {
           clases.push('elegida');
           clasesTrazo.push('elegida');
@@ -1277,8 +1271,8 @@
         var clase = '';
         var nodo = contexto.grafo.nodos.get(id);
         if (nodo && (nodo.tipo === 'pregunta' || nodo.tipo === 'postura')) clase = 'eje';
-        if ((contexto.camino && contexto.camino.nodos.has(id))
-          || (contexto.caminoSeleccion && contexto.caminoSeleccion.nodos.has(id))) clase = 'camino';
+        if (contexto.camino && (contexto.camino.nodos.has(id)
+          || (contexto.caminoSeleccion && contexto.caminoSeleccion.nodos.has(id)))) clase = 'camino';
         if (contexto.estado.seleccionado === id) clase = 'seleccionado';
         if (contexto.estado.resaltados.has(id)) {
           clase = 'resaltado';

@@ -383,10 +383,11 @@
   }
 
   /* Camino desde la raíz hasta el nodo seleccionado, solo para dibujarlo:
-     sus nodos y aristas se pintan como camino dorado, haya o no algo marcado
-     en Creencias, y nunca se atenúan. No toca Creencias, las respuestas ni el
-     camino de Creencias (exploracion), que otras funciones usan para encuadrar
-     y comparar.
+     sus nodos y aristas se pintan como camino dorado y no se atenúan. Solo
+     existe mientras se dibuja el camino dorado de Creencias (exploracion): sin
+     él, seleccionar un nodo no cambia ni colores ni opacidad. No toca
+     Creencias, las respuestas ni `exploracion`, que otras funciones usan para
+     encuadrar y comparar.
 
      Historia (leer antes de quitarlo): al hacer clic o doble clic en una
      postura sin nombre, Creencias marca la postura con nombre más cercana
@@ -400,9 +401,10 @@
      Estado.nodoConCamino (js/state.js). */
   function caminoHastaSeleccion(visibles, exploracion, caminoUsuario) {
     var id = Estado.nodoConCamino();
-    if (!id || Estado.divulgacion === 'edicion' || Estado.divulgacion === 'cuestionario') return null;
+    if (!id || !exploracion) return null;
+    if (Estado.divulgacion === 'edicion' || Estado.divulgacion === 'cuestionario') return null;
     return Arbol.caminoHastaNodo(Estado.grafo, id, visibles,
-      [exploracion && exploracion.nodos, caminoUsuario]);
+      [exploracion.nodos, caminoUsuario]);
   }
 
   /* ------------------------------------------------------------ refresco - */

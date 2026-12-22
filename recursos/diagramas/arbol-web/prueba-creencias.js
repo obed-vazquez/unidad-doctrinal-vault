@@ -731,6 +731,21 @@ console.log('\n== Camino dorado hasta el nodo seleccionado ==');
   Estado.seleccionar(null);
   comprobar('al deseleccionar no queda camino', Estado.nodoConCamino() === null);
 
+  /* Marcar la selección es solo dibujo: lo marcado en Creencias se conserva. */
+  Estado.posturasSueltas = [ID_A];
+  const marcadas = JSON.stringify([Estado.tradiciones, Estado.posturasSueltas]);
+  const conserva = [
+    function () { Estado.marcarPorClic(nodoA); },
+    function () { Estado.marcarPorExplorar(nodoA); },
+    function () { Estado.seleccionar(nodoA); },
+    function () { Estado.seleccionar(null); }
+  ].every(function (accion) {
+    accion();
+    return JSON.stringify([Estado.tradiciones, Estado.posturasSueltas]) === marcadas;
+  });
+  comprobar('marcar o quitar la selección no cambia lo marcado en Creencias', conserva);
+  Estado.posturasSueltas = [];
+
   /* Rama no elegida: tiene camino, y sigue deshabilitada para responder. */
   const deshabilitados = Arbol.nodosDeshabilitados(grafo, Estado.respuestasDelArbol(), Estado.visibles());
   const rechazado = Array.from(deshabilitados)[0];
