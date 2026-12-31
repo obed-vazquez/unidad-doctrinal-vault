@@ -178,6 +178,33 @@
   border-color: var(--acento);
   background: var(--acento-suave);
 }
+.aviso-filtro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--acento);
+  border-radius: var(--radio-chico);
+  background: var(--acento-suave);
+  color: var(--texto);
+  font-size: 12px;
+  /* Deja a la vista el título «Posturas» y libra el buscador fijo de arriba. */
+  scroll-margin-top: 90px;
+}
+.aviso-filtro[hidden] { display: none; }
+.aviso-filtro button {
+  flex: none;
+  border: 0;
+  padding: 0 2px;
+  background: transparent;
+  color: var(--texto-tenue);
+  font: inherit;
+  cursor: pointer;
+}
+.aviso-filtro button:hover { color: var(--texto); }
+#ficha-creencias .enlace-explorar { scroll-margin: 60px 0 16px; }
 .mini-boton:disabled {
   opacity: 0.45;
   cursor: not-allowed;

@@ -338,6 +338,11 @@
       grafo.nodos.forEach(function (_, id) { visibles.add(id); });
       return visibles;
     }
+    /* «No responder» cierra una rama del Cuestionario, no del árbol que se
+       abre por expansión: ahí manda lo que el usuario expandió. Si la marca
+       contara, «Explorar» abriría el camino solo mientras el panel de
+       Creencias siguiera abierto y lo perdería al cerrarlo. */
+    var porExpansion = modo === 'exploracion' || modo === 'edicion';
     var pila = grafo.raices.slice();
     while (pila.length) {
       var id = pila.pop();
@@ -346,7 +351,7 @@
       var nodo = grafo.nodos.get(id);
       if (!nodo) continue;
       var abierto;
-      if (modo === 'exploracion' || modo === 'edicion') {
+      if (porExpansion) {
         abierto = !!(expandidos && expandidos.has(id))
           || !!(nodosPanel && nodosPanel.has(id));
       } else {
@@ -355,7 +360,7 @@
             || abiertasPanel[nodo.preguntaId] != null));
       }
       if (!abierto) continue;
-      if (nodo.preguntaId && ramasSinRespuesta[nodo.preguntaId]) continue;
+      if (!porExpansion && nodo.preguntaId && ramasSinRespuesta[nodo.preguntaId]) continue;
       nodo.salidas.forEach(function (arista) {
         if (arista.tipo === 'control') return;
         if ((modo === 'limpio' || modo === 'cuestionario') && arista.tipo === 'respuesta'
@@ -677,6 +682,7 @@
        «Explorando: … ✕». Ver D-7 en specs/pruebas-creencias-opcionales.md. */
     rutasSoloArbol: {},
     exploradoSoloArbol: null, // nombre de lo explorado, para el aviso
+    filtroPosturas: null,     // tradición de «Filtrar posturas»; no se guarda al recargar
     posturasExploradasCuestionario: [], // tras Explorar en cuestionario: solo su pregunta definitoria
     /* Lo que el panel abre mientras está desplegado: { respuestas, nodos }.
        Es de dibujado y efímero. No se guarda ni viaja en el enlace, así que

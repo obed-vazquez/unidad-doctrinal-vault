@@ -334,6 +334,7 @@
   function limpiarSeleccionCreencias() {
     Estado.tradiciones = [];
     Estado.posturasSueltas = [];
+    Estado.filtroPosturas = null;
     limpiarEfectosCreencias();
   }
 
@@ -1170,8 +1171,14 @@
           ? Layout.rotuloPostura(Estado.datos.postures[sujeto.posturaIds[0]])
           : sujeto.nombre);
       bloques.push('<div class="ficha-sujeto">');
-      bloques.push('<div class="tradicion-nombre' + (sujeto.tentativa ? ' tentativa' : '') + '">'
-        + escapar(nombreSujeto) + '</div>');
+      bloques.push('<div class="ficha-opcion-cabecera">'
+        + '<div class="tradicion-nombre' + (sujeto.tentativa ? ' tentativa' : '') + '">'
+        + escapar(nombreSujeto) + '</div>'
+        + (sujeto.tipo === 'tradicion'
+          ? '<button type="button" class="enlace-explorar" data-filtrar-posturas="'
+            + escapar(sujeto.nombre) + '">' + escapar(t('filtrarPosturas')) + '</button>'
+          : '')
+        + '</div>');
       if (sujeto.alias.length) {
         bloques.push('<p class="panel-nota">'
           + escapar(t('tambienAparece', { lista: sujeto.alias.join(' · ') })) + '</p>');
@@ -1258,8 +1265,17 @@
     }
     var consulta = dom.buscador.value;
     var tradiciones = Busqueda.filtrar(listaTradiciones, consulta);
-    var posturas = Busqueda.visiblesEnPanel(
-      Busqueda.filtrar(listaPosturasSueltas, consulta), consulta, Estado.posturasSueltas);
+    Estado.filtroPosturas = Creencias.filtroVigente(Estado.filtroPosturas,
+      Estado.panelAbierto, Estado.tradiciones);
+    var filtro = sujetosDeTradiciones([Estado.filtroPosturas])[0] || null;
+    // Con filtro se enseñan también las posturas sin nombre de la tradición.
+    var posturas = filtro
+      ? Busqueda.filtrar(Creencias.posturasDeTradicion(listaPosturasSueltas, filtro), consulta)
+      : Busqueda.visiblesEnPanel(
+        Busqueda.filtrar(listaPosturasSueltas, consulta), consulta, Estado.posturasSueltas);
+    dom.avisoFiltroPosturas.hidden = !filtro;
+    dom.textoFiltroPosturas.textContent = filtro
+      ? t('posturasDe', { nombre: dato('t.' + filtro.nombre, filtro.nombre) }) : '';
     var religionesInertes = !Creencias.religionesDisponibles(Estado.divulgacion);
     if (dom.notaReligionesInertes) {
       dom.notaReligionesInertes.hidden = !religionesInertes;
@@ -1751,6 +1767,26 @@
     if (indice === -1) Estado.posturasSueltas.push(pid);
     else Estado.posturasSueltas.splice(indice, 1);
     trasCambiarSujetos();
+  }
+
+  /* «Filtrar posturas» de una tradición marcada. Se vacía el buscador porque
+     suele tener escrito el nombre de la tradición, y eso dejaría la lista
+     filtrada sin resultados. */
+  function filtrarPosturasDeTradicion(nombre) {
+    var tradicion = sujetosDeTradiciones([nombre])[0];
+    if (!tradicion) return;
+    Estado.filtroPosturas = nombre;
+    dom.buscador.value = '';
+    var antes = Estado.posturasSueltas.length;
+    Estado.posturasSueltas = Creencias.marcadasTrasFiltrar(tradicion, Estado.posturasSueltas);
+    if (Estado.posturasSueltas.length !== antes) trasCambiarSujetos();
+    // Se pinta ya, sin esperar al refresco, para poder desplazar el panel.
+    pintarListaCreencias();
+    var unica = tradicion.posturaIds.length === 1
+      ? dom.fichaCreencias.querySelector(
+        '[data-explorar-postura="' + tradicion.posturaIds[0] + '"]') : null;
+    if (unica) unica.scrollIntoView({ block: 'nearest' });
+    else dom.avisoFiltroPosturas.scrollIntoView({ block: 'start' });
   }
 
   function tradicionesDePostura(postura) {
@@ -3320,6 +3356,13 @@
         explorarPostura(explorar.getAttribute('data-explorar-postura'));
         return;
       }
+      var filtrar = evento.target.closest
+        ? evento.target.closest('[data-filtrar-posturas]') : null;
+      if (filtrar) {
+        evento.stopPropagation();
+        filtrarPosturasDeTradicion(filtrar.getAttribute('data-filtrar-posturas'));
+        return;
+      }
       var fila = evento.target.closest ? evento.target.closest('[data-nodo]') : null;
       if (!fila) return;
       var nodoId = fila.getAttribute('data-nodo');
@@ -3341,6 +3384,11 @@
     dom.listaPosturasSueltas.addEventListener('change', function (evento) {
       var pid = evento.target.getAttribute('data-postura');
       if (pid) alternarPosturaSuelta(pid);
+    });
+
+    dom.btnQuitarFiltroPosturas.addEventListener('click', function () {
+      Estado.filtroPosturas = null;
+      pintarListaCreencias();
     });
 
     dom.btnLimpiarCreencias.addEventListener('click', function () {
@@ -3489,6 +3537,9 @@
       fichaCreencias: document.getElementById('ficha-creencias'),
       listaTradiciones: document.getElementById('lista-tradiciones'),
       listaPosturasSueltas: document.getElementById('lista-posturas-sueltas'),
+      avisoFiltroPosturas: document.getElementById('aviso-filtro-posturas'),
+      textoFiltroPosturas: document.getElementById('texto-filtro-posturas'),
+      btnQuitarFiltroPosturas: document.getElementById('btn-quitar-filtro-posturas'),
       notaSinAfiliacion: document.getElementById('nota-sin-afiliacion'),
       notaReligionesInertes: document.getElementById('nota-religiones-inertes'),
       salidaComparar: document.getElementById('salida-comparar'),
