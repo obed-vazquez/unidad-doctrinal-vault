@@ -160,7 +160,35 @@
     return ids;
   }
 
+  /* «Filtrar posturas» (specs/filtrar-posturas-por-tradicion.md). El filtro es
+     el nombre de una tradición y solo vale con el panel abierto y esa
+     tradición marcada; en cuanto deja de cumplirse, se olvida. */
+  function filtroVigente(nombre, panelAbierto, tradiciones) {
+    return nombre && panelAbierto && (tradiciones || []).indexOf(nombre) !== -1
+      ? nombre : null;
+  }
+
+  function posturasDeTradicion(lista, tradicion) {
+    return lista.filter(function (postura) {
+      return tradicion.posturaIds.indexOf(postura.posturaIds[0]) !== -1;
+    });
+  }
+
+  /* Con una sola postura no hay nada que elegir: queda marcada, y así su
+     «Explorar» aparece de una vez. Con varias, no se toca lo marcado. */
+  function marcadasTrasFiltrar(tradicion, marcadas) {
+    var resultado = (marcadas || []).slice();
+    if (tradicion.posturaIds.length === 1
+      && resultado.indexOf(tradicion.posturaIds[0]) === -1) {
+      resultado.push(tradicion.posturaIds[0]);
+    }
+    return resultado;
+  }
+
   Arbol.Creencias = {
+    filtroVigente: filtroVigente,
+    posturasDeTradicion: posturasDeTradicion,
+    marcadasTrasFiltrar: marcadasTrasFiltrar,
     entradaDePostura: entradaDePostura,
     religionesDisponibles: religionesDisponibles,
     explorarTodasDisponible: explorarTodasDisponible,

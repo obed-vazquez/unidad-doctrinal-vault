@@ -667,6 +667,80 @@ Estado.exploradoSoloArbol = null;
 Estado.rutasExploradas = {};
 Estado.respuestas = {};
 
+/* «No responder» cierra una rama del Cuestionario. En los recorridos que se
+   abren por expansión (Edición y Exploración libre) no debe impedir que
+   «Explorar» deje abierto el camino al cerrar el panel de Creencias. */
+['edicion', 'exploracion'].forEach(function (modo) {
+  Estado.fijarDivulgacion('cuestionario');
+  Estado.expandidos = new Set();
+  Estado.expandidosPorRecorrido = {};
+  Estado.ramasSinRespuesta = {};
+  Estado.ramasSinRespuesta[PREGUNTA_ORIGEN] = true;
+  Estado.fijarDivulgacion(modo);
+  const destino = Estado.grafo.idDePostura(ID_A);
+
+  Estado.aperturaCreencias = Creencias.apertura(Estado.grafo, datos, [postura(ID_A)]);
+  comprobar(modo + ': con el panel abierto se ve la postura marcada, aun tras «No responder»',
+    Estado.visibles().has(destino));
+
+  Busqueda.resolver(Estado.grafo, datos, postura(ID_A)).nodos.forEach(function (id) {
+    Estado.expandidos.add(id);
+  });
+  Estado.aperturaCreencias = null;
+  comprobar(modo + ': tras «Explorar» la postura sigue visible con el panel cerrado, aun tras «No responder»',
+    Estado.visibles().has(destino));
+  comprobar(modo + ': abrir el árbol no quita la marca de «No responder»',
+    !!Estado.ramasSinRespuesta[PREGUNTA_ORIGEN]);
+});
+Estado.ramasSinRespuesta = {};
+Estado.expandidos = new Set();
+Estado.expandidosPorRecorrido = {};
+Estado.fijarDivulgacion('indagatorio');
+
+/* ------------------------- «Filtrar posturas» de una tradición --------- */
+
+console.log('\n== «Filtrar posturas» de una tradición ==');
+
+(function () {
+  const conUna = tradiciones.find((t) => t.posturaIds.length === 1);
+  const conVarias = tradiciones.find((t) => t.posturaIds.length > 1
+    && t.posturaIds.some((pid) => !conNombre(pid)));
+
+  const todas = tradiciones.every((t) => {
+    const ids = Creencias.posturasDeTradicion(posturas, t).map((p) => p.posturaIds[0]);
+    return ids.length === new Set(t.posturaIds).size
+      && ids.every((pid) => t.posturaIds.indexOf(pid) !== -1);
+  });
+  comprobar('el filtro muestra exactamente las posturas de cada tradición, con o sin nombre', todas);
+
+  const filtradas = Creencias.posturasDeTradicion(posturas, conVarias);
+  const ajena = posturas.find((p) => !p.sinNombre
+    && conVarias.posturaIds.indexOf(p.posturaIds[0]) === -1);
+  comprobar('buscar dentro del filtro no devuelve posturas de otras tradiciones',
+    Busqueda.filtrar(filtradas, ajena.nombre).every((p) =>
+      conVarias.posturaIds.indexOf(p.posturaIds[0]) !== -1));
+
+  comprobar('con una sola postura, filtrar la marca y conserva lo ya marcado',
+    Creencias.marcadasTrasFiltrar(conUna, ['otra']).join() === 'otra,' + conUna.posturaIds[0]);
+  comprobar('filtrar otra vez no la desmarca ni la duplica',
+    Creencias.marcadasTrasFiltrar(conUna, conUna.posturaIds).join() === conUna.posturaIds.join());
+  comprobar('con varias posturas, filtrar no marca ninguna',
+    Creencias.marcadasTrasFiltrar(conVarias, []).length === 0);
+
+  const n = conVarias.nombre;
+  comprobar('el filtro sigue con el panel abierto y la tradición marcada',
+    Creencias.filtroVigente(n, true, [conUna.nombre, n]) === n);
+  comprobar('cerrar el panel quita el filtro', Creencias.filtroVigente(n, false, [n]) === null);
+  comprobar('desmarcar la tradición quita el filtro',
+    Creencias.filtroVigente(n, true, [conUna.nombre]) === null);
+
+  Estado.filtroPosturas = n;
+  Estado.guardar();
+  comprobar('el filtro no se guarda',
+    !Array.from(almacen.values()).some((v) => v.indexOf('filtroPosturas') !== -1));
+  Estado.filtroPosturas = null;
+})();
+
 /* ------------------------- camino hasta el nodo seleccionado ---------- */
 
 console.log('\n== Camino dorado hasta el nodo seleccionado ==');
